@@ -1,0 +1,32 @@
+{
+  "seed": 20261230,
+  "orders": [
+    "tm",
+    "mt",
+    "tm",
+    "mt",
+    "tm",
+    "mt",
+    "tm",
+    "mt",
+    "tm",
+    "mt",
+    "tm",
+    "mt",
+    "tm",
+    "mt"
+  ],
+  "warmups": 2,
+  "measured": 12,
+  "search": "C1",
+  "settings": {
+    "max_threads": 6,
+    "use_skip_indexes": 0,
+    "max_block_size": 256,
+    "use_query_condition_cache": 0,
+    "max_execution_time": 300
+  },
+  "inputs": "9446cdea4050ccd41ea355e3cd345f520c4525de232d94e8727f5aea5621e889",
+  "paired": "59071918bf71fee8597ea846ea44c052a10366279fafbf9a8b500bd99ba13275",
+  "driver": "cf5241a35322fde3b0f4dfc9dc0ca0f606e4f9e08c7ff28640c0c0f7d6728d9d"
+}

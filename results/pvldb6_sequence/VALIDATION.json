@@ -1,0 +1,149 @@
+{
+  "archive_sha256": {
+    "SEQUENCES.csv": "864f1efdc89f4fa9d137b02d25f82459f93f6c3732bf6f3700d35c1089f498f4",
+    "SYMMETRIC.csv": "ff32f1200d5fc8e495aae31693d5dd06ede426f2ef25a15ff91d04e4ab6ae3b6"
+  },
+  "code_sha256": {
+    "analyze.py": "e2c2634a68ebbc6986cd6d9397ebeae484efa550e2ba3ed84854fccd03287c10",
+    "build.sh": "5425484ba1d230ad4087806c525ac0b6f46ed4b34946b5e8834fd91a0f872f4d",
+    "report.py": "7d482b9796fdbbf26dbf57a70598db22fe036f9bfe6474ae89e5756be7bde3c7",
+    "scan.cpp": "9782d940f413435de3445ee2a45431a2e6e5d327c6972ad51a4330dea156a955"
+  },
+  "csv_sha256": {
+    "BINS": "1d1fff98f2322fbc79d84a6454fadd61572f71458277b8190a1a223955390bc4",
+    "DECOMPOSITION": "ee02d9cb7e19faa7c3eba5a0cb430eda8d48eaf2e263e9cd2ee10dd2a8caca40",
+    "SUMMARY": "c1528eb841768c4c4b18a8cffd104e4345b7b12aa541288bee5a4bc6ce666d3c"
+  },
+  "delta_ranges": {
+    "count_pct": [
+      13.076205206179548,
+      55.35946798580853
+    ],
+    "literal_length_pct": [
+      -0.0009486585967442036,
+      0.0034845607155985785
+    ],
+    "match_length_pct": [
+      5.2499663990203445,
+      13.318335681901727
+    ],
+    "mean_cost_pct": [
+      44.64053201419147,
+      86.92379479382045
+    ],
+    "metadata_pct": [
+      12.204999387329984,
+      25.019289391467133
+    ],
+    "offset_pct": [
+      42.51420628599436,
+      65.57179326354286
+    ],
+    "padding_pct": [
+      0.35827673003706095,
+      2.0075281828207325
+    ],
+    "sequence_share_pct": [
+      70.6388964024885,
+      88.45439174313543
+    ],
+    "state_pct": [
+      5.193736611461501,
+      29.951445901237594
+    ]
+  },
+  "mean_cost_over_half": 7,
+  "native_frames": 84,
+  "native_ranges": {
+    "B_per_sequence": [
+      3.084540106288385,
+      3.759401663807937
+    ],
+    "at_least_1_KiB_pct": [
+      1.6767760372150595,
+      12.349985090836473
+    ],
+    "matched_B_in_1_KiB_or_longer_pct": [
+      93.63668567418163,
+      98.45317611903998
+    ],
+    "mean_match_B": [
+      372.56649796814634,
+      2509.150707022626
+    ],
+    "p50_B": [
+      9,
+      25
+    ],
+    "p95_B": [
+      95,
+      3829
+    ],
+    "p99_B": [
+      4322,
+      119325
+    ],
+    "seq_per_request": [
+      95.5678431372549,
+      236.37186873747495
+    ],
+    "shorter_than_64_pct": [
+      63.39321619381366,
+      93.0313963648657
+    ]
+  },
+  "processed_sha256": {
+    "Apr 12": "e31f5b080937cdc0a3fcec5cc37c1ce6f07c3bb1aa5e94e1d69de8c318f2d7f9",
+    "Apr 21": "9bb4fa8e8d84dbecda0733e9aa4b95b5aede49162ebaac8f0caf5d801179a786",
+    "Apr 23": "713ebdc1a1ea0308fb02251e93c9f84c310117a522f545d9d8c24363ffffbc28",
+    "Feb 24": "6c7281442b9ae6cac72ca64c97c40cafdccdce6ad7982a3aed9de1817265dd9e",
+    "Jan 25": "b41557f222d7f874c78c990182e464effd3bca73bcce29ededb4441b3d99492b",
+    "Jan 28": "0234240bf5ac0cfd71fdd728e65bd3dfd1ed2dac8d5dd72f0edcecc851118429",
+    "May 3": "a9962462845833965134b9b84ef9845cc215321273f8a6013d03a048a86919c1",
+    "OH": "d0101f7a2a80d668def46c6d8becbcb310e8563ea65636648c667984f1a253d9"
+  },
+  "requests": 83279,
+  "verified_sequences": {
+    "B128": 12520643,
+    "First": 10324744,
+    "Wide": 11051238
+  },
+  "wide_ranges": {
+    "B_per_sequence": [
+      3.2024977171049605,
+      4.092022203928523
+    ],
+    "at_least_1_KiB_pct": [
+      1.7739563009818637,
+      16.03051012979321
+    ],
+    "matched_B_in_1_KiB_or_longer_pct": [
+      93.74233127019842,
+      98.80670289903561
+    ],
+    "mean_match_B": [
+      390.80018415848076,
+      3234.748598152258
+    ],
+    "p50_B": [
+      10,
+      36
+    ],
+    "p95_B": [
+      95,
+      5530
+    ],
+    "p99_B": [
+      5323,
+      130703
+    ],
+    "seq_per_request": [
+      74.1551633986928,
+      225.39291082164328
+    ],
+    "shorter_than_64_pct": [
+      55.60307216629325,
+      92.67789436949616
+    ]
+  }
+}

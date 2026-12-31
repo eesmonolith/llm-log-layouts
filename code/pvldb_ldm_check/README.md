@@ -1,0 +1,14 @@
+# Isolating the Zstandard long-distance matching switch
+
+This paired offline test reuses the eight fully merged, session-sorted B128 parts. It reads existing binary data files from processed/pvldb_mechanism/20261227/private_native_eight. The original ClickHouse receipts and per-file hashes come from results/pvldb_mechanism/20261227/native_eight/matched. Run from the project root with a new label on macOS, Homebrew libzstd 1.5.7 and Python 3.11.
+
+    python3.11 -I -B code/pvldb_ldm_check/measure_grid.py 20261227
+    python3.11 -I -B code/pvldb_ldm_check/verify_grid.py 20261227 report
+
+For each request, message and index data file, read the original 25-byte ClickHouse wrapper and one Zstandard frame at a time. Decode the exact original input range and re-encode that range with four parameter pairs. Keep compression level 3, ZSTD_compress2, one fresh context per frame, one thread, and unchanged block, frame and column boundaries. Read back each parameter before compression. The installed zstd.h must define parameter 160, ZSTD_ps_enable = 1 and ZSTD_ps_disable = 2. The zero value allows automatic selection and is excluded. WindowLog is either 21 or 27, corresponding to configured windows of 2 or 128 MiB. Short frames can have a smaller effective window. The library can adapt other internal parameters to its window setting.
+
+The 128 MiB enabled cell must match each original native frame byte for byte. Decode each of the four variants in 1 MiB chunks and compare each chunk directly with the original uncompressed input range. Check the source file and raw stream hashes, per-frame byte accounting, and the original three table sizes against the level-3 symmetric controls. No reconstructed files are persisted. Memory is bounded by one original frame plus codec buffers and context.
+
+GRID.csv gives total request bytes R and normalized bytes M, the sum of separate message and index columns. The sizes include original fixed overhead outside the Zstandard frames. The saving is S = R − M, and net_pct is 100 S/R. EFFECTS.csv reports paired changes from LDM off to on at each window and from the smaller to the larger configured window at each LDM setting. A positive saved byte count means the corresponding layout shrank. A positive net reduction means normalization saved fewer bytes in the second cell, with net_reduction_pp comparing the two rates using their respective denominators. INTERACTION.csv compares the two paired LDM effects in the same sample. RANGES.csv gives descriptive extrema and medians across samples.
+
+Only the original enabled 128 MiB cells are validated native parts. Other sizes estimate payload replacement at the same boundaries. The fixed lengths of wrappers, marks, primary keys and remaining overhead are carried forward. We do not rewrite offsets or checksums, time a query, or measure ingestion costs.

@@ -1,0 +1,144 @@
+{
+ "python": "3.11.14",
+ "results": "results",
+ "stages": {},
+ "compared": {
+  "d9_windows.tex": {
+   "target": "paper/tables (frozen intermediate)",
+   "identical": true
+  },
+  "d9_cross_seed_rows.tex": {
+   "target": "paper/tables (frozen intermediate)",
+   "identical": true
+  },
+  "d9_viewratio.tex": {
+   "target": "paper/tables (frozen intermediate)",
+   "identical": true
+  },
+  "d16_viewratio_rows.tex": {
+   "target": "paper/tables (frozen intermediate)",
+   "identical": true
+  },
+  "che_rows.tex": {
+   "target": "paper_pvldb/tables",
+   "identical": true,
+   "sha256": "1e0c6d470e13a1db9e09a336077588e75fa8f1052358b506a5f5b8590a1a7344"
+  },
+  "che_schedule_rows.tex": {
+   "target": "paper_pvldb/tables",
+   "identical": true,
+   "sha256": "1e5538f2739552c2e9a2f30c9c80de477bc5128ce2518937a0a88b4883e10205"
+  },
+  "d16_model_rows.tex": {
+   "target": "paper_pvldb/tables",
+   "identical": true,
+   "sha256": "c4a569932123cb4c8801200ef8db5e4b3461ed4b4d18eb427e57111bd31d3d65"
+  },
+  "f17_key_window_rows.tex": {
+   "target": "paper_pvldb/tables",
+   "identical": true,
+   "sha256": "23a55002b0437dafd7ba07f1daae9c79fa2a990ebaee561ba6500b1eaa1b1dac"
+  },
+  "m20_patterns_rows.tex": {
+   "target": "paper_pvldb/tables",
+   "identical": true,
+   "sha256": "5536fe4e2028967319d0203523fe61e7de8eff165a5b3f910cfeb8290c7415e0"
+  },
+  "m20_representation_rows.tex": {
+   "target": "paper_pvldb/tables",
+   "identical": true,
+   "sha256": "405c6caab7f552cdda1349737e34e1798cb4a25bae97d252289ea80a37a0580a"
+  },
+  "r19_audit_rows.tex": {
+   "target": "paper_pvldb/tables",
+   "identical": true,
+   "sha256": "f1d7ba017ad5d94fbd38d1995d51c4ce50259673884a51c7b6f98fc0880b37f0"
+  },
+  "r19_codec_rows.tex": {
+   "target": "paper_pvldb/tables",
+   "identical": true,
+   "sha256": "919ac48b35b7e2725ea1a4edce17d0df1ef0920f391578edbe86216016b0f665"
+  },
+  "r19_completion_rows.tex": {
+   "target": "paper_pvldb/tables",
+   "identical": true,
+   "sha256": "42cdb6d5f417703624811225ed39b5393c8feb318dac999102d43f1fbed2c1b6"
+  },
+  "r19_concurrent_rows.tex": {
+   "target": "paper_pvldb/tables",
+   "identical": true,
+   "sha256": "af17ce615c8a933a765ef13649d3fafae370ef58a9583da4cb794d044855cea9"
+  },
+  "r19_headline_rows.tex": {
+   "target": "paper_pvldb/tables",
+   "identical": true,
+   "sha256": "2c74f37fbf7cae5ce0566325617bdf6ceb54212436e628a123f7f8db90f19c14"
+  },
+  "r19_invariance_rows.tex": {
+   "target": "paper_pvldb/tables",
+   "identical": true,
+   "sha256": "8fe236af36fa8d55a509b57dc977507e2a78f83600f6383b450fdf81c6bc274d"
+  },
+  "r19_range_rows.tex": {
+   "target": "paper_pvldb/tables",
+   "identical": true,
+   "sha256": "34ea87e604287185db3b55225eb7a9dc379c4fd32c325f47122811af8ef569d8"
+  },
+  "r19_replay_rows.tex": {
+   "target": "paper_pvldb/tables",
+   "identical": true,
+   "sha256": "08a3044975e931e78bc160577f106b490952aeab184bf9ab7678336c2cb8e1d6"
+  },
+  "r19_sample_rows.tex": {
+   "target": "paper_pvldb/tables",
+   "identical": true,
+   "sha256": "e22ca89919653c79fb8328e5114c08c40083533363b6202bee00671f7fec78df"
+  },
+  "r19_sweep_rows.tex": {
+   "target": "paper_pvldb/tables",
+   "identical": true,
+   "sha256": "cc515b2dd4c3e224016f9d330fa6bdc06cd9708cd3fa2a24b8a95df8c148808f"
+  },
+  "che_numbers.json": {
+   "target": "paper_pvldb/tables",
+   "identical": true,
+   "sha256": "3246331c77ec1cfd8bcc0ffe6fe777415919909247348957d765ad7f6d7d8a0e"
+  },
+  "r19_sources.json": {
+   "target": "paper/tables ledger",
+   "identical": true,
+   "note": null
+  },
+  "m20_sources.json": {
+   "target": "paper/tables ledger",
+   "identical": false,
+   "note": "float last digits depend on the Python statistics module version; rows of tables unaffected"
+  },
+  "fig_r19_interleaving.pdf": {
+   "target": "paper_pvldb/figures",
+   "byte_identical": true
+  },
+  "fig_r19_normalization.pdf": {
+   "target": "paper_pvldb/figures",
+   "byte_identical": false,
+   "raster_pages": 1,
+   "raster_max_abs_pixel_diff": [
+    0
+   ],
+   "raster_identical": true
+  },
+  "fig_r19_tradeoffs.pdf": {
+   "target": "paper_pvldb/figures",
+   "byte_identical": false,
+   "raster_pages": 1,
+   "raster_max_abs_pixel_diff": [
+    0
+   ],
+   "raster_identical": true
+  }
+ },
+ "failures": [],
+ "matplotlib": "3.10.8",
+ "n_compared": 26,
+ "passed": true
+}

@@ -1,0 +1,18 @@
+{
+  "input_sha256": {
+    "S10_SEQUENCES.csv": "864f1efdc89f4fa9d137b02d25f82459f93f6c3732bf6f3700d35c1089f498f4",
+    "S10_SYMMETRIC.csv": "ff32f1200d5fc8e495aae31693d5dd06ede426f2ef25a15ff91d04e4ab6ae3b6",
+    "S9_ATTRIBUTION.csv": "fd71aaf0755206cabcbe0ffab28af08b2c2309539e7598eca1b83a86499db5b3",
+    "S9_ORDER_SENSITIVITY.csv": "377bf53952078f3501518ecdefc1980382aa6477e8f8fc6793d0965442529c4f"
+  },
+  "level": 3,
+  "orders": 48,
+  "output_sha256": {
+    "paper_pvldb/ko/tables/v4_attribution.tex": "f1a8e59be4e512e00e6d7ef4d9808eccc9c612e344e8c0c128fd5f965574bb54",
+    "paper_pvldb/tables/v4_attribution.tex": "2e7cd50b1cadbad095ef807b26fb8bb99663817cf2b2ad7fae5d6a85797e02d4",
+    "results/pvldb4_attribution/ATTRIBUTION.csv": "e4767e7a8e3d0b95619a4360a83014d9dd7236e08738a41fc702b5261dd80b8b"
+  },
+  "samples": 8,
+  "seq_above_net": 1,
+  "seq_below_half_net": 6
+}

@@ -1,0 +1,17 @@
+tag,block_MiB,body_B,bytes_on_disk,codec,parts,status
+ohs21,128,17508420,17587351,ZSTD(3),1,ok
+ohs21,128,22864959,22943538,"ZSTD(3, 21)",1,ok
+ohs21,128,13857673,13936254,"ZSTD(3, 22)",1,ok
+ohs21,128,7077912,7156489,"ZSTD(3, 27)",1,ok
+ohs21,1,107519308,107598899,ZSTD(3),1,ok
+ohs21,1,106752209,106831346,"ZSTD(3, 21)",1,ok
+ohs21,1,106752209,106831346,"ZSTD(3, 22)",1,ok
+ohs21,1,106752209,106831346,"ZSTD(3, 27)",1,ok
+swe_agent,128,17090589,17388357,ZSTD(3),1,ok
+swe_agent,128,,,"ZSTD(3, 21)",,memory_limit
+swe_agent,128,,,"ZSTD(3, 22)",,memory_limit
+swe_agent,128,14482514,14797229,"ZSTD(3, 27)",1,ok
+swe_agent,1,44841146,45139606,ZSTD(3),1,ok
+swe_agent,1,44298825,44614240,"ZSTD(3, 21)",1,ok
+swe_agent,1,44298825,44614240,"ZSTD(3, 22)",1,ok
+swe_agent,1,44298825,44614240,"ZSTD(3, 27)",1,ok

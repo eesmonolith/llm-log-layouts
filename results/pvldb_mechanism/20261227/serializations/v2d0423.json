@@ -1,0 +1,104 @@
+{
+  "sample": "v2d0423",
+  "sessions": 237,
+  "canonical_requests_verified": 10435,
+  "body_B_without_framing": 1763549930,
+  "staged_inputs_sha256": {
+    "api.parquet": "7699c0475767fcaf7ee382553bb37890f546ba7de585c2159dcfc945456f7c1f",
+    "messages.parquet": "3b1b2f49bae66c4a69cd8aa13bdd966963e7938e6af8b9c9beebae92af6956d6",
+    "requests.parquet": "0c4f16c88e524ce0a6b38fce98c44dbf9a2533da2e831446da84494018b467d3",
+    "api_meta.json": "bd3e4291054b8515d823361826ebb39cf2d8b37ec399f2ea110ef4d536dd7d89"
+  },
+  "whole_object_opportunities": {
+    "nearest_copy_outside_128MiB_window_B": 0,
+    "whole_object_crosses_128MiB_frame_B": 5200112,
+    "whole_object_within_window_and_frame_B": 1593465925
+  },
+  "complete_requests": {
+    "split128_w128": {
+      "input_B": 1763581158,
+      "compressed_B": 8699631,
+      "frames": 14,
+      "window_log": 27
+    },
+    "split128_offset64_w128": {
+      "input_B": 1763581158,
+      "compressed_B": 8713221,
+      "frames": 14,
+      "window_log": 27
+    },
+    "continuous_w128": {
+      "input_B": 1763581158,
+      "compressed_B": 8287285,
+      "frames": 1,
+      "window_log": 27
+    },
+    "continuous_w512": {
+      "input_B": 1763581158,
+      "compressed_B": 8114589,
+      "frames": 1,
+      "window_log": 29
+    }
+  },
+  "message_dictionary": {
+    "split128_w128": {
+      "input_B": 164272857,
+      "compressed_B": 7020589,
+      "frames": 2,
+      "window_log": 27
+    },
+    "split128_offset64_w128": {
+      "input_B": 164272857,
+      "compressed_B": 6998409,
+      "frames": 2,
+      "window_log": 27
+    },
+    "continuous_w128": {
+      "input_B": 164272857,
+      "compressed_B": 6926450,
+      "frames": 1,
+      "window_log": 27
+    },
+    "continuous_w512": {
+      "input_B": 164272857,
+      "compressed_B": 6905861,
+      "frames": 1,
+      "window_log": 29
+    }
+  },
+  "reconstruction_index": {
+    "split128_w128": {
+      "input_B": 1003864,
+      "compressed_B": 65142,
+      "frames": 1,
+      "window_log": 27
+    },
+    "split128_offset64_w128": {
+      "input_B": 1003864,
+      "compressed_B": 65142,
+      "frames": 1,
+      "window_log": 27
+    },
+    "continuous_w128": {
+      "input_B": 1003864,
+      "compressed_B": 65142,
+      "frames": 1,
+      "window_log": 27
+    },
+    "continuous_w512": {
+      "input_B": 1003864,
+      "compressed_B": 65142,
+      "frames": 1,
+      "window_log": 29
+    }
+  },
+  "wall_seconds": 34.7913084999891,
+  "environment": {
+    "platform": "macOS-26.5.1-arm64-arm-64bit",
+    "python": "3.11.14",
+    "pyarrow": "23.0.1",
+    "script_sha256": "2c3e14af59eec7fc740a71d6763f934fbf3155678e698817f3c82d029309d034",
+    "compressor_source_sha256": "7500224ef55ec743b35334ae926d02c67c0abe46814047e8837694aabcf75199",
+    "compressor_binary_sha256": "6ec05ded0aa641a936116e64b6ea6c99559ef6bb85c44c607bd306be0ad1feda"
+  }
+}

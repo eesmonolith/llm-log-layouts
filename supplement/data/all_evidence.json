@@ -1,0 +1,29 @@
+{
+  "duck_pairs": 12,
+  "inputs": {
+    "results/pvldb_duck_cause/report_final/contrasts.csv": "7c7614514528a77bb43f5b82707afca04d60683cf0981b295b991deb5cdbb286",
+    "results/pvldb_duck_cause/report_final/dual_summary.csv": "eb8fb99f832fcc960726c5bc7de5d3bf9e7cde2734c1fa739529165fc0bccfdb",
+    "results/pvldb_duck_cause/report_final/sizes.csv": "8061d517ae939e9b4881779b53a9efa43ea0d168bad25d33d22c2bab9aab3ba7",
+    "results/pvldb_factor/apr21/measured/q1_summary.csv": "29c23906f575b99a57f14b618bdb69f1f4ade88658f61ca4c18994c61b3c7648",
+    "results/pvldb_factor/apr21/measured/q2_summary.csv": "03e37d150cd8641c01a8c1da7e944173e143017fd2b1f1711ead0c349b968078",
+    "results/pvldb_factor/apr21/measured/qstar.csv": "ddbcfeb0523aef771dd12cf4478076c36be9ff63deab366efab1693b68288955",
+    "results/pvldb_factor/apr21/measured/skip.csv": "e0c308859744e1276fefa464e6035cbddc1da0a8c46a94b8ca93b6ca213ada82",
+    "results/pvldb_factor/apr21/sizes.csv": "88f7e9d3e359ef6c1a5fca4006033a7c5c31a4e8530877abb0a2f52a2e19bae2",
+    "results/pvldb_factor/apr21/small/sizes.csv": "11e02b2848c3d15d7aaca2787d21ba1cea128519a983ce8c601cb18218da7893",
+    "results/pvldb_factor/apr21/smalltimed/q1_summary.csv": "3a1a1491eab0ebf7c5e01781898bcfb6f7e2f6a5898fce346bb59a55c66dc131",
+    "results/pvldb_factor/apr21/smalltimed/q2_summary.csv": "04293952368d4805cbfad7e8130e4ac7d79d127e2e3e9aa8516e0371488a4861",
+    "results/pvldb_factor/apr21/smalltimed/qstar.csv": "f770aa25056b93aee2180a445751de1ce92ed11ddd45dd2f434bc358f2ca19ac",
+    "results/pvldb_mechanism/20261227/native_eight/ATTRIBUTION.csv": "3abcf132927c6286dd8b7b84e92bec3277f113ccf87ffdeed6ef515c4247a385",
+    "results/pvldb_symmetric/20261227/SYMMETRIC.csv": "ff32f1200d5fc8e495aae31693d5dd06ede426f2ef25a15ff91d04e4ab6ae3b6"
+  },
+  "levels": 24,
+  "search_conditions": 108,
+  "table_sha256": {
+    "ko/tables/factor_search.tex": "fa9a31926248da55d7398e1b0d4646d8ce9ba680c7f07f1cc69a131ac2e3dfd2",
+    "ko/tables/sym_levels.tex": "66b087ba63b3c4d9e923810d143c735051dbc57f17195611a298ceebc1bf98c7",
+    "ko/tables/sym_terms.tex": "947935dc69f22f4b2d85447e85dd34221495c90ee0d131adb73b9c1673d0ce50",
+    "tables/factor_search.tex": "a9e0ea71fca49c0b117567a9d4988d58ff113148f87aad3d0fc76f5997da6e9b",
+    "tables/sym_levels.tex": "66b087ba63b3c4d9e923810d143c735051dbc57f17195611a298ceebc1bf98c7",
+    "tables/sym_terms.tex": "f7af90596f82d2bc6d93b0e99c58cc90784e7b83c2c0fef0c467bfca64ba0777"
+  }
+}

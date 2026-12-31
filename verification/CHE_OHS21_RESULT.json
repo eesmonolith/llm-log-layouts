@@ -1,0 +1,14 @@
+{
+ "group": "che-ohs21",
+ "steps": {
+  "download_s": 15.8,
+  "stage_s": 6.1,
+  "orders_s": 2.9,
+  "che_s": 26.5
+ },
+ "saved_columns": 315,
+ "new_columns": 315,
+ "missing_in_new": 0,
+ "max_abs_rel_diff": 0.0,
+ "passed": true
+}

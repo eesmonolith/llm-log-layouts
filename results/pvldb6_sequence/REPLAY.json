@@ -1,0 +1,79 @@
+{
+  "code_sha256": {
+    "analyze.py": "e2c2634a68ebbc6986cd6d9397ebeae484efa550e2ba3ed84854fccd03287c10",
+    "build.sh": "5425484ba1d230ad4087806c525ac0b6f46ed4b34946b5e8834fd91a0f872f4d",
+    "check_tables.py": "c1ed7180994927cca8d7883ae24f4e1b714b008c7912dbc844dc095d9339d862",
+    "reference.py": "cb2415d133f282d1e1edec521f5f864c06da9ef718fddf068c3cbcf030988a67",
+    "replay.py": "f1a15a896b9903da7d964d0eed08fe4a7020e07ee5b9105ed005b32c302d42c7",
+    "report.py": "7d482b9796fdbbf26dbf57a70598db22fe036f9bfe6474ae89e5756be7bde3c7",
+    "scan.cpp": "9782d940f413435de3445ee2a45431a2e6e5d327c6972ad51a4330dea156a955"
+  },
+  "data_sha256": {
+    "BINS.csv": "1d1fff98f2322fbc79d84a6454fadd61572f71458277b8190a1a223955390bc4",
+    "DECOMPOSITION.csv": "ee02d9cb7e19faa7c3eba5a0cb430eda8d48eaf2e263e9cd2ee10dd2a8caca40",
+    "ENVIRONMENT.json": "02512951cfa6a5cda89fdaa417a60bfd0881329b3e888cfbee258e59b1a0fa99",
+    "REFERENCE.json": "e665c5c4beeba2d9d81dd92014fa846316e6d70ed0aad31747fb5b366935c5ad",
+    "REPORT.md": "b1378df8bc9d550432080fb6ffa0a4d164627a98324055497c6f9c08548282ad",
+    "SUMMARY.csv": "c1528eb841768c4c4b18a8cffd104e4345b7b12aa541288bee5a4bc6ce666d3c",
+    "VALIDATION.json": "224c75f68e00d7789119d7724ddbe0d950801666b999ba42897194d2dc10b5e8"
+  },
+  "observed": [
+    {
+      "B128": "473cddd6270af9ca130c665a707e0fb71a0fab3316e06da8c5f2ce1b55090e5c",
+      "First": "6cadc885a59bbea8c6e110299117fb534eb58fa8935fa37f2e3540a0b91bebfa",
+      "Wide": "473cddd6270af9ca130c665a707e0fb71a0fab3316e06da8c5f2ce1b55090e5c",
+      "requests": 1472,
+      "sample": "Jan 25"
+    },
+    {
+      "B128": "c1af681975576a5b6a27661be04fbd424eab61ffbbb1ce767bc9ecf43d4d0964",
+      "First": "5927af7ed0d0819e8d19f282153ad387df50a88ec720ee4177e2d2d82ae4830a",
+      "Wide": "4a2361f79c862eef5db3cb08ab40a09eb7fba70da32ae7b63583d8654eeff1fd",
+      "requests": 1011,
+      "sample": "Apr 12"
+    },
+    {
+      "B128": "3ee6ab3cabe3ceebf4f6189deadb86659936f9c808ad17ce4bc03b827cbde014",
+      "First": "b35e8d58a66f6e8ad21c4800b08dd31b8d16143203a8991996fe6df0a152ce77",
+      "Wide": "3f629d95345e70afce00a788aa41b5aaae386c0e8f30e87e7594ce0f13a54ad3",
+      "requests": 4890,
+      "sample": "May 3"
+    },
+    {
+      "B128": "ae3c7fb1f89888f262311f9d85116c444aac99f8b2a3cd65831c8fd1e2368683",
+      "First": "b863bb71fd8e603457829ea1e9b775e96c0ecbac63c4bc2a2ec21cfc3dc463e5",
+      "Wide": "45c81b2b936a78dbca6541d937508cbb28fd687b439941b534bc46a77d4f8337",
+      "requests": 7984,
+      "sample": "Apr 21"
+    },
+    {
+      "B128": "ac3c3b54789e236e64c0a31d105f9df57061e818410632e9dd82d337afa08dd7",
+      "First": "836635ef95b6906aa977019b6b092636856d71c6d37121c6c1f136179696d217",
+      "Wide": "77be350c908e4b906786ba30fcaa6155fe3b16bb9f0233004062807d23d28e79",
+      "requests": 10435,
+      "sample": "Apr 23"
+    },
+    {
+      "B128": "1fe37958d528ad39d6cdf649f694cfbc485acf94cb7419c1ad4396059f65ea17",
+      "First": "f4887da5cbaf30d7862fb1dee387240c27c088c54be205c921f9c802e556b8c2",
+      "Wide": "a5309fc12a0b93999788110a02d938ec6a29dfb1359ee5e14539233fc9072114",
+      "requests": 7650,
+      "sample": "Feb 24"
+    },
+    {
+      "B128": "efb588eec1ac7eb8c2babddb3a22e8d3f3dce3bfbaaead7aeeea3b72ceb61874",
+      "First": "8e9a08dcfeb5c1eb26d6a0a3bf4804860c7b84b7a33b529f6d67454905687656",
+      "Wide": "ae2456c9922997bba97c417434a178837fc5dc54f4632a217875c76b437e69ed",
+      "requests": 8475,
+      "sample": "OH"
+    },
+    {
+      "B128": "fac538bd37d14d24c880e865bc6094d6a9ae7f65ae0f2dedcb26361ac8a3a942",
+      "First": "6d379085d2b605e3100009422aa6010de85427c7ef0ba23ffcc34b0c8cfe63b2",
+      "Wide": "b38641818a9ce4663003d997e30fcd6fdc2dfcbdcdd8862e5d6c7842d5a8c29d",
+      "requests": 41362,
+      "sample": "Jan 28"
+    }
+  ],
+  "verification": "Reconstructed ordered request streams from two public-source Parquet stages. Retained B128 frame digests match. Shared decoder for sequence checks."
+}

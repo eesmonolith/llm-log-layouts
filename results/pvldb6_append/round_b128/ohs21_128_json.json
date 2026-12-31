@@ -1,0 +1,36 @@
+{
+  "canonical_B": 2171087387,
+  "layout": "json",
+  "q1_verified": 8475,
+  "q2_hits": [
+    6,
+    6,
+    6,
+    122,
+    90,
+    90,
+    250,
+    247,
+    247,
+    297,
+    0
+  ],
+  "setting": "B128",
+  "source_receipt_sha256": "f0bc4aa721777c099567f2d7cada49862a77c06add6daa2065a46caec959bf1e",
+  "storage_B": 7159501,
+  "tables": {
+    "api": {
+      "bytes_on_disk": 7159501,
+      "data_compressed_bytes": 7137878,
+      "data_uncompressed_bytes": 2172332760,
+      "ddl": "CREATE TABLE api (sid String CODEC(ZSTD(3, 27)), turn Int32 CODEC(ZSTD(3, 27)), tenant Nullable(String) CODEC(ZSTD(3, 27)), ts Float64 CODEC(ZSTD(3, 27)), tokens Int64 CODEC(ZSTD(3, 27)), body String CODEC(ZSTD(3, 27))) ENGINE=MergeTree ORDER BY (sid, turn) SETTINGS min_compress_block_size=134217728,max_compress_block_size=134217728,old_parts_lifetime=1,cleanup_delay_period=1,cleanup_delay_period_random_add=0,max_cleanup_delay_period=1",
+      "initial_parts": 26,
+      "level": 2,
+      "part_type": "Wide",
+      "parts": 1,
+      "rows": 8475
+    }
+  },
+  "tag": "ohs21",
+  "version": "26.10.2.103"
+}

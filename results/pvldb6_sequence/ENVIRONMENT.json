@@ -1,0 +1,18 @@
+{
+  "os": "Darwin 26.5.1",
+  "arch": "arm64",
+  "compiler": "Apple clang version 14.0.3 (clang-1403.0.22.14.1)",
+  "python": "3.11.14",
+  "pyarrow": "23.0.1",
+  "zstd": "1.5.7",
+  "level": 3,
+  "ldm": true,
+  "threads": 1,
+  "sorted_by": "session and turn",
+  "source": "Fully merged B128 reconstructions in S9 and stored S10 aggregate references",
+  "native_window_MiB": 128,
+  "wide_window_MiB": 512,
+  "randomization": "none",
+  "task": "deterministic offline decoding and accounting only",
+  "new_benchmark": false
+}

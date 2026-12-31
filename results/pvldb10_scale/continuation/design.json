@@ -1,0 +1,42 @@
+{
+  "seed": 20261230,
+  "orders": [
+    "rmt",
+    "mrt",
+    "trm"
+  ],
+  "layout_keys": {
+    "r": "req",
+    "t": "typ",
+    "m": "msg"
+  },
+  "warmup": 2,
+  "repeats": 3,
+  "search": "C1",
+  "rows": 8194,
+  "retrieval_targets": 30,
+  "cache": {
+    "use_query_cache": 0,
+    "use_query_condition_cache": 0,
+    "use_uncompressed_cache": 0,
+    "use_skip_indexes": 0
+  },
+  "search_settings": {
+    "max_threads": 6,
+    "use_skip_indexes": 0,
+    "max_block_size": 256,
+    "use_query_condition_cache": 0,
+    "max_execution_time": 300
+  },
+  "pagesize": 16384,
+  "timing": "serial, wall; includes UTF-8 and client assembly, excludes equality check",
+  "input_sha": "9446cdea4050ccd41ea355e3cd345f520c4525de232d94e8727f5aea5621e889",
+  "scripts": {
+    "code/pvldb10_scale/continuation.py": "77743b530bbc910eebb0c43f7d51bb1214a45b634e942b36fc43f78ff8999bb7",
+    "code/pvldb6_scale/timing.py": "77f72ff0d9c6d179538fc091a104b1f9fed157caaed25c21a459258348de943b",
+    "code/pvldb3_ops/pages.py": "34d7776b18c8d6d9d563a01b35263aaa3b34c0f357b5e4613aea38ecb8415243",
+    "code/pvldb_tier2_query/q1sql.py": "568f78e3a7dfe8262f5125f0e7462032c1f50522a31cedb289d1f810fcb2fab2",
+    "code/pvldb_final_exp/measure_fx.py": "6d8d89ba81f5d178e8b2f7a84bf7aa00a54210784ada122d09485a980a220173",
+    "code/pvldb_tier2_query/measure.py": "d1947d2289dc46e8d7f92261af0f3a9e13ce436fc3fd032fadcd64508e3d14dd"
+  }
+}

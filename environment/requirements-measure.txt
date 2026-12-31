@@ -1,0 +1,8 @@
+# CPython 3.11 measurement environment. See docs/ENVIRONMENT.md for the original runs.
+numpy==2.4.4
+pyarrow==26.0.1
+duckdb==2.0.0
+zstandard==0.25.0
+psutil==7.2.2
+clickhouse-connect==1.11.0
+huggingface_hub==1.14.0

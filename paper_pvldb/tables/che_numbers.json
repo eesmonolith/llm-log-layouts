@@ -1,0 +1,99 @@
+{
+ "all_dev_pct|All cells": {
+  "n": 188,
+  "med": 0.23817075917512698,
+  "max": 14.119951114192887,
+  "gt5": 10
+ },
+ "all_dev_pct|Request table": {
+  "n": 94,
+  "med": 0.5390968313455646,
+  "max": 14.119951114192887,
+  "gt5": 10
+ },
+ "all_dev_pct|Message table": {
+  "n": 94,
+  "med": 0.1438387766713234,
+  "max": 2.251957222110157,
+  "gt5": 0
+ },
+ "all_dev_pct|Request, B128/W2": {
+  "n": 20,
+  "med": 4.311408964648517,
+  "max": 14.119951114192887,
+  "gt5": 10
+ },
+ "all_dev_pct|All but request B128/W2": {
+  "n": 168,
+  "med": 0.21461265333554969,
+  "max": 2.251957222110157,
+  "gt5": 0
+ },
+ "big_dev_pct|All cells": {
+  "n": 188,
+  "med": 3.6469449994172343,
+  "max": 33.70853902700767,
+  "gt5": 80
+ },
+ "big_dev_pct|Message table": {
+  "n": 94,
+  "med": 6.502885320691782,
+  "max": 33.70853902700767,
+  "gt5": 70
+ },
+ "nondefault_nonB128W2_req_max": 1.3003814829253058,
+ "default_req_max": 2.100474070791325,
+ "nondefault_nonB128W2_msg_max": 2.0106651209396253,
+ "default_msg_max": 2.2127924326559634,
+ "fail_dev_range": [
+  -14.119951114192887,
+  -7.928727218956788
+ ],
+ "B128W2_req_matching_max": 0.6940907103402449,
+ "B128W2_req_matching_n": 10,
+ "e3_n": 28,
+ "e3_ratio_err_range_pct": [
+  -1.3452370507612388,
+  0.12211191662550025
+ ],
+ "e3_pairs": 102,
+ "e3_flips": 0,
+ "reqmsg_ins_na25_W21": {
+  "meas": 2.760527209482129,
+  "est": 2.8047646062720206
+ },
+ "reqmsg_ins_na25_W27": {
+  "meas": 1.581787731254909,
+  "est": 1.6040244290930792
+ },
+ "reqmsg_ins_na400_W21": {
+  "meas": 9.039689862440879,
+  "est": 9.134673647128006
+ },
+ "reqmsg_ins_na400_W27": {
+  "meas": 2.644244478936658,
+  "est": 2.684133718989308
+ },
+ "timing": {
+  "full3g_r4_req": {
+   "n": 20,
+   "che_median_s": 2.9050000000000002,
+   "orig_median_s": 84.4
+  },
+  "full3g_r4_msg": {
+   "n": 20,
+   "che_median_s": 0.455,
+   "orig_median_s": 95.2
+  },
+  "full3g_v2_req": {
+   "n": 8,
+   "che_median_s": 2.675,
+   "orig_median_s": 94.55000000000001
+  },
+  "full3g_v2_msg": {
+   "n": 8,
+   "che_median_s": 0.34,
+   "orig_median_s": 94.35
+  }
+ }
+}

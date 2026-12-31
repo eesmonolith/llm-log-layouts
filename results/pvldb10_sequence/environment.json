@@ -1,0 +1,49 @@
+{
+  "arch": "arm64",
+  "os": "Darwin",
+  "version": "26.5.1",
+  "compiler": "Apple clang version 14.0.3 (clang-1403.0.22.14.1)",
+  "pyarrow": "23.0.1",
+  "numpy": "2.4.2",
+  "python": "3.11.14",
+  "zstd": "1.5.7",
+  "level": 3,
+  "window_log": 29,
+  "ldm": true,
+  "threads": 1,
+  "hashes": {
+    "v2r0125": {
+      "Wide": "473cddd6270af9ca130c665a707e0fb71a0fab3316e06da8c5f2ce1b55090e5c",
+      "First": "6cadc885a59bbea8c6e110299117fb534eb58fa8935fa37f2e3540a0b91bebfa"
+    },
+    "v2r0412": {
+      "Wide": "4a2361f79c862eef5db3cb08ab40a09eb7fba70da32ae7b63583d8654eeff1fd",
+      "First": "5927af7ed0d0819e8d19f282153ad387df50a88ec720ee4177e2d2d82ae4830a"
+    },
+    "v2d0503": {
+      "Wide": "3f629d95345e70afce00a788aa41b5aaae386c0e8f30e87e7594ce0f13a54ad3",
+      "First": "b35e8d58a66f6e8ad21c4800b08dd31b8d16143203a8991996fe6df0a152ce77"
+    },
+    "v2r0421": {
+      "Wide": "45c81b2b936a78dbca6541d937508cbb28fd687b439941b534bc46a77d4f8337",
+      "First": "b863bb71fd8e603457829ea1e9b775e96c0ecbac63c4bc2a2ec21cfc3dc463e5"
+    },
+    "v2d0423": {
+      "Wide": "77be350c908e4b906786ba30fcaa6155fe3b16bb9f0233004062807d23d28e79",
+      "First": "836635ef95b6906aa977019b6b092636856d71c6d37121c6c1f136179696d217"
+    },
+    "v2d0224": {
+      "Wide": "a5309fc12a0b93999788110a02d938ec6a29dfb1359ee5e14539233fc9072114",
+      "First": "f4887da5cbaf30d7862fb1dee387240c27c088c54be205c921f9c802e556b8c2"
+    },
+    "ohs21": {
+      "Wide": "ae2456c9922997bba97c417434a178837fc5dc54f4632a217875c76b437e69ed",
+      "First": "8e9a08dcfeb5c1eb26d6a0a3bf4804860c7b84b7a33b529f6d67454905687656"
+    },
+    "v2d0128": {
+      "Wide": "b38641818a9ce4663003d997e30fcd6fdc2dfcbdcdd8862e5d6c7842d5a8c29d",
+      "First": "6d379085d2b605e3100009422aa6010de85427c7ef0ba23ffcc34b0c8cfe63b2"
+    }
+  },
+  "program": "c36f50835594ab1a9a9fec7ce4b466f055cc5363e4791b544102f92eddff2c2b"
+}

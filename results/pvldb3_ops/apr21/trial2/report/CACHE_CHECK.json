@@ -1,0 +1,22 @@
+{
+  "counts": {
+    "cold": {
+      "mark_hits": 0,
+      "mark_misses": 12186,
+      "sql_statements": 936,
+      "calls": 786,
+      "verified_before": 786
+    },
+    "warm": {
+      "mark_hits": 12186,
+      "mark_misses": 0,
+      "sql_statements": 936,
+      "calls": 786,
+      "verified_before": 786
+    }
+  },
+  "summary_rows": 34,
+  "passed": true,
+  "validation_sha256": "b53b119208ede6df57c1c319dfeb310f3922ae2e76e3485fb41ddbe90751ee36",
+  "script": "7b4f527c1ab189b9aa38a81afcc311578fc04b67dc379936ae57b1ee99aa5127"
+}

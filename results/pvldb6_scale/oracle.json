@@ -1,0 +1,68 @@
+{
+  "targets": {
+    "rare1": {
+      "count": 99,
+      "fraction": 0.010905485789821546,
+      "apr21_index": 1,
+      "sha256": "c8a7592805b75a25bd41cad1b729eaaf4d3b8882abcd27e94063add45726c042",
+      "set_hash": "32a11edf8f382a99e2116f52dc72bf1cb42ec5ad9288a261de3c66a0575fee8e"
+    },
+    "rare2": {
+      "count": 182,
+      "fraction": 0.02004846882573254,
+      "apr21_index": null,
+      "sha256": "54c26a1ab342ef60f2f8e77cba23ed4f174c83d41119d6e84d9a4e0c54941249",
+      "set_hash": "90b59d78dafa3550deccaf0e6cfecc2b66b86693b818fb18b6853285e2ff368e"
+    },
+    "rare3": {
+      "count": 184,
+      "fraction": 0.02026878166997136,
+      "apr21_index": null,
+      "sha256": "6039f6746952536ce242e29d4bd82178b74ad920ad053de35ae61dff6ed8bd90",
+      "set_hash": "6831a256bc68657273a74abeff871cd93173eb1ba8d413f8ca52c4d943614031"
+    },
+    "medium": {
+      "count": 3095,
+      "fraction": 0.3409341264595726,
+      "apr21_index": 3,
+      "sha256": "677fe21b65f4a6cf1d105853d51f4f0a562698aa6374cb4d279d46a99dd3e6a3",
+      "set_hash": "7cc674e987927e06453e5eef3a3b71e501b8b2d9a676b387711c9652e57b84f2"
+    },
+    "common": {
+      "count": 8194,
+      "fraction": 0.9026217228464419,
+      "apr21_index": 6,
+      "sha256": "ea53396caebc40d702a99967c8b6cea050267d7b7b229aa68a6929f9c5659878",
+      "set_hash": "c71e385a197c4bae94d6427dca88fd9f29112a99cfd1766823c6399cdadbe01f"
+    }
+  },
+  "source_sessions": 9078,
+  "script": "1bbea8467389db90c3a2d3bfed1cf81771b0b06a0f53016d406c0c2e9c4c13c1",
+  "stage": "9446cdea4050ccd41ea355e3cd345f520c4525de232d94e8727f5aea5621e889",
+  "original_hits": [
+    12,
+    99,
+    83,
+    3095,
+    3549,
+    3357,
+    8194,
+    6255,
+    6058
+  ],
+  "extra_hits": [
+    186,
+    207,
+    213,
+    246,
+    197,
+    208,
+    221,
+    252,
+    184,
+    182,
+    187,
+    187
+  ],
+  "private": "e7faa806a52912ca655dd4a72d858bf76c0a39b2a8bf78c833906d113fa0c573"
+}

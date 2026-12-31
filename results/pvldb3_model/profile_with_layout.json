@@ -1,0 +1,26 @@
+{
+  "metrics": {
+    "loo": {
+      "abs_err": 0.6088382659398632,
+      "uncal_abs_err": 2.1047149253932336,
+      "mean_abs_err": 3.4912477314236856,
+      "max_abs_err": 2.887240356083087
+    },
+    "replay": {
+      "abs_err": 0.2777864786712878,
+      "uncal_abs_err": 2.282191666018224,
+      "mean_abs_err": 7.370866211101653,
+      "max_abs_err": 0.48870056497175085
+    }
+  },
+  "inputs": {
+    "results/eab/rev14/20261109_generalization_v1/one_turn_negative/actual_table_ddl.csv": "cac89c5dc2afd31b4c23233e3d6a0fad3aa17e8e343a36f6468449ce55f5fbfa",
+    "results/eab/rev14/20261109_generalization_v1/general_chat/actual_table_ddl.csv": "9f1e6c3617af1a50b9b7295a0dd4ae162395d35868d0751dc9ee6413aa43d7f9",
+    "results/eab/rev14/20261109_generalization_v1/tool_trajectories/actual_table_ddl.csv": "d7f09d76cb3aeb56320b26a1833547fe6e6c713767acac40b0432154fe71ee4c",
+    "results/eab/rev14/20261109_generalization_v1/oh_anchor/actual_table_ddl.csv": "540afd65bd6016b51a9e8d426e48c9252da0598e600d8c5ce0d59c36a295010e",
+    "code/pvldb3_model/profile_with_layout.py": "398d0769df2d206b3489ce436c06d6caf61115ee5f09dba88bdd0cf13c69bcd8",
+    "code/eab_rev14/matrix.py": "2201ad7d11225bf9565b6015c7aebc572a1ae5fee70b5252a683688d702cc845"
+  },
+  "base": "a87c5e09de61583d4a340e2f4bb180a6ba2fdc6494dffabafb9156f8febab7eb",
+  "output_sha256": "f419229fd020eed4465811aa38cdcc3779364c297ba00368b893947668310f07"
+}

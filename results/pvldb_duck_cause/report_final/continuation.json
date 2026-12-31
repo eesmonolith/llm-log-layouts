@@ -1,0 +1,48 @@
+{
+  "monitor": [
+    {
+      "config": "pq_z19",
+      "build": "w7",
+      "run": "oh_pq19_new",
+      "exit": 0,
+      "guarded": false,
+      "free_before": 4758208512,
+      "free_after": 3678760960,
+      "min_available_B": 3656343552,
+      "max_disk_B": 10100736,
+      "max_wal_B": 0
+    },
+    {
+      "config": "native_zstd",
+      "build": "checkpoint",
+      "run": "oh_zstd_new",
+      "exit": 0,
+      "guarded": false,
+      "free_before": 3677462528,
+      "free_after": 3673235456,
+      "min_available_B": 3644436480,
+      "max_disk_B": 28872704,
+      "max_wal_B": 0
+    },
+    {
+      "config": "native",
+      "build": "request_checkpoint",
+      "run": "oh_native_reqcp",
+      "exit": 0,
+      "guarded": false,
+      "free_before": 3671961600,
+      "free_after": 3671371776,
+      "min_available_B": 1338630144,
+      "max_disk_B": 2326347776,
+      "max_wal_B": 77377536
+    }
+  ],
+  "excluded_attempts_sha256": {
+    "oh_native_new.log": "f9b74eeaab370f2e80b781b025ae7a7acee93cbbe32b230664e2fbb4372afa55",
+    "oh_pq_z19.log": "2eaaaad5585ea2b35cba550b431b56b833c7b5476bc85120391651b161e870cc",
+    "oh_native_zstd.log": "003487a3cdb75327c1e572fd7853d6f8330a348ca3706272a238c021a8d92fdf"
+  },
+  "previous_nine": "e689953cdf1378f63c7107f2063c78d2d7d4358be25b815fdf32480f9b7fea0d",
+  "audit_sha256": "d79941e53cef41a03dc987b8d4e1a15f05c898d837ef0195bb3becc602e67463",
+  "complete": true
+}

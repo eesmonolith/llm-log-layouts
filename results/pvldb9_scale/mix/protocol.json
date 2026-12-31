@@ -1,0 +1,31 @@
+{
+  "seed": 20261229,
+  "clients": 4,
+  "search_tag": "C1",
+  "search_sessions": 8194,
+  "search_settings": {
+    "max_threads": 6,
+    "use_skip_indexes": 0,
+    "max_block_size": 256,
+    "use_query_condition_cache": 0,
+    "max_execution_time": 300
+  },
+  "client": {
+    "use_query_cache": 0,
+    "use_query_condition_cache": 0,
+    "use_uncompressed_cache": 0,
+    "use_skip_indexes": 0
+  },
+  "warmup": "all 30 retrieval targets and C1 on each layout",
+  "order": "randomized shares each round; alternating layout order",
+  "calls": 200,
+  "search_counts": [
+    1,
+    2,
+    4
+  ],
+  "repeats": 3,
+  "source": "9446cdea4050ccd41ea355e3cd345f520c4525de232d94e8727f5aea5621e889",
+  "script": "eee79ae30afa14a378c3158ea1cb0477d9f768ba34dabbf9e717b4a88dfe7e58",
+  "timing": "77f72ff0d9c6d179538fc091a104b1f9fed157caaed25c21a459258348de943b"
+}

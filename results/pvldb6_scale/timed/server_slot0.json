@@ -1,0 +1,10 @@
+{
+ "slot": 0,
+ "http": 19686,
+ "version": "26.10.2.103",
+ "max_server_memory_usage": 13958643712,
+ "background_pool_size": 1,
+ "pool_zero_thresholds": true,
+ "cpus_allowed": null,
+ "started": "2026-12-28 14:16:09 KST"
+}

@@ -1,0 +1,13 @@
+{
+  "host": "Mac M4 Pro, 24 GiB",
+  "sample": "v2r0412",
+  "code": 241,
+  "server_limit_GiB": 21,
+  "failed_builds_excluded": [
+    {"target_pct":1,"seed":20261228,"width_B":32,"command":"SYSTEM","runner":"sweep.py","position_inferred_from_loop":true},
+    {"target_pct":5,"seed":20261229,"width_B":32,"command":"SYSTEM","runner":"fresh.py"},
+    {"target_pct":40,"seed":20261229,"width_B":32,"command":"OPTIMIZE","runner":"fresh.py"},
+    {"target_pct":0.1,"seed":20261228,"width_B":32,"command":"INSERT","runner":"low.py"}
+  ],
+  "recovery":"Every listed pair was rerun in a new server under the same cap. Only completed and verified pairs enter the CSV."
+}

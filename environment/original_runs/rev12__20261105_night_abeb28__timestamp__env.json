@@ -1,0 +1,20 @@
+{
+ "date": "2026-11-05 15:46:36 UTC",
+ "machine": "Linux-7.0.0-1014-gcp-x86_64-with-glibc2.39",
+ "cpu": "Intel(R) Xeon(R) CPU @ 2.80GHz",
+ "ncpu": 32,
+ "mem_bytes": 135157059584,
+ "python": "3.11.14",
+ "clickhouse": "ClickHouse local version 26.10.2.103 (official build).",
+ "loadavg": [
+  1.59228515625,
+  1.095703125,
+  0.71142578125
+ ],
+ "kernel": "7.0.0-1014-gcp",
+ "disk": "Filesystem      Size  Used Avail Use% Mounted on\n/dev/root       387G   18G  369G   5% /",
+ "zstandard": "0.25.0",
+ "duckdb": "2.0.0",
+ "pyarrow": "23.0.1",
+ "numpy": "2.4.4"
+}

@@ -1,0 +1,39 @@
+{
+ "download_verified": true,
+ "verify_tail": "all files verified against data/sources.json",
+ "windows": {
+  "v2r0125": {
+   "sessions": 52,
+   "requests": 1472,
+   "expected": [
+    52,
+    1472
+   ],
+   "match": true
+  },
+  "v2r0412": {
+   "sessions": 54,
+   "requests": 1011,
+   "expected": [
+    54,
+    1011
+   ],
+   "match": true
+  },
+  "v2d0503": {
+   "sessions": 260,
+   "requests": 4890,
+   "expected": [
+    260,
+    4890
+   ],
+   "match": true
+  }
+ },
+ "q2_selector_v2r0421": {
+  "sha256_regenerated": "ff62179da83d9cb99a422b8f4e29c25afba40b801ed953aae198cd9bd224ae1b",
+  "sha256_recorded": "ff62179da83d9cb99a422b8f4e29c25afba40b801ed953aae198cd9bd224ae1b",
+  "match": true
+ },
+ "passed": true
+}

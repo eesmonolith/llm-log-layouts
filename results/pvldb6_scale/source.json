@@ -1,0 +1,167 @@
+{
+  "totals": {
+    "sessions": 9078,
+    "requests": 206915,
+    "messages": 914671,
+    "body_B": 29996366328,
+    "occurrences": 9256975,
+    "hits": {
+      "rare1": 99,
+      "rare2": 182,
+      "rare3": 184,
+      "medium": 3095,
+      "common": 8194
+    }
+  },
+  "shards": [
+    {
+      "shard": "0005",
+      "sessions": 1736,
+      "requests": 37343,
+      "messages": 95033,
+      "body_B": 5907727239,
+      "occurrences": 1541554,
+      "hits": {
+        "rare1": 75,
+        "rare2": 143,
+        "rare3": 117,
+        "medium": 467,
+        "common": 1223
+      }
+    },
+    {
+      "shard": "0007",
+      "sessions": 3710,
+      "requests": 64251,
+      "messages": 150813,
+      "body_B": 4521666733,
+      "occurrences": 2639626,
+      "hits": {
+        "rare1": 0,
+        "rare2": 0,
+        "rare3": 0,
+        "medium": 774,
+        "common": 3381
+      }
+    },
+    {
+      "shard": "0006",
+      "sessions": 935,
+      "requests": 41112,
+      "messages": 105306,
+      "body_B": 4676791443,
+      "occurrences": 2579363,
+      "hits": {
+        "rare1": 0,
+        "rare2": 0,
+        "rare3": 0,
+        "medium": 21,
+        "common": 935
+      }
+    },
+    {
+      "shard": "0003",
+      "sessions": 745,
+      "requests": 25440,
+      "messages": 445509,
+      "body_B": 4814388985,
+      "occurrences": 924995,
+      "hits": {
+        "rare1": 7,
+        "rare2": 13,
+        "rare3": 22,
+        "medium": 712,
+        "common": 727
+      }
+    },
+    {
+      "shard": "0004",
+      "sessions": 265,
+      "requests": 5294,
+      "messages": 22966,
+      "body_B": 1475891295,
+      "occurrences": 183308,
+      "hits": {
+        "rare1": 17,
+        "rare2": 26,
+        "rare3": 30,
+        "medium": 260,
+        "common": 264
+      }
+    },
+    {
+      "shard": "0008",
+      "sessions": 800,
+      "requests": 11859,
+      "messages": 33426,
+      "body_B": 555697976,
+      "occurrences": 242635,
+      "hits": {
+        "rare1": 0,
+        "rare2": 0,
+        "rare3": 0,
+        "medium": 13,
+        "common": 797
+      }
+    },
+    {
+      "shard": "0002",
+      "sessions": 463,
+      "requests": 13307,
+      "messages": 38046,
+      "body_B": 4952198415,
+      "occurrences": 826621,
+      "hits": {
+        "rare1": 0,
+        "rare2": 0,
+        "rare3": 8,
+        "medium": 463,
+        "common": 463
+      }
+    },
+    {
+      "shard": "0001",
+      "sessions": 274,
+      "requests": 5139,
+      "messages": 15968,
+      "body_B": 1551951493,
+      "occurrences": 229247,
+      "hits": {
+        "rare1": 0,
+        "rare2": 0,
+        "rare3": 6,
+        "medium": 236,
+        "common": 255
+      }
+    },
+    {
+      "shard": "0000",
+      "sessions": 150,
+      "requests": 3170,
+      "messages": 7604,
+      "body_B": 1540052749,
+      "occurrences": 89626,
+      "hits": {
+        "rare1": 0,
+        "rare2": 0,
+        "rare3": 1,
+        "medium": 149,
+        "common": 149
+      }
+    }
+  ],
+  "checked": true,
+  "script": "bbed4e17bc41dda311ca428faccaeadf5147fe729cef9489c16137e573a8015c",
+  "stream": "b7b2dd2cb57ceb865baf901a7ba0a5669a7d10654976c62addbe241f696c5bd3",
+  "pins": [
+    "f7cd079798f47b7610963c08105055b935316c6223f74d3fc03c401348590011",
+    "ef6fb9129aae06a155cc01f1868a707f1544fe9ae11df3c04fff3e71a964ac2c",
+    "d380ea81f8ac2ee05c0ace3a7ac7896272fc437e1e3b3a47d90de544b525477e",
+    "e7ab71e7eae7dd44197a448dbee512407a2a0ae0382b58f5f8a36633edba7d9e",
+    "283f16603e52d9d1c82b1a4a826f3ee7c09916bae036e950ed1bae683037fc80",
+    "f17f9f64139860b628cab938771f91dd141952f14eb21f88fa62df335c0f4d84",
+    "fd5e280a14b4b2116c1cdcb0b1cb945da66280d999f3c56f8848a74fdb6247e3",
+    "d22806edf2baff6ce13a63b1f6347d7b30012624222344ebe8ed82f0d84ed3d6",
+    "2aa8507830af585ac977820210adc4fc80abb7a0bbcb89bc23b6a780ff55d064"
+  ]
+}

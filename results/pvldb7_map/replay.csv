@@ -1,0 +1,3 @@
+workload,stage,source,requests,sessions,request_B,message_B,saving_pct
+swe_agent,full3g_r4,e7_cells_slot0.csv,56421,2097,14803961,11042797,25.40647061
+swe_rebench,full3g_v2,e7_cells_slot2.csv,19283,300,12809924,9129083,28.73429226

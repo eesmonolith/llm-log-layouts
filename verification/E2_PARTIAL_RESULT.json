@@ -1,0 +1,124 @@
+{
+ "group": "e2-ohs21",
+ "steps": {
+  "download_s": 11.7,
+  "stage_s": 4.8,
+  "e2_sweep_s": 777.5
+ },
+ "cells": 12,
+ "cells_within_tolerance": 12,
+ "max_abs_rel_diff": 0.000262,
+ "comparison": [
+  {
+   "view": "msg",
+   "key": "sess",
+   "cfg": "B1",
+   "new_B": 7523869,
+   "saved_B": 7523869,
+   "rel_diff": 0.0,
+   "within": true
+  },
+  {
+   "view": "msg",
+   "key": "sess",
+   "cfg": "B16",
+   "new_B": 4911645,
+   "saved_B": 4910358,
+   "rel_diff": 0.000262,
+   "within": true
+  },
+  {
+   "view": "msg",
+   "key": "sess",
+   "cfg": "percol",
+   "new_B": 4674216,
+   "saved_B": 4674216,
+   "rel_diff": 0.0,
+   "within": true
+  },
+  {
+   "view": "msg",
+   "key": "time",
+   "cfg": "B1",
+   "new_B": 9854798,
+   "saved_B": 9854798,
+   "rel_diff": 0.0,
+   "within": true
+  },
+  {
+   "view": "msg",
+   "key": "time",
+   "cfg": "B16",
+   "new_B": 5721529,
+   "saved_B": 5721664,
+   "rel_diff": -2.4e-05,
+   "within": true
+  },
+  {
+   "view": "msg",
+   "key": "time",
+   "cfg": "percol",
+   "new_B": 5091213,
+   "saved_B": 5091346,
+   "rel_diff": -2.6e-05,
+   "within": true
+  },
+  {
+   "view": "req",
+   "key": "sess",
+   "cfg": "B1",
+   "new_B": 106830619,
+   "saved_B": 106830619,
+   "rel_diff": 0.0,
+   "within": true
+  },
+  {
+   "view": "req",
+   "key": "sess",
+   "cfg": "B16",
+   "new_B": 13379579,
+   "saved_B": 13379419,
+   "rel_diff": 1.2e-05,
+   "within": true
+  },
+  {
+   "view": "req",
+   "key": "sess",
+   "cfg": "percol",
+   "new_B": 7161100,
+   "saved_B": 7160919,
+   "rel_diff": 2.5e-05,
+   "within": true
+  },
+  {
+   "view": "req",
+   "key": "time",
+   "cfg": "B1",
+   "new_B": 228391172,
+   "saved_B": 228391172,
+   "rel_diff": 0.0,
+   "within": true
+  },
+  {
+   "view": "req",
+   "key": "time",
+   "cfg": "B16",
+   "new_B": 57640559,
+   "saved_B": 57640567,
+   "rel_diff": -0.0,
+   "within": true
+  },
+  {
+   "view": "req",
+   "key": "time",
+   "cfg": "percol",
+   "new_B": 13382756,
+   "saved_B": 13382875,
+   "rel_diff": -9e-06,
+   "within": true
+  }
+ ],
+ "passed": true,
+ "tolerance": 0.001,
+ "saved_run": "results/eab/rev10/e2/e2_final.csv (Linux VM)"
+}

@@ -1,0 +1,68 @@
+{
+  "canonical_B": 159436997,
+  "day": "2026-01-21",
+  "env": {
+    "cpu_count": 12,
+    "machine": "arm64",
+    "memory_B": 25769803776,
+    "os_version": "26.5.1",
+    "pyarrow": "23.0.1",
+    "python": "3.11.14",
+    "system": "Darwin",
+    "zstd": 10507
+  },
+  "index_sha256": "18f7e7da76dfec09fdc5ce16525978139b072153526a0d53eb7d625b9dedbafc",
+  "inputs": "2f129410917397811927a781cca971b08e6d83c032410a5fa64c08227006db97",
+  "messages": 4640,
+  "rep": 0,
+  "requests": 1891,
+  "runner": "5dd1162d346e9350a768024d9f2420a2253f21c5a3f81ed05d1a1fa447a28711",
+  "sessions": 93,
+  "started": "2026-12-28T23:39:32Z",
+  "tables": {
+    "arr_api": {
+      "bytes_on_disk": 1286917,
+      "data_compressed_bytes": 1275434,
+      "data_uncompressed_bytes": 159584495,
+      "ddl": "CREATE TABLE arr_api (sid String CODEC(ZSTD(3, 27)), turn Int32 CODEC(ZSTD(3, 27)), tenant Nullable(String) CODEC(ZSTD(3, 27)), ts Float64 CODEC(ZSTD(3, 27)), tokens Int64 CODEC(ZSTD(3, 27)), body String CODEC(ZSTD(3, 27))) ENGINE=MergeTree ORDER BY (sid, turn) SETTINGS min_compress_block_size=134217728,max_compress_block_size=134217728,old_parts_lifetime=1,cleanup_delay_period=1,cleanup_delay_period_random_add=0,max_cleanup_delay_period=1,index_granularity=8192,min_bytes_for_wide_part=0,min_rows_for_wide_part=0",
+      "initial_parts": 1,
+      "level": 1,
+      "max_frame_input_B": 134217728,
+      "part_type": "Wide",
+      "parts": 1,
+      "rows": 1891,
+      "stream_sha256": "fe4140fbba5bf9910139912ff6bb28a85e8e13b9fcc11a988c491fd9bafe7ea3",
+      "verified": true
+    },
+    "arr_msg": {
+      "bytes_on_disk": 1011629,
+      "data_compressed_bytes": 998531,
+      "data_uncompressed_bytes": 10085403,
+      "ddl": "CREATE TABLE arr_msg (sid String CODEC(ZSTD(3, 27)), ord Int32 CODEC(ZSTD(3, 27)), parent Int32 CODEC(ZSTD(3, 27)), role LowCardinality(String) CODEC(ZSTD(3, 27)), content Nullable(String) CODEC(ZSTD(3, 27)), tool_name Nullable(String) CODEC(ZSTD(3, 27)), tokens Int64 CODEC(ZSTD(3, 27)), ts Float64 CODEC(ZSTD(3, 27)), usr String CODEC(ZSTD(3, 27)), extra Nullable(String) CODEC(ZSTD(3, 27))) ENGINE=MergeTree ORDER BY (sid, ord) SETTINGS min_compress_block_size=134217728,max_compress_block_size=134217728,old_parts_lifetime=1,cleanup_delay_period=1,cleanup_delay_period_random_add=0,max_cleanup_delay_period=1,index_granularity=8192,min_bytes_for_wide_part=0,min_rows_for_wide_part=0",
+      "initial_parts": 1,
+      "level": 1,
+      "max_frame_input_B": 9531198,
+      "part_type": "Wide",
+      "parts": 1,
+      "rows": 4640,
+      "stream_sha256": "c2bbcfd8c6b59712e67c5bbd83cabe3172edbdfa619a76dfb482b8c64d7e9154",
+      "verified": true
+    },
+    "arr_req": {
+      "bytes_on_disk": 22113,
+      "data_compressed_bytes": 14751,
+      "data_uncompressed_bytes": 327239,
+      "ddl": "CREATE TABLE arr_req (sid String CODEC(ZSTD(3, 27)), turn Int32 CODEC(ZSTD(3, 27)), ts Float64 CODEC(ZSTD(3, 27)), tokens Int64 CODEC(ZSTD(3, 27)), ords Array(Int32) CODEC(ZSTD(3, 27))) ENGINE=MergeTree ORDER BY (sid, turn) SETTINGS min_compress_block_size=134217728,max_compress_block_size=134217728,old_parts_lifetime=1,cleanup_delay_period=1,cleanup_delay_period_random_add=0,max_cleanup_delay_period=1,index_granularity=8192",
+      "initial_parts": 1,
+      "level": 1,
+      "max_frame_input_B": 234580,
+      "part_type": "Compact",
+      "parts": 1,
+      "rows": 1891,
+      "stream_sha256": "9247c3fe9c57ccdb0317b87c276d657bc240bc78bc3e81b102bb0437db568b84",
+      "verified": true
+    }
+  },
+  "tag": null,
+  "version": "26.10.2.103"
+}

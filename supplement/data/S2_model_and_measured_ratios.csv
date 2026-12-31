@@ -1,0 +1,19 @@
+tag,view,seed,cfg,model,predicted_ratio_400_over_100,measured_ratio_400_over_100,comparison_kind,failed_merges
+full10g_v2,req,1,W27,chunk64,2.058741249021137,1.9959227232182328,time-key bytes change Na400/Na100; no bulk calibration or sess-key invariance assumption,0
+full10g_v2,req,1,W27,message_hash,2.055206081711896,1.9959227232182328,time-key bytes change Na400/Na100; no bulk calibration or sess-key invariance assumption,0
+full10g_v2,req,1,W27,session_prefix,2.1139475250194057,1.9959227232182328,time-key bytes change Na400/Na100; no bulk calibration or sess-key invariance assumption,0
+full10g_v2,req,2,W27,chunk64,2.0283366970703463,1.9511692722950007,time-key bytes change Na400/Na100; no bulk calibration or sess-key invariance assumption,0
+full10g_v2,req,2,W27,message_hash,2.027884158272237,1.9511692722950007,time-key bytes change Na400/Na100; no bulk calibration or sess-key invariance assumption,0
+full10g_v2,req,2,W27,session_prefix,2.0830779403782964,1.9511692722950007,time-key bytes change Na400/Na100; no bulk calibration or sess-key invariance assumption,0
+full10g_v2,req,3,W27,chunk64,1.9991283958327304,1.939772764047965,time-key bytes change Na400/Na100; no bulk calibration or sess-key invariance assumption,0
+full10g_v2,req,3,W27,message_hash,1.99775265318866,1.939772764047965,time-key bytes change Na400/Na100; no bulk calibration or sess-key invariance assumption,0
+full10g_v2,req,3,W27,session_prefix,2.0530007831531223,1.939772764047965,time-key bytes change Na400/Na100; no bulk calibration or sess-key invariance assumption,0
+full3g_r4,req,1,W27,chunk64,1.5601349914345708,1.4729283354259484,time-key bytes change Na400/Na100; no bulk calibration or sess-key invariance assumption,0
+full3g_r4,req,1,W27,message_hash,1.5555372791289614,1.4729283354259484,time-key bytes change Na400/Na100; no bulk calibration or sess-key invariance assumption,0
+full3g_r4,req,1,W27,session_prefix,1.5550644009756434,1.4729283354259484,time-key bytes change Na400/Na100; no bulk calibration or sess-key invariance assumption,0
+full3g_r4,req,2,W27,chunk64,1.580990276868327,1.477611293121937,time-key bytes change Na400/Na100; no bulk calibration or sess-key invariance assumption,0
+full3g_r4,req,2,W27,message_hash,1.5889203415303972,1.477611293121937,time-key bytes change Na400/Na100; no bulk calibration or sess-key invariance assumption,0
+full3g_r4,req,2,W27,session_prefix,1.5871589940627142,1.477611293121937,time-key bytes change Na400/Na100; no bulk calibration or sess-key invariance assumption,0
+full3g_r4,req,3,W27,chunk64,1.5904390619425897,1.501547755760017,time-key bytes change Na400/Na100; no bulk calibration or sess-key invariance assumption,0
+full3g_r4,req,3,W27,message_hash,1.5918835048200366,1.501547755760017,time-key bytes change Na400/Na100; no bulk calibration or sess-key invariance assumption,0
+full3g_r4,req,3,W27,session_prefix,1.58938988895568,1.501547755760017,time-key bytes change Na400/Na100; no bulk calibration or sess-key invariance assumption,0

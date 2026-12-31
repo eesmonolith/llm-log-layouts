@@ -1,0 +1,93 @@
+[
+  {
+    "id": "attempt_1",
+    "start_utc": "2026-12-28T05:19:28Z",
+    "cells_started": 10,
+    "cells_complete": 9,
+    "runner_sha256": "3370a4bb321339c113f22ce7a22f6c514e13ce20c99cc51eedc98eed5e24f2d2",
+    "failed_cell": [
+      "v2r0412",
+      "128",
+      "message"
+    ],
+    "error_code": 241,
+    "failed_operation": "SELECT"
+  },
+  {
+    "id": "pilot",
+    "start_utc": "2026-12-28T05:19:16Z",
+    "cells_started": 3,
+    "cells_complete": 3,
+    "runner_sha256": "3370a4bb321339c113f22ce7a22f6c514e13ce20c99cc51eedc98eed5e24f2d2"
+  },
+  {
+    "id": "probe_2",
+    "start_utc": "2026-12-28T05:20:27Z",
+    "cells_started": 1,
+    "cells_complete": 0,
+    "runner_sha256": "aa6e1b46374f9fca3d32a6f2c0672a7945d01074fedc40e29bd2eb2a4229f45e",
+    "failed_cell": [
+      "v2r0412",
+      "128",
+      "message"
+    ],
+    "error_code": 241,
+    "failed_operation": "INSERT"
+  },
+  {
+    "id": "probe_3",
+    "start_utc": "2026-12-28T05:20:40Z",
+    "cells_started": 1,
+    "cells_complete": 0,
+    "runner_sha256": "705b9c7a9d922109b58359077fea93c515ed11fb39161600f7d9406157691812",
+    "failed_cell": [
+      "v2r0412",
+      "128",
+      "message"
+    ],
+    "error_code": 241,
+    "failed_operation": "INSERT"
+  },
+  {
+    "id": "probe_4",
+    "start_utc": "2026-12-28T05:20:53Z",
+    "cells_started": 2,
+    "cells_complete": 1,
+    "runner_sha256": "19af172727c0edf72c999fc55cedfde14e537571a7325da61c6ad64083e013b5",
+    "failed_cell": [
+      "v2r0412",
+      "128",
+      "append"
+    ],
+    "error_code": 241,
+    "failed_operation": "INSERT"
+  },
+  {
+    "id": "probe_5",
+    "start_utc": "2026-12-28T05:21:11Z",
+    "cells_started": 1,
+    "cells_complete": 0,
+    "runner_sha256": "edcb6fff707f7918aa89c75fae588eb9a4eec7a35f6a9aeb6a461888783716c3",
+    "failed_cell": [
+      "v2r0412",
+      "128",
+      "message"
+    ],
+    "error_code": 241,
+    "failed_operation": "INSERT"
+  },
+  {
+    "id": "round_b128",
+    "start_utc": "2026-12-28T05:23:57Z",
+    "cells_started": 24,
+    "cells_complete": 24,
+    "runner_sha256": "edcb6fff707f7918aa89c75fae588eb9a4eec7a35f6a9aeb6a461888783716c3"
+  },
+  {
+    "id": "round_b16",
+    "start_utc": "2026-12-28T05:21:26Z",
+    "cells_started": 24,
+    "cells_complete": 24,
+    "runner_sha256": "edcb6fff707f7918aa89c75fae588eb9a4eec7a35f6a9aeb6a461888783716c3"
+  }
+]

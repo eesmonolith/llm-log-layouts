@@ -1,0 +1,53 @@
+{
+  "sample": "v2d0503",
+  "split512_B": 3474861,
+  "projected512_B": 3037141,
+  "source_cuts": [
+    134217728,
+    268435456,
+    402653184,
+    499808229
+  ],
+  "projected_lengths": [
+    26410475,
+    8071897,
+    9477065,
+    11810733
+  ],
+  "projected128_B": 3037141,
+  "requests": 4890,
+  "body_B": 499808229,
+  "body_sha256": "7d53d73cb70f25ad9092e68b69b81496abde828554e7077f62b3c84c389f3c8d",
+  "first": 25624,
+  "repeats": 186813,
+  "empty_after_elision": 0,
+  "nearest_max_B": 636867,
+  "elided_body_B": 55770170,
+  "elided_sha256": "fa3a845d7ca202ee7e64a05e729e821cae5c2b20014a5a456ec6764c04100559",
+  "first128": {
+    "frame_header_B": 9,
+    "checksum_B": 0,
+    "frames": 1,
+    "block_header_B": 1377,
+    "literal_section_B": 442819,
+    "decoded_literals_B": 613536,
+    "sequence_section_B": 2385938,
+    "sequences": 802453,
+    "compressed_blocks": 459,
+    "zstd_B": 2830143,
+    "decoded_matches_B": 55156634
+  },
+  "first512": {
+    "frame_header_B": 9,
+    "checksum_B": 0,
+    "frames": 1,
+    "block_header_B": 1377,
+    "literal_section_B": 442819,
+    "decoded_literals_B": 613536,
+    "sequence_section_B": 2385938,
+    "sequences": 802453,
+    "compressed_blocks": 459,
+    "zstd_B": 2830143,
+    "decoded_matches_B": 55156634
+  }
+}

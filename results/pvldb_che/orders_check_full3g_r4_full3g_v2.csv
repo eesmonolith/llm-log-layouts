@@ -1,0 +1,7 @@
+tag,order,requests,n_inserts,mean_active,msgs_in_order,msgs_in_parquet
+full3g_r4,bulk,56421,723,,114939,114939
+full3g_r4,na25,56421,722,25.0,114939,114939
+full3g_r4,na100,56421,722,100.0,114939,114939
+full3g_r4,na400,56421,723,400.0,114939,114939
+full3g_v2,bulk,19283,733,,39169,39169
+full3g_v2,n1000,19283,733,,39169,39169

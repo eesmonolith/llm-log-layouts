@@ -1,0 +1,66 @@
+{
+  "measurement_status": "saved measurements; no new benchmark",
+  "font": {
+    "family": "Times New Roman",
+    "resolved_path": "/System/Library/Fonts/Supplemental/Times New Roman.ttf",
+    "font_file_sha256": "f3b4ffff71c2a0c7227d37497683b2498fb2d0a4e8beae26f022e3ccfcaabfa3",
+    "minimum_pt": 8.5,
+    "mathtext": "stix"
+  },
+  "comparison": "fully merged request/message ratio at session key; timestamp input",
+  "points": [
+    {
+      "sample": "v2d0224",
+      "default": 4.197956634246453,
+      "tuned": 1.2946452038520575
+    },
+    {
+      "sample": "v2d0128",
+      "default": 6.506451337263949,
+      "tuned": 1.3742478335618662
+    },
+    {
+      "sample": "v2d0503",
+      "default": 3.853628230616302,
+      "tuned": 1.2975994027685815
+    },
+    {
+      "sample": "v2d0423",
+      "default": 6.342984189723321,
+      "tuned": 1.3186231748477064
+    },
+    {
+      "sample": "v2r0125",
+      "default": 2.5767918088737205,
+      "tuned": 1.1193414205405783
+    },
+    {
+      "sample": "v2r0412",
+      "default": 13.85913043478261,
+      "tuned": 1.63314213836478
+    },
+    {
+      "sample": "v2r0421",
+      "default": 3.3130197196483726,
+      "tuned": 1.2298298632538123
+    },
+    {
+      "sample": "ohs21",
+      "default": 14.34578954197483,
+      "tuned": 1.5404262955099202
+    },
+    {
+      "sample": "v2all",
+      "default": 6.607552158342807,
+      "tuned": 1.346663938136338
+    }
+  ],
+  "sources": {
+    "results/eab/rev9/i1_tuned/headline_table.csv": "cedcead113013f5dc411277c37661d07b4fee2d827efd0bc8f2032c19e990a3e",
+    "results/eab/linux/v2_all/inflation.csv": "2adcf1c389698d1445779501894cba4069c9bee08c811de83ff1a78b3aa9f616",
+    "results/eab/rev10/e1b/e1_summary_slot0.csv": "3eeeb4bc957ec1b4d34aab311cc9235f2a035d201fa451fa959b548a38c3070d"
+  },
+  "previous_panel_a_values_preserved": true,
+  "removed_panels": "key/window and merge-memory previews; exact results retained in their result tables",
+  "y_axis": "ratio, logarithmic base2; above1 means smaller message table"
+}

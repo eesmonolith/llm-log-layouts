@@ -1,0 +1,4 @@
+sample,source,json_B,typed_B,typed_prefix_B,normalized_B,background_merge_failures,typed_saving_of_json_normalization_gap_pct,normalization_saving_vs_typed_pct
+ohs21,Runpod encoding control,7159499,6994706,,4649027,0 for all three layouts,6.564223779432712,33.53506208838513
+v2r0421,Runpod encoding control,7056947,6741204,,5738149,0 for all three layouts,23.941725722968947,14.879463668507881
+v2r0421,Mac prefix control,7057769,6741204,6443741,5738149,req=2; typ=3; dlt=3; msg=1,23.989102923568907,14.879463668507881

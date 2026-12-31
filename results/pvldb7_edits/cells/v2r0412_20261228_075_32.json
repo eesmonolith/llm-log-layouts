@@ -1,0 +1,58 @@
+{
+  "aligned": 29296,
+  "arrow": "23.0.1",
+  "edited": 18488,
+  "eligible": 24651,
+  "input_B": 315420549,
+  "message_B": 1281743,
+  "message_rows": 20752,
+  "parts": {
+    "api": {
+      "bytes_on_disk": 1241645,
+      "data_compressed_bytes": 1231384,
+      "data_uncompressed_bytes": 315499407,
+      "ddl": "CREATE TABLE api (sid String CODEC(ZSTD(3, 27)), turn Int32 CODEC(ZSTD(3, 27)), tenant Nullable(String) CODEC(ZSTD(3, 27)), ts Float64 CODEC(ZSTD(3, 27)), tokens Int64 CODEC(ZSTD(3, 27)), body String CODEC(ZSTD(3, 27))) ENGINE=MergeTree ORDER BY (sid, turn) SETTINGS min_compress_block_size=134217728,max_compress_block_size=134217728,old_parts_lifetime=1,cleanup_delay_period=1,cleanup_delay_period_random_add=0,max_cleanup_delay_period=1",
+      "initial_parts": 4,
+      "level": 1,
+      "part_type": "Wide",
+      "parts": 1,
+      "rows": 1011
+    },
+    "msg_local": {
+      "bytes_on_disk": 1233952,
+      "data_compressed_bytes": 1215609,
+      "data_uncompressed_bytes": 217913214,
+      "ddl": "CREATE TABLE msg_local (sid String CODEC(ZSTD(3, 27)), ord Int32 CODEC(ZSTD(3, 27)), parent Int32 CODEC(ZSTD(3, 27)), role LowCardinality(String) CODEC(ZSTD(3, 27)), content Nullable(String) CODEC(ZSTD(3, 27)), tool_name Nullable(String) CODEC(ZSTD(3, 27)), tokens Int64 CODEC(ZSTD(3, 27)), ts Float64 CODEC(ZSTD(3, 27)), usr String CODEC(ZSTD(3, 27)), extra Nullable(String) CODEC(ZSTD(3, 27))) ENGINE=MergeTree ORDER BY (sid, ord) SETTINGS min_compress_block_size=134217728,max_compress_block_size=134217728,old_parts_lifetime=1,cleanup_delay_period=1,cleanup_delay_period_random_add=0,max_cleanup_delay_period=1",
+      "initial_parts": 4,
+      "level": 1,
+      "part_type": "Wide",
+      "parts": 1,
+      "rows": 20752
+    },
+    "req_idx": {
+      "bytes_on_disk": 47791,
+      "data_compressed_bytes": 41610,
+      "data_uncompressed_bytes": 183175,
+      "ddl": "CREATE TABLE req_idx (sid String CODEC(ZSTD(3, 27)), turn Int32 CODEC(ZSTD(3, 27)), ts Float64 CODEC(ZSTD(3, 27)), tokens Int64 CODEC(ZSTD(3, 27)), ords Array(Int32) CODEC(ZSTD(3, 27))) ENGINE=MergeTree ORDER BY (sid, turn) SETTINGS min_compress_block_size=134217728,max_compress_block_size=134217728,old_parts_lifetime=1,cleanup_delay_period=1,cleanup_delay_period_random_add=0,max_cleanup_delay_period=1",
+      "initial_parts": 1,
+      "level": 1,
+      "part_type": "Compact",
+      "parts": 1,
+      "rows": 1011
+    }
+  },
+  "pct": 75,
+  "platform": "Darwin-arm64",
+  "python": "3.11.14",
+  "req_count": 1011,
+  "request_B": 1241645,
+  "runner": "3e44d795e42507a316a9738528aac4f87bb7f418e6bc432a34274e6d438abda7",
+  "saved_pct": -3.229425479907703,
+  "seed": 20261228,
+  "started": "2026-12-28T06:26:25Z",
+  "tag": "v2r0412",
+  "verified_both": 1011,
+  "version": "26.10.2.103",
+  "width": 32,
+  "wrapper": "e5be03044d6c483648e84b1e4f6a49f5bc5bfd091422a33894c8b02be962c570"
+}

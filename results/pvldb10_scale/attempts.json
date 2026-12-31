@@ -1,0 +1,46 @@
+{
+  "unmeasured_attempts": [
+    {
+      "phase": "paired warm-up",
+      "status": "stopped",
+      "reason": "Historical SQL retained numeric values but dropped .0 on integral float timestamps. Probe 6 was 90 bytes short. Both server variants showed the same difference on 45 timestamps in an isolated check."
+    },
+    {
+      "phase": "port preflight",
+      "status": "stopped",
+      "reason": "Port pair could not yet be rebound. Diagnostics used an unused port."
+    },
+    {
+      "phase": "corrected SQL verification",
+      "status": "passed",
+      "matched_retrievals": 60,
+      "reason": "Both server variants restored .0 and matched all 30 canonical arrays before restarting all warm-ups."
+    },
+    {
+      "phase": "continuation preflight",
+      "status": "stopped",
+      "reason": "Missing Python symbol at metadata initialization, corrected before starting the database."
+    }
+  ],
+  "focused_follow_up": "Separate fresh server after the three-layout run. Twelve timed pairs using only typed requests and messages with client assembly. Include every pair. Run exactly one additional 12-pair series only if fewer than 10 pairs have zero system swap-ins AND zero swap-outs in the first series. Retain both series.",
+  "paired_stop": {
+    "rounds_finished": 9,
+    "guard_MiB": 256,
+    "swapouts_since_settling": 23704,
+    "reason": "The host recorded 16,280 pages of swap-out during the eighth JSON block and 7,424 during the ninth. The next block did not start.",
+    "scope": "All nine rounds are retained. The remaining three used a fresh server, the same tables, two new warm-up rounds and the scheduled layout orders and seeds. The focused rounds ran between these segments."
+  },
+  "continuation_stop": {
+    "rounds_finished": [
+      10,
+      11
+    ],
+    "guard_MiB": 256,
+    "round12": [
+      "typ",
+      "req"
+    ],
+    "swapouts_in_final_JSON_block": 27216,
+    "reason": "The system recorded another 27,216 pages of swap-out in the JSON block. The guard stopped the run before the message block. All completed calls were retained. Comparisons include only the 11 complete three-layout rounds. A separate server start exported the saved query log without more measurements."
+  }
+}

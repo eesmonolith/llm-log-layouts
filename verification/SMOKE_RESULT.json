@@ -1,0 +1,70 @@
+{
+ "package": "artifact_pvldb",
+ "python": "3.11.14",
+ "steps": {
+  "1_download_verified": {
+   "seconds": 10.3,
+   "log_tail": "all files verified against data/sources.json"
+  },
+  "2_stage": {
+   "seconds": 5.9,
+   "sessions": 300,
+   "requests": 8475,
+   "expected": [
+    300,
+    8475
+   ],
+   "passed": true
+  },
+  "3_worked_example_table": {
+   "seconds": 0.8,
+   "byte_identical_to_paper_pvldb_table": true,
+   "sha256": "5fdaa3917da9f13adb0c096296c2f72bd2cea37c896522de1cc60a590da6fce6"
+  },
+  "4_clickhouse_tables_B128_sess": {
+   "seconds": 144.5,
+   "cells": 2,
+   "passed": true,
+   "req_final_B": 7159390,
+   "req_vs_e2_saved": {
+    "saved": 7159545,
+    "rel_diff": -2.2e-05,
+    "within": true
+   },
+   "req_vs_i1_saved": {
+    "saved": 7159390,
+    "rel_diff": 0.0,
+    "within": true
+   },
+   "msg_final_B": 4647740,
+   "msg_vs_e2_saved": {
+    "saved": 4648955,
+    "rel_diff": -0.000261,
+    "within": true
+   },
+   "msg_vs_i1_saved": {
+    "saved": 4647668,
+    "rel_diff": 1.5e-05,
+    "within": true
+   }
+  },
+  "5_che_estimate": {
+   "seconds": 2.0,
+   "passed": true,
+   "req": {
+    "estimate_B": 7206600,
+    "saved_estimate_B": 7206600,
+    "rel_diff_to_saved_estimate": 0.0,
+    "rel_diff_to_new_final_bytes": 0.006594
+   },
+   "msg": {
+    "estimate_B": 4655642,
+    "saved_estimate_B": 4655642,
+    "rel_diff_to_saved_estimate": -0.0,
+    "rel_diff_to_new_final_bytes": 0.0017
+   }
+  }
+ },
+ "clickhouse": "ClickHouse local version 26.10.2.103 (official build).",
+ "passed": true
+}

@@ -1,0 +1,6 @@
+{
+  "attempts": [
+    {"run": "r1", "status": "stopped_before_timing", "detail": "After rebuilding the first index, the checker looked for a standalone .idx file. ClickHouse packed the smaller index into skp_idx.packed. The checker now handles both formats."},
+    {"run": "r2", "status": "completed_and_verified", "server_GiB": 5}
+  ]
+}

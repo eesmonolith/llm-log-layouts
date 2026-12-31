@@ -1,0 +1,27 @@
+{
+  "canonical_B": 315420549,
+  "layout": "json",
+  "q1_verified": 1011,
+  "q2_hits": [
+    48,
+    0
+  ],
+  "setting": "B16",
+  "source_receipt_sha256": "7ab307651a4c65867280b167118de9c7fa2b630a6a55e299fb737abc9cd53819",
+  "storage_B": 1492737,
+  "tables": {
+    "api": {
+      "bytes_on_disk": 1492737,
+      "data_compressed_bytes": 1482069,
+      "data_uncompressed_bytes": 315499407,
+      "ddl": "CREATE TABLE api (sid String CODEC(ZSTD(3, 24)), turn Int32 CODEC(ZSTD(3, 24)), tenant Nullable(String) CODEC(ZSTD(3, 24)), ts Float64 CODEC(ZSTD(3, 24)), tokens Int64 CODEC(ZSTD(3, 24)), body String CODEC(ZSTD(3, 24))) ENGINE=MergeTree ORDER BY (sid, turn) SETTINGS min_compress_block_size=16777216,max_compress_block_size=16777216,old_parts_lifetime=1,cleanup_delay_period=1,cleanup_delay_period_random_add=0,max_cleanup_delay_period=1",
+      "initial_parts": 4,
+      "level": 1,
+      "part_type": "Wide",
+      "parts": 1,
+      "rows": 1011
+    }
+  },
+  "tag": "v2r0412",
+  "version": "26.10.2.103"
+}

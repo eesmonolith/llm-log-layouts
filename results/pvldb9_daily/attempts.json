@@ -1,0 +1,36 @@
+{
+  "scope": "Storage only. No query timing.",
+  "preliminary_runner": "e39271dd99d36613b1f4b628da83d597c36937221367f199f6cf948b18d678d0",
+  "excluded_attempts": [
+    {
+      "phase": "preliminary",
+      "completed_builds": 5,
+      "failed": "2026-04-21 rep 2 typed OPTIMIZE",
+      "code": 241
+    },
+    {
+      "phase": "preliminary retry",
+      "completed_builds": 0,
+      "failed": "2026-04-21 rep 2 typed OPTIMIZE",
+      "code": 241
+    },
+    {
+      "phase": "first main run, incomplete cell only",
+      "retained_completed_builds": 23,
+      "failed": "2026-02-23 rep 0 JSON INSERT stopped by RSS guard",
+      "code": 394
+    }
+  ],
+  "change": "Initial Wide parts in the preliminary builds exhausted the ClickHouse allocation limit. Restarted all cells with Compact initial body parts and Wide final body parts. No preliminary measurement enters the CSV.",
+  "resumed": {
+    "days": [
+      "2026-02-23",
+      "2026-04-15",
+      "2026-04-20"
+    ],
+    "env": {
+      "MALLOC_CONF": "dirty_decay_ms:100,muzzy_decay_ms:100"
+    },
+    "change": "Allocator decay requested through the environment. Same runner, RSS guard, DDL and ClickHouse settings."
+  }
+}

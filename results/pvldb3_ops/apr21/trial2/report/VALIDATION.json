@@ -1,0 +1,42 @@
+{
+  "oracles": {
+    "error": {
+      "literal_sha256": "54a0e8c17ebb21a11f8a25b8042786ef7efe52441e6cc87e92c67e0c4c0c6e78",
+      "requests": 5628,
+      "sessions": 215,
+      "sha256": "8686bbb9d80962092f44d172a0f17055fb8308bb96fa902658c1f4c7c20f0fe2"
+    },
+    "rare": {
+      "literal_sha256": "f583b85acdd9f238020606e821f3efa030d1b814d7c80e44692f175eb38746d2",
+      "requests": 108,
+      "sessions": 6,
+      "sha256": "7fd8934178c36125bd6a32ad3dbfab827ccce8ba3e898743792fcfdfa638bed4"
+    }
+  },
+  "timed": 1572,
+  "warmups": 280,
+  "queries": 1872,
+  "cold_verified": 786,
+  "warm_verified": 786,
+  "errors": 0,
+  "merged_B": {
+    "req": 8240553,
+    "typ": 7853684,
+    "msg": 6076482
+  },
+  "inputs": {
+    "results/pvldb3_ops/apr21/build_merges.csv": "dcfbc5e81c25a64ddf209fc4329d7888d984674fc7931e19557f0fd744a636a5",
+    "results/pvldb3_ops/apr21/env.json": "92b80f65cde50ac25eb2b5e30226915fee4fbd683be2723673f88e44b3c51f10",
+    "results/pvldb3_ops/apr21/server_slot0.json": "2f438754f331508105e65158fdfca450ce8b041fa83d5e77bdab56e6d2413495",
+    "results/pvldb3_ops/apr21/oracle.json": "b232b775ce0be112131e46b60ebf4ac4eaa1e080295a4403a3c96d310238aaa2",
+    "results/pvldb3_ops/apr21/build_parts.csv": "3660ace953af6c4386a0785cee532beeeb237800d801c5b214d14c9ef87896d2",
+    "results/pvldb3_ops/apr21/build.csv": "be44b3c1b025ddec2c65e7281d7917c5b6a1fcca4453276b7250dd49d021feb6",
+    "results/pvldb3_ops/apr21/trial2/times.csv": "5f405d7e857b8b3f6b71ba677075d01d64a40677e1403f6e3a565813318c5585",
+    "results/pvldb3_ops/apr21/trial2/env.json": "6c7e10ef7401d588a80195ce4e8139046650ed3d67fd37c889a341ecce8df388",
+    "results/pvldb3_ops/apr21/trial2/server_slot0.json": "a56842fe98b98b2b97023618788d21a2e5cdd082a5239c468c86af10b964a4af",
+    "results/pvldb3_ops/apr21/trial2/profile.csv": "b6184b4739fdbf2fdb4fabe4831cf36b96cb405c06a72b5d7e636f049c8bdc1c",
+    "results/pvldb3_ops/apr21/trial2/pages.json": "8d7d38090f2b838dd0f9e140b309884cb845e056ed52c78d83c61071ab96e417",
+    "results/pvldb3_ops/apr21/trial2/report/summary.csv": "6f67622c5cd18f9e51fd2431a48713d953142cdf43aeb4647c278dc6f22b1f78",
+    "code/pvldb3_ops/report.py": "ffe76e67a13f601a3795e9c867d7b50c57020ac0406b3b05f5323e399bd8e863"
+  }
+}

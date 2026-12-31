@@ -1,0 +1,68 @@
+{
+  "totals": {
+    "sessions": 9078,
+    "requests": 206915,
+    "messages": 914671,
+    "body_B": 29996366328,
+    "occurrences": 9256975,
+    "hits": {
+      "rare1": 99,
+      "rare2": 182,
+      "rare3": 184,
+      "medium": 3095,
+      "common": 8194
+    }
+  },
+  "tables": {
+    "arr_msg": {
+      "rows": 914671,
+      "RowBinary_B": 2442504249,
+      "bytes": 142500094,
+      "former_B": 142500255,
+      "uncompressed": 2468933173,
+      "former_uncompressed": 2468932597,
+      "exact": true
+    },
+    "arr_typ": {
+      "rows": 206915,
+      "RowBinary_B": 27004235662,
+      "bytes": 231748843,
+      "former_B": 231748843,
+      "uncompressed": 27264851371,
+      "former_uncompressed": 27264851371,
+      "exact": true
+    },
+    "arr_req": {
+      "rows": 206915,
+      "RowBinary_B": 45939203,
+      "bytes": 1997699,
+      "former_B": 1997699,
+      "uncompressed": 48822055,
+      "former_uncompressed": 48822055,
+      "exact": true
+    }
+  },
+  "measured_serial": 420,
+  "measured_burst_calls": 60,
+  "measured_bursts": 24,
+  "four_client_intersections": 12,
+  "cold_pages_zero": 210,
+  "warm_pages_full": 210,
+  "cold_positive_mark_misses": 210,
+  "warm_no_mark_misses": 210,
+  "serial_warmups": 70,
+  "burst_warmups": 16,
+  "sql_statements_including_warmups": 776,
+  "evidence": {
+    "timed/complete.json": "7bd421fb7196581dd7d08edb8bbc3aa0dba84a48deff80600e84e4359080b590",
+    "source.json": "7641eed76f732a7a2f917cdabc4f01f28337cda04164ffab294f52cb72bc2adf",
+    "stream/complete.json": "b7b2dd2cb57ceb865baf901a7ba0a5669a7d10654976c62addbe241f696c5bd3",
+    "oracle.json": "1403810f5cf2c3cb13cd8094b933fa3791f0520a623916a13602dfb49a742d5c",
+    "build/protocol.json": "b255a3b38a5c98bf0fc176a48d989269e20f2ca1201ecd2045cf380cfc7068d5"
+  },
+  "report_sha256": "6955bbba6b214c7a703dcfc7d0b9a4b1572e53d3d04663803e4540354b15e99a",
+  "derived": {
+    "serial.csv": "73f962cea6cc2fadf826ee8a690a9016434874919b2bcf9227c58493fe30e142",
+    "bursts.csv": "ba278d11afcbcaacf38eba5305b8b4275c2075bedd0bd655503b7ce4831f9d7f"
+  }
+}

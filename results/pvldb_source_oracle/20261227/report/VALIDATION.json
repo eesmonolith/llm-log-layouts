@@ -1,0 +1,14 @@
+{
+  "canonical_B": 10667001454,
+  "complete_sha256": "93841d9322319f24b8e8c70b403af92b5170bf79876396dd54269cc189c6bc0d",
+  "mismatched_bytes": 0,
+  "mismatched_keys": 0,
+  "q2_sets": 18,
+  "requests": 83279,
+  "samples": 8,
+  "sessions": 3678,
+  "source_files": 11,
+  "source_q2_symmetric_difference": 0,
+  "verification_sha256": "fadb9c5aec71686310314049dd49951cb3e982e07c425e67f61f47cbfe40553a",
+  "vm_subset": 6
+}

@@ -1,0 +1,14 @@
+<clickhouse>
+    <part_log><database>system</database><table>part_log</table><flush_interval_milliseconds>500</flush_interval_milliseconds></part_log>
+    <query_log><database>system</database><table>query_log</table><flush_interval_milliseconds>500</flush_interval_milliseconds></query_log>
+    <timezone>UTC</timezone>
+    <max_server_memory_usage_to_ram_ratio>0.33</max_server_memory_usage_to_ram_ratio>
+    <!-- rev9 resource limit: at most 2 concurrent merges (a tuned 128 MiB / ZSTD(3,27) merge tracks ~3.8 GB); the three number_of_free_entries thresholds are set to 0 so that pool pressure never lowers the merge size limit -->
+    <background_pool_size>2</background_pool_size>
+    <background_merges_mutations_concurrency_ratio>1</background_merges_mutations_concurrency_ratio>
+    <merge_tree><number_of_free_entries_in_pool_to_execute_mutation>0</number_of_free_entries_in_pool_to_execute_mutation><number_of_free_entries_in_pool_to_lower_max_size_of_merge>0</number_of_free_entries_in_pool_to_lower_max_size_of_merge><number_of_free_entries_in_pool_to_execute_optimize_entire_partition>0</number_of_free_entries_in_pool_to_execute_optimize_entire_partition></merge_tree>
+    <send_crash_reports><enabled>false</enabled></send_crash_reports>
+    <profiles><default/></profiles>
+    <quotas><default/></quotas>
+    <users><default><profile>default</profile><quota>default</quota><password></password><networks><ip>127.0.0.1</ip></networks><access_management>1</access_management></default></users>
+</clickhouse>

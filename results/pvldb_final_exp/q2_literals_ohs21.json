@@ -1,0 +1,58 @@
+{
+ "rare": [
+  {
+   "sha256": "320495caaca4d038",
+   "sessions": 6,
+   "sessions_total": 300
+  },
+  {
+   "sha256": "9eea6242471f9b39",
+   "sessions": 6,
+   "sessions_total": 300
+  },
+  {
+   "sha256": "1a62e95795ba20a3",
+   "sessions": 6,
+   "sessions_total": 300
+  }
+ ],
+ "medium": [
+  {
+   "sha256": "c3812fc4acb861d5",
+   "sessions": 122,
+   "sessions_total": 300
+  },
+  {
+   "sha256": "febb9f32c94e238e",
+   "sessions": 90,
+   "sessions_total": 300
+  },
+  {
+   "sha256": "9ae0606427e23531",
+   "sessions": 90,
+   "sessions_total": 300
+  }
+ ],
+ "common": [
+  {
+   "sha256": "76ed074a9305c040",
+   "sessions": 250,
+   "sessions_total": 300
+  },
+  {
+   "sha256": "cec9111de36d4a50",
+   "sessions": 247,
+   "sessions_total": 300
+  },
+  {
+   "sha256": "14f22c3ccfb754c8",
+   "sessions": 247,
+   "sessions_total": 300
+  }
+ ],
+ "paper_literal_equals_candidate0": {
+  "rare": true,
+  "medium": true,
+  "common": true
+ }
+}

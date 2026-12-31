@@ -1,0 +1,1489 @@
+{
+  "source_sha256": {
+    "paper/tables/r19_sources.json": "28f44fbbc1ea77dfabbe12795e94996d446be1e50cafe233eb3990cf13e0d32f",
+    "results/eab/rev9/i1_tuned/tuned_cells.csv": "8ccc95a2627136aafe81dbaf20941ef07faee1464dcf617bccd35d77f76fb473",
+    "results/eab/rev9/i1_tuned/headline_table.csv": "cedcead113013f5dc411277c37661d07b4fee2d827efd0bc8f2032c19e990a3e",
+    "results/eab/rev6/real_agent/v2d0224/arrival_bytes.csv": "7bade417c8e1aad0f7e847247e25bc456488f5e6720dd074dce53bd4e81fb055",
+    "results/eab/rev7/matrix/v2d0128/arrival_bytes.csv": "5036df7e9afcff567048cd31acb88705eb0af639bc4e61ac3f407ca8bfdf0813",
+    "results/eab/rev6/real_agent/v2d0503/arrival_bytes.csv": "c19f0e8c77d89c2df90e2c40e7cce931117239562208588c8851f221d095b476",
+    "results/eab/rev7/matrix/v2d0423/arrival_bytes.csv": "9b0f6c80e5395471a8d315693923ca79defe9b63eedddee841f18b2410ffa9c0",
+    "results/eab/rev7/matrix/v2r0125/arrival_bytes.csv": "3fe5d56dda28b4c59db6fbe3c5c6eb9c52a958fe6d24f6ead99ebae5ea4c275f",
+    "results/eab/rev7/matrix/v2r0412/arrival_bytes.csv": "4dbd3f55d98e20db07098b1adacac48f323d81379b78c8dab9e1b69c4addcacc",
+    "results/eab/rev7/matrix/v2r0421/arrival_bytes.csv": "cf79bffdf451fa106e9e08d44fc04cbafae82c179377ce873c17f786d0def729",
+    "results/eab/rev6/real_agent/ohs21/arrival_bytes.csv": "4b557f9231b4c5678320471ad266dd748416c1cf6f40453d545547d51b6c5e34",
+    "results/eab/linux/v2_all/inflation.csv": "2adcf1c389698d1445779501894cba4069c9bee08c811de83ff1a78b3aa9f616",
+    "results/eab/rev10/e1b/e1_summary_slot0.csv": "3eeeb4bc957ec1b4d34aab311cc9235f2a035d201fa451fa959b548a38c3070d",
+    "results/eab/rev11/20261105_845d8da0/practical/build_cells.csv": "4adce3e4fe387042e773017cc6ed245761a870b88b6a234b81aa414d6fe74b49",
+    "results/eab/rev11/20261105_845d8da0/practical/queries.csv": "87d816419d14274c20f1f77c3cad020f2e83ea29abf578ff8744cc0a58322a5e",
+    "results/eab/rev11/20261105_845d8da0/practical/observations.csv": "6444a540d533f30622c3f282ee8f5247df5cf922ea93c59f093db83c65fb817c"
+  },
+  "table_ledger_sha256": "28f44fbbc1ea77dfabbe12795e94996d446be1e50cafe233eb3990cf13e0d32f",
+  "registered_inputs_sha256": {
+    "results/eab/rev11/20261105_845d8da0/practical/completed.csv": "009864fb0f960e5182082d186af855294730fe8550eab128d42fff2dee3c4e88",
+    "results/eab/rev11/20261105_845d8da0/practical/tables.csv": "ece64b2fe3e056c2b8384b3cfafc2ebbf69aa59e10c15f629a5c96156fde10d6",
+    "results/eab/rev11/20261105_845d8da0/practical/queries.csv": "87d816419d14274c20f1f77c3cad020f2e83ea29abf578ff8744cc0a58322a5e",
+    "results/eab/rev11/20261105_845d8da0/practical/observations.csv": "6444a540d533f30622c3f282ee8f5247df5cf922ea93c59f093db83c65fb817c",
+    "results/eab/rev11/20261105_845d8da0/practical/concurrent_summary.csv": "ceb8fb2a5b02e434d90594cd175062d31f08789d990482450f3169478ffeabd9",
+    "results/eab/rev11/20261105_845d8da0/practical/concurrent.csv": "a1488f9da1044e26fb4aa45707671d7c0043193af27c318d7f75a9d26a29445c",
+    "results/eab/rev14/20261109_generalization_v1/practical_effects.csv": "945da91b400fa498e62ad62c423b6b26c89f21dd52a248e9db3ab8c6ef54e114",
+    "results/eab/rev14/20261109_generalization_v1/general_chat/cells.csv": "541459ba3310fae6107ddf87051ea11e6c99f84b5b9bd5b16523a75f943a1e9e",
+    "results/eab/rev14/20261109_generalization_v1/all_query_summaries.csv": "97e269e51bca7baf13f2a995e89af26861c525758f680bb675bf6b8e3d8d66c2",
+    "results/eab/rev14/20261109_generalization_v1/tool_trajectories/cells.csv": "b4600f12d6ade870d7afdf7b231af862b038c1297e96a6a0a7520d57f6601fa3",
+    "results/eab/rev14/20261109_generalization_v1/one_turn_negative/cells.csv": "972b0086209002d3b5d091b378a1f952ccf570a73ebc0b3689c7630762e871b7",
+    "results/eab/rev14/20261109_generalization_v1/oh_anchor/cells.csv": "43cf0c4d3298c872858fac723f45c5671b7927c20ea724151d2d9e080e0ccbe1",
+    "results/eab/rev12/20261105_night_abeb28/codec/cells.csv": "6e37f9a8e384f1a58fe251c7d0639a4f15096616715f169c9ddfd85b5f45f9cf",
+    "results/eab/rev12/20261105_night_abeb28/timestamp/cells.csv": "4c46f4c3fc8566a4840709fb8215014f102e5a52580ce1d067adca4042bb6c4e",
+    "results/eab/rev10/e1/e1_summary_slot0.csv": "e3c010969f7c9f892c5905a4327cc8dfd1256d8fec2a08a81cae1489e93bd47a",
+    "results/eab/rev10/e1/e1_summary_slot1.csv": "fe5ce7e5fbf68bd1689fa6f26b331a5073ec4694e58f06ce8b2328e44f93ea21",
+    "results/eab/rev10/e1/e1_summary_slot2.csv": "e48abea1463cd7ce5ff745af89404b5b27a188cb27a79e5760631399ca167c03",
+    "results/eab/rev13/20261106_night_722424/A/queries.csv": "b049d0c161468605716fb587b194fcd0a4195c03e22bb1f7848f785f3ac4065c",
+    "results/eab/rev13/20261106_night_722424/A/tables.csv": "1a6c4c714485a998895b1bb8003c8eb165b3713acf9f5d8fdab5092637858938",
+    "results/eab/rev10/e2/e2_final.csv": "4709df8af4bc721d43c72f742b5e4e066c45988193d455c45ee1a94fa131fabd",
+    "results/eab/rev10/e7/e7_cells_slot0.csv": "f367369fa6ddc8e2177a56a60f05bf43e9bb5ff648a184c30b468764d828d805",
+    "results/eab/rev10/e7/e7_cells_slot1.csv": "dae215f035092e1fb7497c65093f2143c390d1646bd68399019f08fb4585840f",
+    "results/eab/rev10/e7/e7_cells_slot2.csv": "20c56aa4fef45d3180fea58acb7ad49f53e18d75e0f5340a58576c675e47a76d",
+    "results/eab/rev12/20261105_night_abeb28/e7_resume/e7_cells_slot7.csv": "45c465ca36c6d9e825afe068d50cd0ac511a8eb55678d8c0fa34ad49451681ac",
+    "paper/tables/d9_cross_seed_rows.tex": "37eb207203b95204b0d60f21e8fd1047c2cb7bb9d9ba3c95f982a8679ed9b6e2",
+    "results/eab/rev6/a0/a0_rates.csv": "e47d99f49c20d1c933c0b76d85fd79ef62ee4b03dd17af2ebcbfa497aeba93a3",
+    "results/eab/linux/rep1/results/eab/rev5/blocks/sorted_tuned.csv": "55a067296fccbe8495660f151048fcf0f59e2ce4e5266d6e915e4a28af08bfc0",
+    "results/eab/linux/rep2/results/eab/rev5/blocks/sorted_tuned.csv": "e4e08f3319588dfb4c7eb4674d8882a2086fd354e17b373ab7634df2d49f1e36",
+    "results/eab/linux/rep3/results/eab/rev5/blocks/sorted_tuned.csv": "4c7c4887ff6ad2250cbc90601eab73ce1c2ce9d72b8714a3795f7aebe1c0fbe2",
+    "results/eab/rev10/e2/e2_repro.csv": "879ef40b5bdc01916b9eda3d614051722122d5b9cf03acf452d21d45c1b56ae0",
+    "results/eab/rev10/e1b/e1_summary_slot0.csv": "3eeeb4bc957ec1b4d34aab311cc9235f2a035d201fa451fa959b548a38c3070d",
+    "results/eab/rev10/e1b/README.md": "572e292e39a2a4e3115954927afc2373d2f04e89d7d9f6639ab89fa5cf189f88",
+    "paper/tables/d16_viewratio_rows.tex": "35a78ff8f64ad11e5a40578771fc0d92f082de5375dd14dc4fe3edaa5edc3091",
+    "paper/tables/f17_sample_rows.tex": "293e88362867ecb301181b68f93181fee83b7034cbcc28c9d05bddaed630a375",
+    "results/eab/rev10/e4/e4_cells_slot0.csv": "caaebef4417db14e5def38f1469785adcfa18cbe69e5d7f4b3933346f1115614",
+    "results/eab/rev10/e4/e4_cells_slot1.csv": "ea2b398f380ce78b4a28ac1a5b3cec72be2906293ad84a167248441e3171c914",
+    "results/eab/rev10/e4/e4_cells_slot2.csv": "f13f48ef06ad9ec26b33b8f3472fdb3e1a54a49afb501eea43c2b4e7e382e239"
+  },
+  "generator_sha256": "c63b9523f2f6befb4c6b917668e46946791637416a58f2cd9f119cb5feec72e7",
+  "font": {
+    "family": "Times New Roman",
+    "file": "/System/Library/Fonts/Supplemental/Times New Roman.ttf",
+    "file_sha256": "f3b4ffff71c2a0c7227d37497683b2498fb2d0a4e8beae26f022e3ccfcaabfa3",
+    "minimum_point_size": 8.5,
+    "mathtext": "stix"
+  },
+  "normalization": {
+    "integer_byte_counts": true,
+    "comparison_script_sha256": "84d0a44b478b8ce14d068099295043f735e7ae197a9f1991b6ebb4dfc4ffe1c1",
+    "points": [
+      {
+        "sample": "v2d0224",
+        "default": 4.197922896006673,
+        "B128": 1.2946452038520575,
+        "B128req_over_default_msg": 0.3516189725642243
+      },
+      {
+        "sample": "v2d0128",
+        "default": 6.5065867176675924,
+        "B128": 1.3742478335618662,
+        "B128req_over_default_msg": 1.0071663655704783
+      },
+      {
+        "sample": "v2d0503",
+        "default": 3.85334750741008,
+        "B128": 1.2975994027685815,
+        "B128req_over_default_msg": 0.8785251306579515
+      },
+      {
+        "sample": "v2d0423",
+        "default": 6.343124817685009,
+        "B128": 1.3186231748477066,
+        "B128req_over_default_msg": 0.8579852187503212
+      },
+      {
+        "sample": "v2r0125",
+        "default": 2.5763486518175163,
+        "B128": 1.1193414205405783,
+        "B128req_over_default_msg": 1.0976265366413112
+      },
+      {
+        "sample": "v2r0412",
+        "default": 13.854583259446247,
+        "B128": 1.63314213836478,
+        "B128req_over_default_msg": 0.564300889078967
+      },
+      {
+        "sample": "v2r0421",
+        "default": 3.313065494918646,
+        "B128": 1.2298298632538123,
+        "B128req_over_default_msg": 0.8383425379053776
+      },
+      {
+        "sample": "ohs21",
+        "default": 14.346240747600978,
+        "B128": 1.5404262955099202,
+        "B128req_over_default_msg": 0.9289723276307825
+      },
+      {
+        "sample": "v2all",
+        "default": 6.607552158342807,
+        "B128": 1.346663938136338,
+        "B128req_over_default_msg": 0.8550827609041023
+      }
+    ],
+    "labels": [
+      "Feb 24",
+      "Jan 28",
+      "May 3",
+      "Apr 23",
+      "Jan 25",
+      "Apr 12",
+      "Apr 21",
+      "OH",
+      "Exgentic 21 days"
+    ],
+    "roles": "OH=OpenHands run 1; Apr 21=Exgentic April 21"
+  },
+  "RQ2": {
+    "test_group": "R11 practical: two query logs, both layouts, four matched settings",
+    "points": [
+      {
+        "tag": "ohs21",
+        "layout": "req",
+        "points": [
+          {
+            "scope": "default",
+            "stored_B": 110563393,
+            "Q1_p50_ms": 8.2679,
+            "round_min_ms": 8.21145,
+            "round_max_ms": 8.47205,
+            "peak_merge_B": 464907198
+          },
+          {
+            "scope": "B16_W24",
+            "stored_B": 13379419,
+            "Q1_p50_ms": 11.2501,
+            "round_min_ms": 11.0881,
+            "round_max_ms": 11.354199999999999,
+            "peak_merge_B": 810867484
+          },
+          {
+            "scope": "tableB128_W27",
+            "stored_B": 7159390,
+            "Q1_p50_ms": 30.6366,
+            "round_min_ms": 30.6056,
+            "round_max_ms": 30.7331,
+            "peak_merge_B": 4115926724
+          },
+          {
+            "scope": "percol128_W27",
+            "stored_B": 7160919,
+            "Q1_p50_ms": 30.7888,
+            "round_min_ms": 30.72445,
+            "round_max_ms": 30.880200000000002,
+            "peak_merge_B": 1985061565
+          }
+        ]
+      },
+      {
+        "tag": "ohs21",
+        "layout": "msg",
+        "points": [
+          {
+            "scope": "default",
+            "stored_B": 7706785,
+            "Q1_p50_ms": 19.3373,
+            "round_min_ms": 19.2331,
+            "round_max_ms": 19.436,
+            "peak_merge_B": 159898444
+          },
+          {
+            "scope": "B16_W24",
+            "stored_B": 4910358,
+            "Q1_p50_ms": 27.6185,
+            "round_min_ms": 27.42745,
+            "round_max_ms": 27.9267,
+            "peak_merge_B": 821495130
+          },
+          {
+            "scope": "tableB128_W27",
+            "stored_B": 4647668,
+            "Q1_p50_ms": 63.4177,
+            "round_min_ms": 62.5835,
+            "round_max_ms": 63.6845,
+            "peak_merge_B": 5271788023
+          },
+          {
+            "scope": "percol128_W27",
+            "stored_B": 4674216,
+            "Q1_p50_ms": 62.796,
+            "round_min_ms": 61.9585,
+            "round_max_ms": 63.466350000000006,
+            "peak_merge_B": 1009452861
+          }
+        ]
+      },
+      {
+        "tag": "v2r0421",
+        "layout": "req",
+        "points": [
+          {
+            "scope": "default",
+            "stored_B": 27888514,
+            "Q1_p50_ms": 6.2991,
+            "round_min_ms": 6.1668,
+            "round_max_ms": 6.4554,
+            "peak_merge_B": 464851898
+          },
+          {
+            "scope": "B16_W24",
+            "stored_B": 8240708,
+            "Q1_p50_ms": 10.8677,
+            "round_min_ms": 10.791,
+            "round_max_ms": 11.2158,
+            "peak_merge_B": 815066274
+          },
+          {
+            "scope": "tableB128_W27",
+            "stored_B": 7056947,
+            "Q1_p50_ms": 35.9707,
+            "round_min_ms": 35.7136,
+            "round_max_ms": 36.12635,
+            "peak_merge_B": 3408922479
+          },
+          {
+            "scope": "percol128_W27",
+            "stored_B": 7057368,
+            "Q1_p50_ms": 36.2688,
+            "round_min_ms": 36.176,
+            "round_max_ms": 36.45765,
+            "peak_merge_B": 1278188498
+          }
+        ]
+      },
+      {
+        "tag": "v2r0421",
+        "layout": "msg",
+        "points": [
+          {
+            "scope": "default",
+            "stored_B": 8417737,
+            "Q1_p50_ms": 15.6117,
+            "round_min_ms": 15.508600000000001,
+            "round_max_ms": 15.7348,
+            "peak_merge_B": 171916970
+          },
+          {
+            "scope": "B16_W24",
+            "stored_B": 6057302,
+            "Q1_p50_ms": 27.5006,
+            "round_min_ms": 27.3183,
+            "round_max_ms": 27.655949999999997,
+            "peak_merge_B": 811761180
+          },
+          {
+            "scope": "tableB128_W27",
+            "stored_B": 5738149,
+            "Q1_p50_ms": 72.0003,
+            "round_min_ms": 71.77265,
+            "round_max_ms": 72.32939999999999,
+            "peak_merge_B": 5312555796
+          },
+          {
+            "scope": "percol128_W27",
+            "stored_B": 5783920,
+            "Q1_p50_ms": 70.5337,
+            "round_min_ms": 70.51455,
+            "round_max_ms": 70.6034,
+            "peak_merge_B": 1047919460
+          }
+        ]
+      }
+    ],
+    "Q1_errorbars": "Observed min and max of five medians across the same 50 targets per round.",
+    "setting_axis": "Categoricalconfigurations;slightxoffsetonlyseparatesoverlappingseries;nosmoothedfit.",
+    "memory": "Largestsuccessfulindividualmerge-eventtrackedallocation,GiB;notRSS."
+  },
+  "RQ3": {
+    "panel_a": [
+      {
+        "series": "B128/W2+LDM",
+        "target_mean_open_sessions": [
+          25,
+          100,
+          400
+        ],
+        "request_message_ratios": [
+          2.760527209482129,
+          4.404597510442238,
+          9.039689862440879
+        ],
+        "raw_ledger_rows": [
+          {
+            "order": "na25",
+            "columns": [
+              "request insertion/session W128",
+              "request insertion/session W2",
+              "insertion-key request/message W128",
+              "insertion-key request/message W2"
+            ],
+            "values": [
+              "1.414542325415946675496712003734666054130",
+              "2.556448560403795554299233880414095671047",
+              "1.581787731254908886385462792321870968746",
+              "2.760527209482129279454502381991804834910"
+            ],
+            "sources": [
+              {
+                "file": "results/eab/rev10/e7/e7_cells_slot1.csv",
+                "line": 49,
+                "sha256": "dae215f035092e1fb7497c65093f2143c390d1646bd68399019f08fb4585840f",
+                "selector": {
+                  "tag": "full3g_r4",
+                  "order": "na25",
+                  "view": "req",
+                  "key": "time",
+                  "cfg_name": "W27",
+                  "state": "final"
+                }
+              },
+              {
+                "file": "results/eab/rev10/e7/e7_cells_slot1.csv",
+                "line": 40,
+                "sha256": "dae215f035092e1fb7497c65093f2143c390d1646bd68399019f08fb4585840f",
+                "selector": {
+                  "tag": "full3g_r4",
+                  "order": "na25",
+                  "view": "req",
+                  "key": "sess",
+                  "cfg_name": "W27",
+                  "state": "final"
+                }
+              },
+              {
+                "file": "results/eab/rev10/e7/e7_cells_slot1.csv",
+                "line": 55,
+                "sha256": "dae215f035092e1fb7497c65093f2143c390d1646bd68399019f08fb4585840f",
+                "selector": {
+                  "tag": "full3g_r4",
+                  "order": "na25",
+                  "view": "req",
+                  "key": "time",
+                  "cfg_name": "W21",
+                  "state": "final"
+                }
+              },
+              {
+                "file": "results/eab/rev10/e7/e7_cells_slot1.csv",
+                "line": 46,
+                "sha256": "dae215f035092e1fb7497c65093f2143c390d1646bd68399019f08fb4585840f",
+                "selector": {
+                  "tag": "full3g_r4",
+                  "order": "na25",
+                  "view": "req",
+                  "key": "sess",
+                  "cfg_name": "W21",
+                  "state": "final"
+                }
+              },
+              {
+                "file": "results/eab/rev10/e7/e7_cells_slot1.csv",
+                "line": 49,
+                "sha256": "dae215f035092e1fb7497c65093f2143c390d1646bd68399019f08fb4585840f",
+                "selector": {
+                  "tag": "full3g_r4",
+                  "order": "na25",
+                  "view": "req",
+                  "key": "time",
+                  "cfg_name": "W27",
+                  "state": "final"
+                }
+              },
+              {
+                "file": "results/eab/rev10/e7/e7_cells_slot1.csv",
+                "line": 67,
+                "sha256": "dae215f035092e1fb7497c65093f2143c390d1646bd68399019f08fb4585840f",
+                "selector": {
+                  "tag": "full3g_r4",
+                  "order": "na25",
+                  "view": "msg",
+                  "key": "time",
+                  "cfg_name": "W27",
+                  "state": "final"
+                }
+              },
+              {
+                "file": "results/eab/rev10/e7/e7_cells_slot1.csv",
+                "line": 55,
+                "sha256": "dae215f035092e1fb7497c65093f2143c390d1646bd68399019f08fb4585840f",
+                "selector": {
+                  "tag": "full3g_r4",
+                  "order": "na25",
+                  "view": "req",
+                  "key": "time",
+                  "cfg_name": "W21",
+                  "state": "final"
+                }
+              },
+              {
+                "file": "results/eab/rev10/e7/e7_cells_slot1.csv",
+                "line": 73,
+                "sha256": "dae215f035092e1fb7497c65093f2143c390d1646bd68399019f08fb4585840f",
+                "selector": {
+                  "tag": "full3g_r4",
+                  "order": "na25",
+                  "view": "msg",
+                  "key": "time",
+                  "cfg_name": "W21",
+                  "state": "final"
+                }
+              }
+            ],
+            "unmeasured": "bulk W2 not run; n/a rather than inferred"
+          },
+          {
+            "order": "na100",
+            "columns": [
+              "request insertion/session W128",
+              "request insertion/session W2",
+              "insertion-key request/message W128",
+              "insertion-key request/message W2"
+            ],
+            "values": [
+              "1.731549752123772819990541720557086039338",
+              "4.372097985965322432020778418673180735771",
+              "1.867153997223065137638335045305469390419",
+              "4.404597510442237902967737468186877871135"
+            ],
+            "sources": [
+              {
+                "file": "results/eab/rev10/e7/e7_cells_slot0.csv",
+                "line": 13,
+                "sha256": "f367369fa6ddc8e2177a56a60f05bf43e9bb5ff648a184c30b468764d828d805",
+                "selector": {
+                  "tag": "full3g_r4",
+                  "order": "na100",
+                  "view": "req",
+                  "key": "time",
+                  "cfg_name": "W27",
+                  "state": "final"
+                }
+              },
+              {
+                "file": "results/eab/rev10/e7/e7_cells_slot0.csv",
+                "line": 4,
+                "sha256": "f367369fa6ddc8e2177a56a60f05bf43e9bb5ff648a184c30b468764d828d805",
+                "selector": {
+                  "tag": "full3g_r4",
+                  "order": "na100",
+                  "view": "req",
+                  "key": "sess",
+                  "cfg_name": "W27",
+                  "state": "final"
+                }
+              },
+              {
+                "file": "results/eab/rev10/e7/e7_cells_slot0.csv",
+                "line": 19,
+                "sha256": "f367369fa6ddc8e2177a56a60f05bf43e9bb5ff648a184c30b468764d828d805",
+                "selector": {
+                  "tag": "full3g_r4",
+                  "order": "na100",
+                  "view": "req",
+                  "key": "time",
+                  "cfg_name": "W21",
+                  "state": "final"
+                }
+              },
+              {
+                "file": "results/eab/rev10/e7/e7_cells_slot0.csv",
+                "line": 10,
+                "sha256": "f367369fa6ddc8e2177a56a60f05bf43e9bb5ff648a184c30b468764d828d805",
+                "selector": {
+                  "tag": "full3g_r4",
+                  "order": "na100",
+                  "view": "req",
+                  "key": "sess",
+                  "cfg_name": "W21",
+                  "state": "final"
+                }
+              },
+              {
+                "file": "results/eab/rev10/e7/e7_cells_slot0.csv",
+                "line": 13,
+                "sha256": "f367369fa6ddc8e2177a56a60f05bf43e9bb5ff648a184c30b468764d828d805",
+                "selector": {
+                  "tag": "full3g_r4",
+                  "order": "na100",
+                  "view": "req",
+                  "key": "time",
+                  "cfg_name": "W27",
+                  "state": "final"
+                }
+              },
+              {
+                "file": "results/eab/rev10/e7/e7_cells_slot0.csv",
+                "line": 31,
+                "sha256": "f367369fa6ddc8e2177a56a60f05bf43e9bb5ff648a184c30b468764d828d805",
+                "selector": {
+                  "tag": "full3g_r4",
+                  "order": "na100",
+                  "view": "msg",
+                  "key": "time",
+                  "cfg_name": "W27",
+                  "state": "final"
+                }
+              },
+              {
+                "file": "results/eab/rev10/e7/e7_cells_slot0.csv",
+                "line": 19,
+                "sha256": "f367369fa6ddc8e2177a56a60f05bf43e9bb5ff648a184c30b468764d828d805",
+                "selector": {
+                  "tag": "full3g_r4",
+                  "order": "na100",
+                  "view": "req",
+                  "key": "time",
+                  "cfg_name": "W21",
+                  "state": "final"
+                }
+              },
+              {
+                "file": "results/eab/rev10/e7/e7_cells_slot0.csv",
+                "line": 37,
+                "sha256": "f367369fa6ddc8e2177a56a60f05bf43e9bb5ff648a184c30b468764d828d805",
+                "selector": {
+                  "tag": "full3g_r4",
+                  "order": "na100",
+                  "view": "msg",
+                  "key": "time",
+                  "cfg_name": "W21",
+                  "state": "final"
+                }
+              }
+            ],
+            "unmeasured": "bulk W2 not run; n/a rather than inferred"
+          },
+          {
+            "order": "na400",
+            "columns": [
+              "request insertion/session W128",
+              "request insertion/session W2",
+              "insertion-key request/message W128",
+              "insertion-key request/message W2"
+            ],
+            "values": [
+              "2.550460717911915601506921019313682331371",
+              "10.06710373321068025627910303039983620441",
+              "2.644244478936658106954544910195157094307",
+              "9.039689862440878622032440541239621212455"
+            ],
+            "sources": [
+              {
+                "file": "results/eab/rev10/e7/e7_cells_slot1.csv",
+                "line": 13,
+                "sha256": "dae215f035092e1fb7497c65093f2143c390d1646bd68399019f08fb4585840f",
+                "selector": {
+                  "tag": "full3g_r4",
+                  "order": "na400",
+                  "view": "req",
+                  "key": "time",
+                  "cfg_name": "W27",
+                  "state": "final"
+                }
+              },
+              {
+                "file": "results/eab/rev10/e7/e7_cells_slot1.csv",
+                "line": 4,
+                "sha256": "dae215f035092e1fb7497c65093f2143c390d1646bd68399019f08fb4585840f",
+                "selector": {
+                  "tag": "full3g_r4",
+                  "order": "na400",
+                  "view": "req",
+                  "key": "sess",
+                  "cfg_name": "W27",
+                  "state": "final"
+                }
+              },
+              {
+                "file": "results/eab/rev10/e7/e7_cells_slot1.csv",
+                "line": 19,
+                "sha256": "dae215f035092e1fb7497c65093f2143c390d1646bd68399019f08fb4585840f",
+                "selector": {
+                  "tag": "full3g_r4",
+                  "order": "na400",
+                  "view": "req",
+                  "key": "time",
+                  "cfg_name": "W21",
+                  "state": "final"
+                }
+              },
+              {
+                "file": "results/eab/rev10/e7/e7_cells_slot1.csv",
+                "line": 10,
+                "sha256": "dae215f035092e1fb7497c65093f2143c390d1646bd68399019f08fb4585840f",
+                "selector": {
+                  "tag": "full3g_r4",
+                  "order": "na400",
+                  "view": "req",
+                  "key": "sess",
+                  "cfg_name": "W21",
+                  "state": "final"
+                }
+              },
+              {
+                "file": "results/eab/rev10/e7/e7_cells_slot1.csv",
+                "line": 13,
+                "sha256": "dae215f035092e1fb7497c65093f2143c390d1646bd68399019f08fb4585840f",
+                "selector": {
+                  "tag": "full3g_r4",
+                  "order": "na400",
+                  "view": "req",
+                  "key": "time",
+                  "cfg_name": "W27",
+                  "state": "final"
+                }
+              },
+              {
+                "file": "results/eab/rev10/e7/e7_cells_slot1.csv",
+                "line": 31,
+                "sha256": "dae215f035092e1fb7497c65093f2143c390d1646bd68399019f08fb4585840f",
+                "selector": {
+                  "tag": "full3g_r4",
+                  "order": "na400",
+                  "view": "msg",
+                  "key": "time",
+                  "cfg_name": "W27",
+                  "state": "final"
+                }
+              },
+              {
+                "file": "results/eab/rev10/e7/e7_cells_slot1.csv",
+                "line": 19,
+                "sha256": "dae215f035092e1fb7497c65093f2143c390d1646bd68399019f08fb4585840f",
+                "selector": {
+                  "tag": "full3g_r4",
+                  "order": "na400",
+                  "view": "req",
+                  "key": "time",
+                  "cfg_name": "W21",
+                  "state": "final"
+                }
+              },
+              {
+                "file": "results/eab/rev10/e7/e7_cells_slot1.csv",
+                "line": 37,
+                "sha256": "dae215f035092e1fb7497c65093f2143c390d1646bd68399019f08fb4585840f",
+                "selector": {
+                  "tag": "full3g_r4",
+                  "order": "na400",
+                  "view": "msg",
+                  "key": "time",
+                  "cfg_name": "W21",
+                  "state": "final"
+                }
+              }
+            ],
+            "unmeasured": "bulk W2 not run; n/a rather than inferred"
+          }
+        ]
+      },
+      {
+        "series": "B128",
+        "target_mean_open_sessions": [
+          25,
+          100,
+          400
+        ],
+        "request_message_ratios": [
+          1.581787731254909,
+          1.867153997223065,
+          2.644244478936658
+        ],
+        "raw_ledger_rows": [
+          {
+            "order": "na25",
+            "columns": [
+              "request insertion/session W128",
+              "request insertion/session W2",
+              "insertion-key request/message W128",
+              "insertion-key request/message W2"
+            ],
+            "values": [
+              "1.414542325415946675496712003734666054130",
+              "2.556448560403795554299233880414095671047",
+              "1.581787731254908886385462792321870968746",
+              "2.760527209482129279454502381991804834910"
+            ],
+            "sources": [
+              {
+                "file": "results/eab/rev10/e7/e7_cells_slot1.csv",
+                "line": 49,
+                "sha256": "dae215f035092e1fb7497c65093f2143c390d1646bd68399019f08fb4585840f",
+                "selector": {
+                  "tag": "full3g_r4",
+                  "order": "na25",
+                  "view": "req",
+                  "key": "time",
+                  "cfg_name": "W27",
+                  "state": "final"
+                }
+              },
+              {
+                "file": "results/eab/rev10/e7/e7_cells_slot1.csv",
+                "line": 40,
+                "sha256": "dae215f035092e1fb7497c65093f2143c390d1646bd68399019f08fb4585840f",
+                "selector": {
+                  "tag": "full3g_r4",
+                  "order": "na25",
+                  "view": "req",
+                  "key": "sess",
+                  "cfg_name": "W27",
+                  "state": "final"
+                }
+              },
+              {
+                "file": "results/eab/rev10/e7/e7_cells_slot1.csv",
+                "line": 55,
+                "sha256": "dae215f035092e1fb7497c65093f2143c390d1646bd68399019f08fb4585840f",
+                "selector": {
+                  "tag": "full3g_r4",
+                  "order": "na25",
+                  "view": "req",
+                  "key": "time",
+                  "cfg_name": "W21",
+                  "state": "final"
+                }
+              },
+              {
+                "file": "results/eab/rev10/e7/e7_cells_slot1.csv",
+                "line": 46,
+                "sha256": "dae215f035092e1fb7497c65093f2143c390d1646bd68399019f08fb4585840f",
+                "selector": {
+                  "tag": "full3g_r4",
+                  "order": "na25",
+                  "view": "req",
+                  "key": "sess",
+                  "cfg_name": "W21",
+                  "state": "final"
+                }
+              },
+              {
+                "file": "results/eab/rev10/e7/e7_cells_slot1.csv",
+                "line": 49,
+                "sha256": "dae215f035092e1fb7497c65093f2143c390d1646bd68399019f08fb4585840f",
+                "selector": {
+                  "tag": "full3g_r4",
+                  "order": "na25",
+                  "view": "req",
+                  "key": "time",
+                  "cfg_name": "W27",
+                  "state": "final"
+                }
+              },
+              {
+                "file": "results/eab/rev10/e7/e7_cells_slot1.csv",
+                "line": 67,
+                "sha256": "dae215f035092e1fb7497c65093f2143c390d1646bd68399019f08fb4585840f",
+                "selector": {
+                  "tag": "full3g_r4",
+                  "order": "na25",
+                  "view": "msg",
+                  "key": "time",
+                  "cfg_name": "W27",
+                  "state": "final"
+                }
+              },
+              {
+                "file": "results/eab/rev10/e7/e7_cells_slot1.csv",
+                "line": 55,
+                "sha256": "dae215f035092e1fb7497c65093f2143c390d1646bd68399019f08fb4585840f",
+                "selector": {
+                  "tag": "full3g_r4",
+                  "order": "na25",
+                  "view": "req",
+                  "key": "time",
+                  "cfg_name": "W21",
+                  "state": "final"
+                }
+              },
+              {
+                "file": "results/eab/rev10/e7/e7_cells_slot1.csv",
+                "line": 73,
+                "sha256": "dae215f035092e1fb7497c65093f2143c390d1646bd68399019f08fb4585840f",
+                "selector": {
+                  "tag": "full3g_r4",
+                  "order": "na25",
+                  "view": "msg",
+                  "key": "time",
+                  "cfg_name": "W21",
+                  "state": "final"
+                }
+              }
+            ],
+            "unmeasured": "bulk W2 not run; n/a rather than inferred"
+          },
+          {
+            "order": "na100",
+            "columns": [
+              "request insertion/session W128",
+              "request insertion/session W2",
+              "insertion-key request/message W128",
+              "insertion-key request/message W2"
+            ],
+            "values": [
+              "1.731549752123772819990541720557086039338",
+              "4.372097985965322432020778418673180735771",
+              "1.867153997223065137638335045305469390419",
+              "4.404597510442237902967737468186877871135"
+            ],
+            "sources": [
+              {
+                "file": "results/eab/rev10/e7/e7_cells_slot0.csv",
+                "line": 13,
+                "sha256": "f367369fa6ddc8e2177a56a60f05bf43e9bb5ff648a184c30b468764d828d805",
+                "selector": {
+                  "tag": "full3g_r4",
+                  "order": "na100",
+                  "view": "req",
+                  "key": "time",
+                  "cfg_name": "W27",
+                  "state": "final"
+                }
+              },
+              {
+                "file": "results/eab/rev10/e7/e7_cells_slot0.csv",
+                "line": 4,
+                "sha256": "f367369fa6ddc8e2177a56a60f05bf43e9bb5ff648a184c30b468764d828d805",
+                "selector": {
+                  "tag": "full3g_r4",
+                  "order": "na100",
+                  "view": "req",
+                  "key": "sess",
+                  "cfg_name": "W27",
+                  "state": "final"
+                }
+              },
+              {
+                "file": "results/eab/rev10/e7/e7_cells_slot0.csv",
+                "line": 19,
+                "sha256": "f367369fa6ddc8e2177a56a60f05bf43e9bb5ff648a184c30b468764d828d805",
+                "selector": {
+                  "tag": "full3g_r4",
+                  "order": "na100",
+                  "view": "req",
+                  "key": "time",
+                  "cfg_name": "W21",
+                  "state": "final"
+                }
+              },
+              {
+                "file": "results/eab/rev10/e7/e7_cells_slot0.csv",
+                "line": 10,
+                "sha256": "f367369fa6ddc8e2177a56a60f05bf43e9bb5ff648a184c30b468764d828d805",
+                "selector": {
+                  "tag": "full3g_r4",
+                  "order": "na100",
+                  "view": "req",
+                  "key": "sess",
+                  "cfg_name": "W21",
+                  "state": "final"
+                }
+              },
+              {
+                "file": "results/eab/rev10/e7/e7_cells_slot0.csv",
+                "line": 13,
+                "sha256": "f367369fa6ddc8e2177a56a60f05bf43e9bb5ff648a184c30b468764d828d805",
+                "selector": {
+                  "tag": "full3g_r4",
+                  "order": "na100",
+                  "view": "req",
+                  "key": "time",
+                  "cfg_name": "W27",
+                  "state": "final"
+                }
+              },
+              {
+                "file": "results/eab/rev10/e7/e7_cells_slot0.csv",
+                "line": 31,
+                "sha256": "f367369fa6ddc8e2177a56a60f05bf43e9bb5ff648a184c30b468764d828d805",
+                "selector": {
+                  "tag": "full3g_r4",
+                  "order": "na100",
+                  "view": "msg",
+                  "key": "time",
+                  "cfg_name": "W27",
+                  "state": "final"
+                }
+              },
+              {
+                "file": "results/eab/rev10/e7/e7_cells_slot0.csv",
+                "line": 19,
+                "sha256": "f367369fa6ddc8e2177a56a60f05bf43e9bb5ff648a184c30b468764d828d805",
+                "selector": {
+                  "tag": "full3g_r4",
+                  "order": "na100",
+                  "view": "req",
+                  "key": "time",
+                  "cfg_name": "W21",
+                  "state": "final"
+                }
+              },
+              {
+                "file": "results/eab/rev10/e7/e7_cells_slot0.csv",
+                "line": 37,
+                "sha256": "f367369fa6ddc8e2177a56a60f05bf43e9bb5ff648a184c30b468764d828d805",
+                "selector": {
+                  "tag": "full3g_r4",
+                  "order": "na100",
+                  "view": "msg",
+                  "key": "time",
+                  "cfg_name": "W21",
+                  "state": "final"
+                }
+              }
+            ],
+            "unmeasured": "bulk W2 not run; n/a rather than inferred"
+          },
+          {
+            "order": "na400",
+            "columns": [
+              "request insertion/session W128",
+              "request insertion/session W2",
+              "insertion-key request/message W128",
+              "insertion-key request/message W2"
+            ],
+            "values": [
+              "2.550460717911915601506921019313682331371",
+              "10.06710373321068025627910303039983620441",
+              "2.644244478936658106954544910195157094307",
+              "9.039689862440878622032440541239621212455"
+            ],
+            "sources": [
+              {
+                "file": "results/eab/rev10/e7/e7_cells_slot1.csv",
+                "line": 13,
+                "sha256": "dae215f035092e1fb7497c65093f2143c390d1646bd68399019f08fb4585840f",
+                "selector": {
+                  "tag": "full3g_r4",
+                  "order": "na400",
+                  "view": "req",
+                  "key": "time",
+                  "cfg_name": "W27",
+                  "state": "final"
+                }
+              },
+              {
+                "file": "results/eab/rev10/e7/e7_cells_slot1.csv",
+                "line": 4,
+                "sha256": "dae215f035092e1fb7497c65093f2143c390d1646bd68399019f08fb4585840f",
+                "selector": {
+                  "tag": "full3g_r4",
+                  "order": "na400",
+                  "view": "req",
+                  "key": "sess",
+                  "cfg_name": "W27",
+                  "state": "final"
+                }
+              },
+              {
+                "file": "results/eab/rev10/e7/e7_cells_slot1.csv",
+                "line": 19,
+                "sha256": "dae215f035092e1fb7497c65093f2143c390d1646bd68399019f08fb4585840f",
+                "selector": {
+                  "tag": "full3g_r4",
+                  "order": "na400",
+                  "view": "req",
+                  "key": "time",
+                  "cfg_name": "W21",
+                  "state": "final"
+                }
+              },
+              {
+                "file": "results/eab/rev10/e7/e7_cells_slot1.csv",
+                "line": 10,
+                "sha256": "dae215f035092e1fb7497c65093f2143c390d1646bd68399019f08fb4585840f",
+                "selector": {
+                  "tag": "full3g_r4",
+                  "order": "na400",
+                  "view": "req",
+                  "key": "sess",
+                  "cfg_name": "W21",
+                  "state": "final"
+                }
+              },
+              {
+                "file": "results/eab/rev10/e7/e7_cells_slot1.csv",
+                "line": 13,
+                "sha256": "dae215f035092e1fb7497c65093f2143c390d1646bd68399019f08fb4585840f",
+                "selector": {
+                  "tag": "full3g_r4",
+                  "order": "na400",
+                  "view": "req",
+                  "key": "time",
+                  "cfg_name": "W27",
+                  "state": "final"
+                }
+              },
+              {
+                "file": "results/eab/rev10/e7/e7_cells_slot1.csv",
+                "line": 31,
+                "sha256": "dae215f035092e1fb7497c65093f2143c390d1646bd68399019f08fb4585840f",
+                "selector": {
+                  "tag": "full3g_r4",
+                  "order": "na400",
+                  "view": "msg",
+                  "key": "time",
+                  "cfg_name": "W27",
+                  "state": "final"
+                }
+              },
+              {
+                "file": "results/eab/rev10/e7/e7_cells_slot1.csv",
+                "line": 19,
+                "sha256": "dae215f035092e1fb7497c65093f2143c390d1646bd68399019f08fb4585840f",
+                "selector": {
+                  "tag": "full3g_r4",
+                  "order": "na400",
+                  "view": "req",
+                  "key": "time",
+                  "cfg_name": "W21",
+                  "state": "final"
+                }
+              },
+              {
+                "file": "results/eab/rev10/e7/e7_cells_slot1.csv",
+                "line": 37,
+                "sha256": "dae215f035092e1fb7497c65093f2143c390d1646bd68399019f08fb4585840f",
+                "selector": {
+                  "tag": "full3g_r4",
+                  "order": "na400",
+                  "view": "msg",
+                  "key": "time",
+                  "cfg_name": "W21",
+                  "state": "final"
+                }
+              }
+            ],
+            "unmeasured": "bulk W2 not run; n/a rather than inferred"
+          }
+        ]
+      }
+    ],
+    "panel_a_protocol": "Onefixedsyntheticschedulepertarget25/100/400;noNa0/sessionloadpoint;W2andW128bothexplicitZSTD(3,w)withLDMon(e7codec;earlierlabelLDMoffwaswrong).",
+    "panel_b": [
+      {
+        "tag": "full3g_r4",
+        "label": "SWE-agent (3 GB)",
+        "target_Na": 100,
+        "actual_mean_open_sessions": [
+          "100.0",
+          "99.99998227610287",
+          "100.0"
+        ],
+        "individual_ratios": [
+          "1.731549752123772819990541720557086039338",
+          "1.735438740975902821769343826191534786538",
+          "1.726406196287601676335137602699709895210"
+        ],
+        "median": "1.731549752123772819990541720557086039338",
+        "minimum": "1.726406196287601676335137602699709895210",
+        "maximum": "1.735438740975902821769343826191534786538",
+        "sources": [
+          {
+            "file": "results/eab/rev12/20261105_night_abeb28/e7_resume/e7_cells_slot7.csv",
+            "line": 7,
+            "sha256": "45c465ca36c6d9e825afe068d50cd0ac511a8eb55678d8c0fa34ad49451681ac",
+            "selector": {
+              "key": "time",
+              "tag": "full3g_r4",
+              "view": "req",
+              "seed": "1",
+              "target_Na": "100.0",
+              "cfg_name": "W27",
+              "state": "final"
+            }
+          },
+          {
+            "file": "results/eab/rev12/20261105_night_abeb28/e7_resume/e7_cells_slot7.csv",
+            "line": 4,
+            "sha256": "45c465ca36c6d9e825afe068d50cd0ac511a8eb55678d8c0fa34ad49451681ac",
+            "selector": {
+              "key": "sess",
+              "tag": "full3g_r4",
+              "view": "req",
+              "seed": "1",
+              "target_Na": "100.0",
+              "cfg_name": "W27",
+              "state": "final"
+            }
+          },
+          {
+            "file": "results/eab/rev12/20261105_night_abeb28/e7_resume/e7_cells_slot7.csv",
+            "line": 19,
+            "sha256": "45c465ca36c6d9e825afe068d50cd0ac511a8eb55678d8c0fa34ad49451681ac",
+            "selector": {
+              "key": "time",
+              "tag": "full3g_r4",
+              "view": "req",
+              "seed": "2",
+              "target_Na": "100.0",
+              "cfg_name": "W27",
+              "state": "final"
+            }
+          },
+          {
+            "file": "results/eab/rev12/20261105_night_abeb28/e7_resume/e7_cells_slot7.csv",
+            "line": 16,
+            "sha256": "45c465ca36c6d9e825afe068d50cd0ac511a8eb55678d8c0fa34ad49451681ac",
+            "selector": {
+              "key": "sess",
+              "tag": "full3g_r4",
+              "view": "req",
+              "seed": "2",
+              "target_Na": "100.0",
+              "cfg_name": "W27",
+              "state": "final"
+            }
+          },
+          {
+            "file": "results/eab/rev12/20261105_night_abeb28/e7_resume/e7_cells_slot7.csv",
+            "line": 31,
+            "sha256": "45c465ca36c6d9e825afe068d50cd0ac511a8eb55678d8c0fa34ad49451681ac",
+            "selector": {
+              "key": "time",
+              "tag": "full3g_r4",
+              "view": "req",
+              "seed": "3",
+              "target_Na": "100.0",
+              "cfg_name": "W27",
+              "state": "final"
+            }
+          },
+          {
+            "file": "results/eab/rev12/20261105_night_abeb28/e7_resume/e7_cells_slot7.csv",
+            "line": 28,
+            "sha256": "45c465ca36c6d9e825afe068d50cd0ac511a8eb55678d8c0fa34ad49451681ac",
+            "selector": {
+              "key": "sess",
+              "tag": "full3g_r4",
+              "view": "req",
+              "seed": "3",
+              "target_Na": "100.0",
+              "cfg_name": "W27",
+              "state": "final"
+            }
+          }
+        ]
+      },
+      {
+        "tag": "full3g_r4",
+        "label": "SWE-agent (3 GB)",
+        "target_Na": 400,
+        "actual_mean_open_sessions": [
+          "400.0",
+          "399.99998227610286",
+          "400.0"
+        ],
+        "individual_ratios": [
+          "2.550448694102882329938588733110010219562",
+          "2.564306134013727812441548582842119078806",
+          "2.592281349565835792191022389210563308023"
+        ],
+        "median": "2.564306134013727812441548582842119078806",
+        "minimum": "2.550448694102882329938588733110010219562",
+        "maximum": "2.592281349565835792191022389210563308023",
+        "sources": [
+          {
+            "file": "results/eab/rev12/20261105_night_abeb28/e7_resume/e7_cells_slot7.csv",
+            "line": 13,
+            "sha256": "45c465ca36c6d9e825afe068d50cd0ac511a8eb55678d8c0fa34ad49451681ac",
+            "selector": {
+              "key": "time",
+              "tag": "full3g_r4",
+              "view": "req",
+              "seed": "1",
+              "target_Na": "400.0",
+              "cfg_name": "W27",
+              "state": "final"
+            }
+          },
+          {
+            "file": "results/eab/rev12/20261105_night_abeb28/e7_resume/e7_cells_slot7.csv",
+            "line": 10,
+            "sha256": "45c465ca36c6d9e825afe068d50cd0ac511a8eb55678d8c0fa34ad49451681ac",
+            "selector": {
+              "key": "sess",
+              "tag": "full3g_r4",
+              "view": "req",
+              "seed": "1",
+              "target_Na": "400.0",
+              "cfg_name": "W27",
+              "state": "final"
+            }
+          },
+          {
+            "file": "results/eab/rev12/20261105_night_abeb28/e7_resume/e7_cells_slot7.csv",
+            "line": 25,
+            "sha256": "45c465ca36c6d9e825afe068d50cd0ac511a8eb55678d8c0fa34ad49451681ac",
+            "selector": {
+              "key": "time",
+              "tag": "full3g_r4",
+              "view": "req",
+              "seed": "2",
+              "target_Na": "400.0",
+              "cfg_name": "W27",
+              "state": "final"
+            }
+          },
+          {
+            "file": "results/eab/rev12/20261105_night_abeb28/e7_resume/e7_cells_slot7.csv",
+            "line": 22,
+            "sha256": "45c465ca36c6d9e825afe068d50cd0ac511a8eb55678d8c0fa34ad49451681ac",
+            "selector": {
+              "key": "sess",
+              "tag": "full3g_r4",
+              "view": "req",
+              "seed": "2",
+              "target_Na": "400.0",
+              "cfg_name": "W27",
+              "state": "final"
+            }
+          },
+          {
+            "file": "results/eab/rev12/20261105_night_abeb28/e7_resume/e7_cells_slot7.csv",
+            "line": 37,
+            "sha256": "45c465ca36c6d9e825afe068d50cd0ac511a8eb55678d8c0fa34ad49451681ac",
+            "selector": {
+              "key": "time",
+              "tag": "full3g_r4",
+              "view": "req",
+              "seed": "3",
+              "target_Na": "400.0",
+              "cfg_name": "W27",
+              "state": "final"
+            }
+          },
+          {
+            "file": "results/eab/rev12/20261105_night_abeb28/e7_resume/e7_cells_slot7.csv",
+            "line": 34,
+            "sha256": "45c465ca36c6d9e825afe068d50cd0ac511a8eb55678d8c0fa34ad49451681ac",
+            "selector": {
+              "key": "sess",
+              "tag": "full3g_r4",
+              "view": "req",
+              "seed": "3",
+              "target_Na": "400.0",
+              "cfg_name": "W27",
+              "state": "final"
+            }
+          }
+        ]
+      },
+      {
+        "tag": "full10g_v2",
+        "label": "SWE-rebench (10 GB)",
+        "target_Na": 100,
+        "actual_mean_open_sessions": [
+          "99.99998444765859",
+          "99.99998444765859",
+          "99.99998444765859"
+        ],
+        "individual_ratios": [
+          "2.504443755171383732313757488868582747867",
+          "2.487627320565805902207305656454369954679",
+          "2.508606285203084975018341772941199031941"
+        ],
+        "median": "2.504443755171383732313757488868582747867",
+        "minimum": "2.487627320565805902207305656454369954679",
+        "maximum": "2.508606285203084975018341772941199031941",
+        "sources": [
+          {
+            "file": "results/eab/rev12/20261105_night_abeb28/e7_resume/e7_cells_slot7.csv",
+            "line": 43,
+            "sha256": "45c465ca36c6d9e825afe068d50cd0ac511a8eb55678d8c0fa34ad49451681ac",
+            "selector": {
+              "key": "time",
+              "tag": "full10g_v2",
+              "view": "req",
+              "seed": "1",
+              "target_Na": "100.0",
+              "cfg_name": "W27",
+              "state": "final"
+            }
+          },
+          {
+            "file": "results/eab/rev12/20261105_night_abeb28/e7_resume/e7_cells_slot7.csv",
+            "line": 40,
+            "sha256": "45c465ca36c6d9e825afe068d50cd0ac511a8eb55678d8c0fa34ad49451681ac",
+            "selector": {
+              "key": "sess",
+              "tag": "full10g_v2",
+              "view": "req",
+              "seed": "1",
+              "target_Na": "100.0",
+              "cfg_name": "W27",
+              "state": "final"
+            }
+          },
+          {
+            "file": "results/eab/rev12/20261105_night_abeb28/e7_resume/e7_cells_slot7.csv",
+            "line": 55,
+            "sha256": "45c465ca36c6d9e825afe068d50cd0ac511a8eb55678d8c0fa34ad49451681ac",
+            "selector": {
+              "key": "time",
+              "tag": "full10g_v2",
+              "view": "req",
+              "seed": "2",
+              "target_Na": "100.0",
+              "cfg_name": "W27",
+              "state": "final"
+            }
+          },
+          {
+            "file": "results/eab/rev12/20261105_night_abeb28/e7_resume/e7_cells_slot7.csv",
+            "line": 52,
+            "sha256": "45c465ca36c6d9e825afe068d50cd0ac511a8eb55678d8c0fa34ad49451681ac",
+            "selector": {
+              "key": "sess",
+              "tag": "full10g_v2",
+              "view": "req",
+              "seed": "2",
+              "target_Na": "100.0",
+              "cfg_name": "W27",
+              "state": "final"
+            }
+          },
+          {
+            "file": "results/eab/rev12/20261105_night_abeb28/e7_resume/e7_cells_slot7.csv",
+            "line": 69,
+            "sha256": "45c465ca36c6d9e825afe068d50cd0ac511a8eb55678d8c0fa34ad49451681ac",
+            "selector": {
+              "key": "time",
+              "tag": "full10g_v2",
+              "view": "req",
+              "seed": "3",
+              "target_Na": "100.0",
+              "cfg_name": "W27",
+              "state": "final"
+            }
+          },
+          {
+            "file": "results/eab/rev12/20261105_night_abeb28/e7_resume/e7_cells_slot7.csv",
+            "line": 66,
+            "sha256": "45c465ca36c6d9e825afe068d50cd0ac511a8eb55678d8c0fa34ad49451681ac",
+            "selector": {
+              "key": "sess",
+              "tag": "full10g_v2",
+              "view": "req",
+              "seed": "3",
+              "target_Na": "100.0",
+              "cfg_name": "W27",
+              "state": "final"
+            }
+          }
+        ]
+      },
+      {
+        "tag": "full10g_v2",
+        "label": "SWE-rebench (10 GB)",
+        "target_Na": 400,
+        "actual_mean_open_sessions": [
+          "400.0",
+          "400.0",
+          "399.9999844476586"
+        ],
+        "individual_ratios": [
+          "4.998693586995771375451753433595085894719",
+          "4.853819919291396782902437200393513861972",
+          "4.866137431752550468311958645713483114411"
+        ],
+        "median": "4.866137431752550468311958645713483114411",
+        "minimum": "4.853819919291396782902437200393513861972",
+        "maximum": "4.998693586995771375451753433595085894719",
+        "sources": [
+          {
+            "file": "results/eab/rev12/20261105_night_abeb28/e7_resume/e7_cells_slot7.csv",
+            "line": 49,
+            "sha256": "45c465ca36c6d9e825afe068d50cd0ac511a8eb55678d8c0fa34ad49451681ac",
+            "selector": {
+              "key": "time",
+              "tag": "full10g_v2",
+              "view": "req",
+              "seed": "1",
+              "target_Na": "400.0",
+              "cfg_name": "W27",
+              "state": "final"
+            }
+          },
+          {
+            "file": "results/eab/rev12/20261105_night_abeb28/e7_resume/e7_cells_slot7.csv",
+            "line": 46,
+            "sha256": "45c465ca36c6d9e825afe068d50cd0ac511a8eb55678d8c0fa34ad49451681ac",
+            "selector": {
+              "key": "sess",
+              "tag": "full10g_v2",
+              "view": "req",
+              "seed": "1",
+              "target_Na": "400.0",
+              "cfg_name": "W27",
+              "state": "final"
+            }
+          },
+          {
+            "file": "results/eab/rev12/20261105_night_abeb28/e7_resume/e7_cells_slot7.csv",
+            "line": 63,
+            "sha256": "45c465ca36c6d9e825afe068d50cd0ac511a8eb55678d8c0fa34ad49451681ac",
+            "selector": {
+              "key": "time",
+              "tag": "full10g_v2",
+              "view": "req",
+              "seed": "2",
+              "target_Na": "400.0",
+              "cfg_name": "W27",
+              "state": "final"
+            }
+          },
+          {
+            "file": "results/eab/rev12/20261105_night_abeb28/e7_resume/e7_cells_slot7.csv",
+            "line": 58,
+            "sha256": "45c465ca36c6d9e825afe068d50cd0ac511a8eb55678d8c0fa34ad49451681ac",
+            "selector": {
+              "key": "sess",
+              "tag": "full10g_v2",
+              "view": "req",
+              "seed": "2",
+              "target_Na": "400.0",
+              "cfg_name": "W27",
+              "state": "final"
+            }
+          },
+          {
+            "file": "results/eab/rev12/20261105_night_abeb28/e7_resume/e7_cells_slot7.csv",
+            "line": 75,
+            "sha256": "45c465ca36c6d9e825afe068d50cd0ac511a8eb55678d8c0fa34ad49451681ac",
+            "selector": {
+              "key": "time",
+              "tag": "full10g_v2",
+              "view": "req",
+              "seed": "3",
+              "target_Na": "400.0",
+              "cfg_name": "W27",
+              "state": "final"
+            }
+          },
+          {
+            "file": "results/eab/rev12/20261105_night_abeb28/e7_resume/e7_cells_slot7.csv",
+            "line": 72,
+            "sha256": "45c465ca36c6d9e825afe068d50cd0ac511a8eb55678d8c0fa34ad49451681ac",
+            "selector": {
+              "key": "sess",
+              "tag": "full10g_v2",
+              "view": "req",
+              "seed": "3",
+              "target_Na": "400.0",
+              "cfg_name": "W27",
+              "state": "final"
+            }
+          }
+        ]
+      }
+    ],
+    "panel_b_errorbars": "Medianandmin–maxof3actualscheduleseeds,notCI;requesttablesonly;nointerpolatedmissingcells."
+  },
+  "new_measurements": false,
+  "cloud": false,
+  "public_update": false
+}

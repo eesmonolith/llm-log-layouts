@@ -1,0 +1,32 @@
+{
+  "script": "b8f0dc7601c6d1b4b9631892ba14ee08738ebf4bc8238308d0351c4958996170",
+  "tables": {
+    "arr_msg": {
+      "rows": 914671,
+      "RowBinary_B": 2442504249,
+      "bytes": 142500094,
+      "former_B": 142500255,
+      "uncompressed": 2468933173,
+      "former_uncompressed": 2468932597,
+      "exact": true
+    },
+    "arr_req": {
+      "rows": 206915,
+      "RowBinary_B": 45939203,
+      "bytes": 1997699,
+      "former_B": 1997699,
+      "uncompressed": 48822055,
+      "former_uncompressed": 48822055,
+      "exact": true
+    },
+    "arr_typ": {
+      "rows": 206915,
+      "RowBinary_B": 27004235662,
+      "bytes": 231748843,
+      "former_B": 231748843,
+      "uncompressed": 27264851371,
+      "former_uncompressed": 27264851371,
+      "exact": true
+    }
+  }
+}

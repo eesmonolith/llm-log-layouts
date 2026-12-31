@@ -1,0 +1,31 @@
+{
+  "bursts": 126,
+  "failed_calls": 0,
+  "files": {
+    "FINISHED.json": "a8e4c92d793675acf1e94e511047c8454cfbf409196350c0b305dd1a25c3036e",
+    "env.json": "04b9ed140ca47ac53af84abce6841f78eb7e8b1ebeb60924997ba323deaf7676",
+    "episodes.csv": "853b69c7c93d04094adc7435990881ec5d5cbf02c24b7612aeeceeac18b7cbb1",
+    "isolated.json": "5cfd7634a076c92f2535fbe0fd7177323613f102d155866c6988d8317f32f310",
+    "obs.csv": "863d5a18e50a41f0d72be9202572b387fafafb4690a114ba608d32b6c0789541",
+    "plans.csv": "48ffb7833fad3e365abd8e828179be9d4c0252705bce8cf6f0b6233ac4ebf13d",
+    "serial.csv": "edc0fa07ccb8f8a9878a5a6ed711660185f191cdd2a677c8272e20e2ca488d53",
+    "server.json": "1acea1f819d2954a0f4d0aa2ffe33ec4d4d2663dd35588b4b623e6869c15db5c",
+    "summary/bursts.csv": "d48a68daf4c758549ee8e5f8b8daa52ee7a2f62909b7b898ade606a2bdb67ce7",
+    "summary/layouts.csv": "c16c988e36d0b099d0204dac56ad50809a733284fbe614f1e25e0e430b9de05f",
+    "summary/paired.csv": "f85026e065970e43d467a14f9fb2a2450d65a7d495a2fbea171a1cfe615885cb",
+    "summary/ratios.csv": "4923b3eff16e49f746694396285240148995c691b064cba67d0c86029a6357ae",
+    "summary/serial.csv": "0d870b34c2076b53d066f3ebfb2c78ea7064246f3873d5aaef9efd01ed432f7a",
+    "warm.csv": "fa32b1ea719d526f687c6a89bfb9c9deaa2b31cfd4a816ffaea4daed54e991b3"
+  },
+  "grid": 21,
+  "mix_counts": {
+    "Q1": 14184,
+    "Q2": 5976
+  },
+  "mixed": 20160,
+  "pairs": 63,
+  "pooled_qstar_pct": 14.209705283482691,
+  "serial": 354,
+  "summary_sha256": "4a248a6bbcf9381005711976949da3be964b5bfecbf983f0fa6b719d774576e8",
+  "warm": 106
+}

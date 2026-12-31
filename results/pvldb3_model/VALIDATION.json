@@ -1,0 +1,36 @@
+{
+  "python": "3.11.14 (main, Oct  9 2025, 16:16:55) [Clang 17.0.0 (clang-1700.6.3.2)]",
+  "system": "macOS-26.5.1-arm64-arm-64bit",
+  "numpy": "2.4.2",
+  "scipy": "1.17.1",
+  "arrow": "23.0.1",
+  "seeds": null,
+  "source_hashes": {
+    "results/pvldb_symmetric/20261227/SYMMETRIC.csv": "ff32f1200d5fc8e495aae31693d5dd06ede426f2ef25a15ff91d04e4ab6ae3b6",
+    "results/pvldb_symmetric/20261227/SINGLE_TURN.csv": "9a7b871733bc82afeb30f1a9add96dda3df6548fd09e0a961dd47f9b021eeae2",
+    "code/pvldb3_model/model.py": "febf9c06bf4cbdb288d507c9355e40d67d36dfe5113b49ca9e34a9ead2ce467d",
+    "code/pvldb3_model/count.py": "7321227351537f12c8aa904ca4139fcd58810fb6a9c1b68bf8e7a9c1925e7c71",
+    "code/pvldb3_model/plan.json": "422667232a53e37331be79c886e9f9610eaa655b8cd41e96b3572b517402fc7a",
+    "code/pvldb_mechanism/measure_serializations.py": "2c3e14af59eec7fc740a71d6763f934fbf3155678e698817f3c82d029309d034",
+    "code/eab/common.py": "3021a6b51cca1f3360984eb1631d53099527e037812bde2fa160bb534959f801",
+    "code/k1/model.py": "21584825267b173a08f810dd25051bfac35e48314ee5b86a0edbe4d02c936646"
+  },
+  "output_hashes": {
+    "features.csv": "dd65829812dfff0882bdfba5a92e2643da460edad98a1cdf7557afee686900cd",
+    "input_hashes.json": "c743d9e88aea1a6653ee711c6a4eb2aa7275d764e7951b7d609a50723f13eba9",
+    "folds.csv": "d60f18545afca2c4aaa4429c8b70dcf8f036f7f38c7c8f1a10667db461b3d1b6",
+    "scores.csv": "7896c76aab3f998e9c9e82d27e8f7dc02ee05d9162a892f863140d17f447a792",
+    "all_fit.csv": "77fe6c4e0114bf495c6fcebb6f5293b100bebdeb2dc74aa3d5d18657df8e39a2",
+    "level3.csv": "d66dfc96b101531b7a5356ca40ffc1ca36455a8cb135009eb90c89ebb8f4d4ad"
+  },
+  "samples": 8,
+  "heldout_replay": 1,
+  "levels": [
+    3,
+    9,
+    19
+  ],
+  "fold_rows": 392,
+  "kkt": true,
+  "units": "B/request"
+}

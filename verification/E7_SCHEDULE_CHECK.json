@@ -1,0 +1,64 @@
+{
+ "check": "e7 schedules regenerated from pinned downloads",
+ "ghcp_asset": {
+  "source": "ghcp_release",
+  "file": "date.2026-06-01.tar.gz",
+  "sha256": "cacad69f23d3c87ac54d788fec3f8e9c84df82c0cc9638d693340423c14e68e9",
+  "equals_github_release_digest": true,
+  "equals_sha256_of_original_copy": true
+ },
+ "npz": {
+  "sessions": 55870,
+  "calls": 1748037,
+  "arrays_identical_to_original_ghcp_0601_npz": true
+ },
+ "swe_agent_staging": {
+  "command": "code/eab/stage.profile('swe_agent') then code/eab_rev4/stage_public_3g.py swe_agent full3g_r4",
+  "sessions": 2097,
+  "requests": 56421,
+  "messages": 114939,
+  "api_view_bytes": 2999998139,
+  "matches_inventory": true
+ },
+ "schedules": [
+  {
+   "order": "bulk",
+   "n_inserts": 723,
+   "mean_active": "",
+   "requests": 56421,
+   "saved_orders_check_identical": true
+  },
+  {
+   "order": "na25",
+   "n_inserts": 722,
+   "mean_active": "25.0",
+   "requests": 56421,
+   "saved_orders_check_identical": true
+  },
+  {
+   "order": "na100",
+   "n_inserts": 722,
+   "mean_active": "100.0",
+   "requests": 56421,
+   "saved_orders_check_identical": true
+  },
+  {
+   "order": "na400",
+   "n_inserts": 723,
+   "mean_active": "400.0",
+   "requests": 56421,
+   "saved_orders_check_identical": true
+  }
+ ],
+ "logged_e7_cells_rev10_slot1": {
+  "na400": {
+   "n_inserts": 723,
+   "mean_active": 400.0
+  },
+  "na25": {
+   "n_inserts": 722,
+   "mean_active": 25.0
+  }
+ },
+ "passed": true
+}

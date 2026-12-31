@@ -1,0 +1,43 @@
+{
+  "Q1": 450,
+  "Q1_warm": 150,
+  "Q2": 2862,
+  "Q2_warm": 54,
+  "cells": 54,
+  "episodes": 162,
+  "failures": 0,
+  "filter_KiB": 256,
+  "input_output_sha256": {
+    "build.csv": "86dbccd535bc78c320f35b4f7648fb25805dbf175b6b5d3a74e159bb80f9ddc6",
+    "build_merges.csv": "6cce4502f0bb1052b037e277b15b5f07ec42d2dcef568a8bf0b9dcfed3b0b5ce",
+    "build_parts.csv": "3660ace953af6c4386a0785cee532beeeb237800d801c5b214d14c9ef87896d2",
+    "measured/episodes.csv": "e8086ccf5f1bfbdc357a532196cf3f5fc78df92d70d73c3f351ea5d6cdad2270",
+    "measured/obs.csv": "1a8342281eddab126a675b76523d2714d8d92bb79bcff84c21d8830e641f67ec",
+    "measured/overlap.csv": "51c85600375adb206693c8f8ae69146865832e9ab8cccc9cf969c1550fd23eb8",
+    "measured/q1_summary.csv": "29c23906f575b99a57f14b618bdb69f1f4ade88658f61ca4c18994c61b3c7648",
+    "measured/q2_comparisons.csv": "b0d9f5df7b889ddf99e19df04e3ab730970be678794a8b51753d9a27a32ce96e",
+    "measured/q2_summary.csv": "03e37d150cd8641c01a8c1da7e944173e143017fd2b1f1711ead0c349b968078",
+    "measured/qstar.csv": "ddbcfeb0523aef771dd12cf4478076c36be9ff63deab366efab1693b68288955",
+    "measured/querylog.csv": "56ad60670ea69157c19f2f2728fbb517894884aabe66cad54c528b05cb8a2250",
+    "measured/retrieval.csv": "b4eb66bb9651c7410e5dbb4459ecf4afa287670b47a354bb1a47072349df3627",
+    "measured/skip.csv": "e0c308859744e1276fefa464e6035cbddc1da0a8c46a94b8ca93b6ca213ada82",
+    "measured/warm.csv": "e8e5cecaabc8db78e2ec0a320babb1a4587e7a5b9014e0624e091f7acefd2817",
+    "plans.csv": "380e946170073321f3a8b413b57f14ed74e8a1828fae41cfe4bb595be20bc165",
+    "sizes.csv": "88f7e9d3e359ef6c1a5fca4006033a7c5c31a4e8530877abb0a2f52a2e19bae2",
+    "small/plans.csv": "8f7ecfe8c8edcfd031adc5a56d40cc341fe5f6c85ebca42b5c3d4f0df422a36c",
+    "small/sizes.csv": "11e02b2848c3d15d7aaca2787d21ba1cea128519a983ce8c601cb18218da7893"
+  },
+  "overlap_histogram": {
+    "1": {
+      "1": 54
+    },
+    "4": {
+      "4": 54
+    },
+    "32": {
+      "32": 54
+    }
+  },
+  "summarize_sha256": "0aaeadd552152abcfb344236ab549cc7e703b5d57f7a5fc3cf495da7dc378735",
+  "verified_per_call_plan_marks": 2862
+}

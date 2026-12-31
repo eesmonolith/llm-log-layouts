@@ -1,0 +1,71 @@
+{
+ "rare": [
+  {
+   "sha256": "f583b85acdd9f238",
+   "len": 7,
+   "sessions": 6,
+   "sessions_total": 287,
+   "session_frac": 0.0209
+  },
+  {
+   "sha256": "c8a7592805b75a25",
+   "len": 6,
+   "sessions": 6,
+   "sessions_total": 287,
+   "session_frac": 0.0209
+  },
+  {
+   "sha256": "a3b887a29e39697c",
+   "len": 11,
+   "sessions": 6,
+   "sessions_total": 287,
+   "session_frac": 0.0209
+  }
+ ],
+ "medium": [
+  {
+   "sha256": "677fe21b65f4a6cf",
+   "len": 7,
+   "sessions": 86,
+   "sessions_total": 287,
+   "session_frac": 0.2997
+  },
+  {
+   "sha256": "f95dac581e9b439c",
+   "len": 12,
+   "sessions": 86,
+   "sessions_total": 287,
+   "session_frac": 0.2997
+  },
+  {
+   "sha256": "374cb37a76b80e3a",
+   "len": 11,
+   "sessions": 86,
+   "sessions_total": 287,
+   "session_frac": 0.2997
+  }
+ ],
+ "common": [
+  {
+   "sha256": "ea53396caebc40d7",
+   "len": 7,
+   "sessions": 237,
+   "sessions_total": 287,
+   "session_frac": 0.8258
+  },
+  {
+   "sha256": "c099142bc3186ded",
+   "len": 7,
+   "sessions": 237,
+   "sessions_total": 287,
+   "session_frac": 0.8258
+  },
+  {
+   "sha256": "c4773daf2e6a2e27",
+   "len": 8,
+   "sessions": 239,
+   "sessions_total": 287,
+   "session_frac": 0.8328
+  }
+ ]
+}

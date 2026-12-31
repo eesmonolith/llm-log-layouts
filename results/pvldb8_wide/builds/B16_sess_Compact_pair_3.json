@@ -1,0 +1,213 @@
+{
+  "arrow": "23.0.1",
+  "index": "Compact",
+  "key": "sess",
+  "lookup_checks_per_layout": 1472,
+  "message_B": 531078,
+  "parts": {
+    "api": {
+      "bytes_on_disk": 727141,
+      "data_compressed_bytes": 717252,
+      "data_uncompressed_bytes": 63149610,
+      "ddl": "CREATE TABLE api (sid String CODEC(ZSTD(3, 24)), turn Int32 CODEC(ZSTD(3, 24)), tenant Nullable(String) CODEC(ZSTD(3, 24)), ts Float64 CODEC(ZSTD(3, 24)), tokens Int64 CODEC(ZSTD(3, 24)), body String CODEC(ZSTD(3, 24))) ENGINE=MergeTree ORDER BY (sid, turn) SETTINGS min_compress_block_size=16777216,max_compress_block_size=16777216,old_parts_lifetime=1,cleanup_delay_period=1,cleanup_delay_period_random_add=0,max_cleanup_delay_period=1,min_bytes_for_wide_part=0,min_rows_for_wide_part=0",
+      "initial_parts": 16,
+      "level": 2,
+      "part_type": "Wide",
+      "parts": 1,
+      "payload": {
+        "original_B": [
+          16777216,
+          16777216,
+          16777216,
+          12703146
+        ],
+        "sha256": "10158818820c0ec36595b6140b66306d32d1b6ed544eea512d5ca7dbe5d00784",
+        "stored_B": [
+          208142,
+          155549,
+          178490,
+          163960
+        ]
+      },
+      "rows": 1472,
+      "streams": [
+        {
+          "sha256": "3818d5f294ff5c6d9df2209050bd3dd72664a03f58cc48f64bcce1d10d95e2ba",
+          "size_B": 3427
+        },
+        {
+          "sha256": "9515dbb8a61a9bd4326981408e5293beadc8c432add3c10e04d65f4628e70d18",
+          "size_B": 3542
+        },
+        {
+          "sha256": "86c3b2eea6aa9c88a50520657fac4ba5e52a1563a7e581df756b3261056132e3",
+          "size_B": 327
+        },
+        {
+          "sha256": "a6f7b024140d10a84806f25a0a56122fcc834fccff008b06fbf8e4008184fb5a",
+          "size_B": 453
+        },
+        {
+          "sha256": "a88c89b83b42de39a098f52d9dd6f50d7b61796d45adf6a2506d377958fb48fc",
+          "size_B": 3089
+        },
+        {
+          "sha256": "953e25aab6d0e1261238dda642a886f1d17053a4c6196c98ace6f9adf882733e",
+          "size_B": 46
+        },
+        {
+          "sha256": "10158818820c0ec36595b6140b66306d32d1b6ed544eea512d5ca7dbe5d00784",
+          "size_B": 706141
+        },
+        {
+          "sha256": "07b7eaecdac2f1276a3f00669b0c8454008b4d0b27ce81eb1b995bffc1d19c67",
+          "size_B": 127
+        },
+        {
+          "sha256": "cf8623397fd6aa20ccb9a63d33766d02a0248ae7b2650b438da203eb2ffd82f4",
+          "size_B": 50
+        },
+        {
+          "sha256": "2bb203eb75a03d00b367ed80698c42653fea03471df8b8f32108a31164252a14",
+          "size_B": 50
+        }
+      ]
+    },
+    "msg_local": {
+      "bytes_on_disk": 515487,
+      "data_compressed_bytes": 504052,
+      "data_uncompressed_bytes": 3328875,
+      "ddl": "CREATE TABLE msg_local (sid String CODEC(ZSTD(3, 24)), ord Int32 CODEC(ZSTD(3, 24)), parent Int32 CODEC(ZSTD(3, 24)), role LowCardinality(String) CODEC(ZSTD(3, 24)), content Nullable(String) CODEC(ZSTD(3, 24)), tool_name Nullable(String) CODEC(ZSTD(3, 24)), tokens Int64 CODEC(ZSTD(3, 24)), ts Float64 CODEC(ZSTD(3, 24)), usr String CODEC(ZSTD(3, 24)), extra Nullable(String) CODEC(ZSTD(3, 24))) ENGINE=MergeTree ORDER BY (sid, ord) SETTINGS min_compress_block_size=16777216,max_compress_block_size=16777216,old_parts_lifetime=1,cleanup_delay_period=1,cleanup_delay_period_random_add=0,max_cleanup_delay_period=1,min_bytes_for_wide_part=0,min_rows_for_wide_part=0",
+      "initial_parts": 16,
+      "level": 2,
+      "part_type": "Wide",
+      "parts": 1,
+      "payload": {
+        "original_B": [
+          3021446
+        ],
+        "sha256": "fce6cecada462d520cc8f5fac925c1d710d0f9b330129535f2892834ebae6804",
+        "stored_B": [
+          487571
+        ]
+      },
+      "rows": 2742,
+      "streams": [
+        {
+          "sha256": "6d58a5e2f876d67951479fb91ca09707d931358f6b363e85e772a35b4d186ed6",
+          "size_B": 77
+        },
+        {
+          "sha256": "0de944c1b8c2d542ec818f84abeb4d647be1aac750d90222215055f35e57c348",
+          "size_B": 3539
+        },
+        {
+          "sha256": "a131dc8a0eb3e2ce5b38519c1df966289864880db1488f52c1c7a5a80d4c4cb4",
+          "size_B": 123
+        },
+        {
+          "sha256": "2b19dbd245cbf108805a726dbf5d0db4c798b92ad981470980fd256fffb279d0",
+          "size_B": 5574
+        },
+        {
+          "sha256": "f8ff8eaf03893234fe2e97127f9797e189145631d14db7cf03af26dd5db98005",
+          "size_B": 44
+        },
+        {
+          "sha256": "572c0718c1f0029898c288e841c5092b8defdb4717a55264fba82af0220d0470",
+          "size_B": 473
+        },
+        {
+          "sha256": "d6c9673b59855044581b5e47efbe2307238d3f855fc4df52f0a8650d2c75beea",
+          "size_B": 458
+        },
+        {
+          "sha256": "3f6c5c8863164546b014602bca676b25a3f30ace54ecf7d9a0f5eec804ef9170",
+          "size_B": 47
+        },
+        {
+          "sha256": "8a2c3b55c508d70e79032e8bf173b12d78ef9e55f7cadab17865c1596c9b0d32",
+          "size_B": 285
+        },
+        {
+          "sha256": "571314e5e928ecf47dc191a908eb31a98eb4bf6c534f02ef2dc4ab952a8717ce",
+          "size_B": 458
+        },
+        {
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "size_B": 0
+        },
+        {
+          "sha256": "754738a19c6323d79cc035a2566e3111078bc95e1710d906b00f54daaf178d5b",
+          "size_B": 4748
+        },
+        {
+          "sha256": "fce6cecada462d520cc8f5fac925c1d710d0f9b330129535f2892834ebae6804",
+          "size_B": 487571
+        },
+        {
+          "sha256": "78c1a7b0c68eb3f601c704e57fd7f89f089634f633f2691630bfe23da30bafe7",
+          "size_B": 47
+        },
+        {
+          "sha256": "a4dff2c1d191cc12156b3f11b518cb9719686cd7c1a0971c2b5b6b50a41f9874",
+          "size_B": 131
+        },
+        {
+          "sha256": "95d788ebd606f34b044dd8d2cf362e567a9b9428c3b552650fa5d2b937235aad",
+          "size_B": 191
+        },
+        {
+          "sha256": "3cef414a8c2fd429dfbabcd34353d7ec0ac82e8555a679a20602043f602da248",
+          "size_B": 51
+        },
+        {
+          "sha256": "c6afb2ffbe869d83166487ef2f324fd6d4a7d246744028101dfe9eb0a6ece67a",
+          "size_B": 75
+        },
+        {
+          "sha256": "5d688616306a363eaa08364aa15934de71e627a70368cfb2cadfb8967be3b102",
+          "size_B": 160
+        }
+      ]
+    },
+    "req_idx": {
+      "bytes_on_disk": 15591,
+      "data_compressed_bytes": 9147,
+      "data_uncompressed_bytes": 265468,
+      "ddl": "CREATE TABLE req_idx (sid String CODEC(ZSTD(3, 24)), turn Int32 CODEC(ZSTD(3, 24)), ts Float64 CODEC(ZSTD(3, 24)), tokens Int64 CODEC(ZSTD(3, 24)), ords Array(Int32) CODEC(ZSTD(3, 24))) ENGINE=MergeTree ORDER BY (sid, turn) SETTINGS min_compress_block_size=16777216,max_compress_block_size=16777216,old_parts_lifetime=1,cleanup_delay_period=1,cleanup_delay_period_random_add=0,max_cleanup_delay_period=1",
+      "initial_parts": 16,
+      "level": 2,
+      "part_type": "Compact",
+      "parts": 1,
+      "rows": 1472,
+      "streams": [
+        {
+          "sha256": "36e2de84dad7eda9851e238a6606fdb8d118ec6dd74c044989cf0c14856e6b71",
+          "size_B": 9147
+        }
+      ]
+    }
+  },
+  "platform": "Darwin-arm64",
+  "python": "3.11.14",
+  "rep": 3,
+  "request_B": 727141,
+  "runner": "a650f44f0953b29765c918adedcb43e9498c78b088298d551ce5868a63141833",
+  "search_checks": {
+    "json": [
+      48,
+      0
+    ],
+    "message": [
+      48,
+      0
+    ]
+  },
+  "setting": "B16",
+  "started": "2026-12-28T23:08:26Z",
+  "stream_sha256": "a21194aadf39f7ba9c44d1d6a465759b9997c236207f74016d29f573ca281d79",
+  "tag": "v2r0125",
+  "tree": false,
+  "version": "26.10.2.103"
+}

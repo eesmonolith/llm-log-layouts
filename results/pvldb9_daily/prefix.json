@@ -1,0 +1,113 @@
+{
+  "machine": "arm64",
+  "pyarrow": "23.0.1",
+  "python": "3.11.14",
+  "samples": {
+    "ohs21": {
+      "canonical_mismatch": 0,
+      "canonical_sessions": 0,
+      "canonical_shorter": 0,
+      "canonical_transitions": 0,
+      "multicall": 300,
+      "requests": 8475,
+      "role_content_mismatch": 0,
+      "role_content_sessions": 0,
+      "role_content_shorter": 0,
+      "role_content_transitions": 0,
+      "sessions": 300
+    },
+    "v2d0128": {
+      "canonical_mismatch": 6097,
+      "canonical_sessions": 781,
+      "canonical_shorter": 1286,
+      "canonical_transitions": 7383,
+      "multicall": 2277,
+      "requests": 41362,
+      "role_content_mismatch": 6097,
+      "role_content_sessions": 781,
+      "role_content_shorter": 1286,
+      "role_content_transitions": 7383,
+      "sessions": 2279
+    },
+    "v2d0224": {
+      "canonical_mismatch": 4491,
+      "canonical_sessions": 108,
+      "canonical_shorter": 0,
+      "canonical_transitions": 4491,
+      "multicall": 209,
+      "requests": 7650,
+      "role_content_mismatch": 4491,
+      "role_content_sessions": 108,
+      "role_content_shorter": 0,
+      "role_content_transitions": 4491,
+      "sessions": 209
+    },
+    "v2d0423": {
+      "canonical_mismatch": 9337,
+      "canonical_sessions": 237,
+      "canonical_shorter": 0,
+      "canonical_transitions": 9337,
+      "multicall": 237,
+      "requests": 10435,
+      "role_content_mismatch": 9337,
+      "role_content_sessions": 237,
+      "role_content_shorter": 0,
+      "role_content_transitions": 9337,
+      "sessions": 237
+    },
+    "v2d0503": {
+      "canonical_mismatch": 1953,
+      "canonical_sessions": 116,
+      "canonical_shorter": 0,
+      "canonical_transitions": 1953,
+      "multicall": 243,
+      "requests": 4890,
+      "role_content_mismatch": 1953,
+      "role_content_sessions": 116,
+      "role_content_shorter": 0,
+      "role_content_transitions": 1953,
+      "sessions": 260
+    },
+    "v2r0125": {
+      "canonical_mismatch": 0,
+      "canonical_sessions": 0,
+      "canonical_shorter": 0,
+      "canonical_transitions": 0,
+      "multicall": 52,
+      "requests": 1472,
+      "role_content_mismatch": 0,
+      "role_content_sessions": 0,
+      "role_content_shorter": 0,
+      "role_content_transitions": 0,
+      "sessions": 52
+    },
+    "v2r0412": {
+      "canonical_mismatch": 170,
+      "canonical_sessions": 39,
+      "canonical_shorter": 0,
+      "canonical_transitions": 170,
+      "multicall": 53,
+      "requests": 1011,
+      "role_content_mismatch": 170,
+      "role_content_sessions": 39,
+      "role_content_shorter": 0,
+      "role_content_transitions": 170,
+      "sessions": 54
+    },
+    "v2r0421": {
+      "canonical_mismatch": 7212,
+      "canonical_sessions": 263,
+      "canonical_shorter": 0,
+      "canonical_transitions": 7212,
+      "multicall": 263,
+      "requests": 7984,
+      "role_content_mismatch": 7212,
+      "role_content_sessions": 263,
+      "role_content_shorter": 0,
+      "role_content_transitions": 7212,
+      "sessions": 287
+    }
+  },
+  "script": "ad04f234f0ee17310b5540ab9151c8d3033dd19c6dd8694ed127d10c1b516dfc",
+  "system": "Darwin"
+}

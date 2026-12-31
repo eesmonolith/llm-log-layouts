@@ -1,0 +1,9 @@
+<clickhouse>
+    <part_log><database>system</database><table>part_log</table><flush_interval_milliseconds>500</flush_interval_milliseconds></part_log>
+    <query_log><database>system</database><table>query_log</table><flush_interval_milliseconds>500</flush_interval_milliseconds></query_log>
+    <timezone>UTC</timezone>
+    <send_crash_reports><enabled>false</enabled></send_crash_reports>
+    <profiles><default/></profiles>
+    <quotas><default/></quotas>
+    <users><default><profile>default</profile><quota>default</quota><password></password><networks><ip>127.0.0.1</ip></networks><access_management>1</access_management></default></users>
+</clickhouse>

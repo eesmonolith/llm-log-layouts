@@ -1,0 +1,82 @@
+{
+  "canonical_B": 63034794,
+  "day": "2026-01-25",
+  "env": {
+    "cpu_count": 12,
+    "machine": "arm64",
+    "memory_B": 25769803776,
+    "os_version": "26.5.1",
+    "pyarrow": "23.0.1",
+    "python": "3.11.14",
+    "system": "Darwin",
+    "zstd": 10507
+  },
+  "index_sha256": "18f7e7da76dfec09fdc5ce16525978139b072153526a0d53eb7d625b9dedbafc",
+  "inputs": "2f129410917397811927a781cca971b08e6d83c032410a5fa64c08227006db97",
+  "messages": 2742,
+  "rep": 2,
+  "requests": 1472,
+  "runner": "5dd1162d346e9350a768024d9f2420a2253f21c5a3f81ed05d1a1fa447a28711",
+  "sessions": 52,
+  "started": "2026-12-28T23:37:38Z",
+  "tables": {
+    "arr_api": {
+      "bytes_on_disk": 643123,
+      "data_compressed_bytes": 633260,
+      "data_uncompressed_bytes": 63149610,
+      "ddl": "CREATE TABLE arr_api (sid String CODEC(ZSTD(3, 27)), turn Int32 CODEC(ZSTD(3, 27)), tenant Nullable(String) CODEC(ZSTD(3, 27)), ts Float64 CODEC(ZSTD(3, 27)), tokens Int64 CODEC(ZSTD(3, 27)), body String CODEC(ZSTD(3, 27))) ENGINE=MergeTree ORDER BY (sid, turn) SETTINGS min_compress_block_size=134217728,max_compress_block_size=134217728,old_parts_lifetime=1,cleanup_delay_period=1,cleanup_delay_period_random_add=0,max_cleanup_delay_period=1,index_granularity=8192,min_bytes_for_wide_part=0,min_rows_for_wide_part=0",
+      "initial_parts": 1,
+      "level": 1,
+      "max_frame_input_B": 63034794,
+      "part_type": "Wide",
+      "parts": 1,
+      "rows": 1472,
+      "stream_sha256": "c5deb2d4374409a722675dc09ecac4c077621445431b585b575de603f9e74be2",
+      "verified": true
+    },
+    "arr_msg": {
+      "bytes_on_disk": 515487,
+      "data_compressed_bytes": 504052,
+      "data_uncompressed_bytes": 3328875,
+      "ddl": "CREATE TABLE arr_msg (sid String CODEC(ZSTD(3, 27)), ord Int32 CODEC(ZSTD(3, 27)), parent Int32 CODEC(ZSTD(3, 27)), role LowCardinality(String) CODEC(ZSTD(3, 27)), content Nullable(String) CODEC(ZSTD(3, 27)), tool_name Nullable(String) CODEC(ZSTD(3, 27)), tokens Int64 CODEC(ZSTD(3, 27)), ts Float64 CODEC(ZSTD(3, 27)), usr String CODEC(ZSTD(3, 27)), extra Nullable(String) CODEC(ZSTD(3, 27))) ENGINE=MergeTree ORDER BY (sid, ord) SETTINGS min_compress_block_size=134217728,max_compress_block_size=134217728,old_parts_lifetime=1,cleanup_delay_period=1,cleanup_delay_period_random_add=0,max_cleanup_delay_period=1,index_granularity=8192,min_bytes_for_wide_part=0,min_rows_for_wide_part=0",
+      "initial_parts": 1,
+      "level": 1,
+      "max_frame_input_B": 3021446,
+      "part_type": "Wide",
+      "parts": 1,
+      "rows": 2742,
+      "stream_sha256": "ccbdd6f6943c483c8050ac2762307109147a0928490706b310f895262f5a5b71",
+      "verified": true
+    },
+    "arr_req": {
+      "bytes_on_disk": 15591,
+      "data_compressed_bytes": 9147,
+      "data_uncompressed_bytes": 265468,
+      "ddl": "CREATE TABLE arr_req (sid String CODEC(ZSTD(3, 27)), turn Int32 CODEC(ZSTD(3, 27)), ts Float64 CODEC(ZSTD(3, 27)), tokens Int64 CODEC(ZSTD(3, 27)), ords Array(Int32) CODEC(ZSTD(3, 27))) ENGINE=MergeTree ORDER BY (sid, turn) SETTINGS min_compress_block_size=134217728,max_compress_block_size=134217728,old_parts_lifetime=1,cleanup_delay_period=1,cleanup_delay_period_random_add=0,max_cleanup_delay_period=1,index_granularity=8192",
+      "initial_parts": 1,
+      "level": 1,
+      "max_frame_input_B": 193340,
+      "part_type": "Compact",
+      "parts": 1,
+      "rows": 1472,
+      "stream_sha256": "1990203befc3d56369193b4fe611754bc0c1176f9c90bf954c9f0cdd699ef744",
+      "verified": true
+    },
+    "arr_typ": {
+      "bytes_on_disk": 631102,
+      "data_compressed_bytes": 622750,
+      "data_uncompressed_bytes": 56678066,
+      "ddl": "CREATE TABLE arr_typ (sid String CODEC(ZSTD(3, 27)), turn Int32 CODEC(ZSTD(3, 27)), tenant Nullable(String) CODEC(ZSTD(3, 27)), ts Float64 CODEC(ZSTD(3, 27)), tokens Int64 CODEC(ZSTD(3, 27)), msgs Array(Tuple(role String, content Nullable(String), tool_name Nullable(String), tokens Int64, ts Float64, usr String)) CODEC(ZSTD(3, 27))) ENGINE=MergeTree ORDER BY (sid, turn) SETTINGS min_compress_block_size=134217728,max_compress_block_size=134217728,old_parts_lifetime=1,cleanup_delay_period=1,cleanup_delay_period_random_add=0,max_cleanup_delay_period=1,index_granularity=8192,min_bytes_for_wide_part=0,min_rows_for_wide_part=0",
+      "initial_parts": 1,
+      "level": 1,
+      "max_frame_input_B": 52943135,
+      "part_type": "Wide",
+      "parts": 1,
+      "rows": 1472,
+      "stream_sha256": "b363bf406ca138f5d9745ec4ee12cb1ee1250927f014e1843619e346fa2baf8f",
+      "verified": true
+    }
+  },
+  "tag": "v2r0125",
+  "version": "26.10.2.103"
+}

@@ -1,0 +1,42 @@
+{
+  "tables": 24,
+  "exact_storage_and_unc": 24,
+  "max_abs_table_drift_B": 0,
+  "frames_identical": 376,
+  "bodies_verified": 83279,
+  "nearest_max_B": 2452564,
+  "body_frames": 84,
+  "orders": 48,
+  "positive_repeats": 48,
+  "positive_sequence_delta": 8,
+  "reset_pp": {
+    "min": 0.0,
+    "median": 5.78346970141442,
+    "max": 18.375504872345473
+  },
+  "window_pp": {
+    "min": 0.0,
+    "median": 1.8870142397612846,
+    "max": 4.787526543247767
+  },
+  "repeats_pp": {
+    "min": 5.863622637104408,
+    "median": 13.643885876400114,
+    "max": 17.235504700819483
+  },
+  "other_pp": {
+    "min": -0.8452280996361601,
+    "median": 4.668411208741224,
+    "max": 6.938841201413248
+  },
+  "index_pp": {
+    "min": -2.7428701704011558,
+    "median": -1.7791620356358258,
+    "max": -1.0408149297635692
+  },
+  "net_pp": {
+    "min": 10.661753273004322,
+    "median": 23.548967978509516,
+    "max": 38.76834253990456
+  }
+}

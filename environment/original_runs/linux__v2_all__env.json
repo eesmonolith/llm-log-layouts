@@ -1,0 +1,21 @@
+{
+ "date": "2026-11-02 17:41:21 UTC",
+ "machine": "Linux-7.0.0-1014-gcp-x86_64-with-glibc2.39",
+ "cpu": "",
+ "ncpu": 32,
+ "mem_bytes": 135157043200,
+ "python": "3.11.14",
+ "zstandard": "0.25.0",
+ "zstd_cli": "*** Zstandard CLI (64-bit) v1.5.7, by Yann Collet ***",
+ "duckdb": "2.0.0",
+ "pyarrow": "23.0.1",
+ "numpy": "2.4.4",
+ "clickhouse": "ClickHouse local version 26.10.2.103 (official build).",
+ "postgres": "postgres (PostgreSQL) 16.15 (Ubuntu 16.15-1.pgdg24.04+2)",
+ "loadavg": [
+  1.26025390625,
+  1.5166015625,
+  1.8642578125
+ ],
+ "note": "macOS laptop, desktop background load present; private servers PG 55632 / CH 58323"
+}

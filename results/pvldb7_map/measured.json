@@ -1,0 +1,111 @@
+{
+  "ddl": "CREATE TABLE sessions (sid String CODEC(ZSTD(3,27)), tenant Nullable(String) CODEC(ZSTD(3,27))) ENGINE=MergeTree ORDER BY sid SETTINGS min_compress_block_size=134217728,max_compress_block_size=134217728",
+  "python": "3.11.14",
+  "pyarrow": "23.0.1",
+  "architecture": "arm64",
+  "system": "Darwin",
+  "os_release": "25.5.0",
+  "timezone": "UTC",
+  "warmup_builds": 1,
+  "measured_builds": 3,
+  "seed": null,
+  "results": {
+    "v2r0125": {
+      "sessions": 52,
+      "requests_checked": 1472,
+      "map_disk_B": [
+        1621,
+        1621,
+        1621
+      ],
+      "compressed_B": 531,
+      "part_type": "Compact",
+      "full_roundtrip": true
+    },
+    "v2r0412": {
+      "sessions": 54,
+      "requests_checked": 1011,
+      "map_disk_B": [
+        1735,
+        1735,
+        1735
+      ],
+      "compressed_B": 597,
+      "part_type": "Compact",
+      "full_roundtrip": true
+    },
+    "ohs21": {
+      "sessions": 300,
+      "requests_checked": 8475,
+      "map_disk_B": [
+        3307,
+        3307,
+        3307
+      ],
+      "compressed_B": 1563,
+      "part_type": "Compact",
+      "full_roundtrip": true
+    },
+    "v2r0421": {
+      "sessions": 287,
+      "requests_checked": 7984,
+      "map_disk_B": [
+        3571,
+        3571,
+        3571
+      ],
+      "compressed_B": 1767,
+      "part_type": "Compact",
+      "full_roundtrip": true
+    },
+    "v2d0503": {
+      "sessions": 260,
+      "requests_checked": 4890,
+      "map_disk_B": [
+        3282,
+        3282,
+        3282
+      ],
+      "compressed_B": 1573,
+      "part_type": "Compact",
+      "full_roundtrip": true
+    },
+    "v2d0423": {
+      "sessions": 237,
+      "requests_checked": 10435,
+      "map_disk_B": [
+        3353,
+        3353,
+        3353
+      ],
+      "compressed_B": 1624,
+      "part_type": "Compact",
+      "full_roundtrip": true
+    },
+    "v2d0224": {
+      "sessions": 209,
+      "requests_checked": 7650,
+      "map_disk_B": [
+        2660,
+        2660,
+        2660
+      ],
+      "compressed_B": 1169,
+      "part_type": "Compact",
+      "full_roundtrip": true
+    },
+    "v2d0128": {
+      "sessions": 2279,
+      "requests_checked": 41362,
+      "map_disk_B": [
+        14460,
+        14460,
+        14460
+      ],
+      "compressed_B": 11030,
+      "part_type": "Compact",
+      "full_roundtrip": true
+    }
+  },
+  "version": "26.10.2.103"
+}

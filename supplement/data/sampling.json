@@ -1,0 +1,108 @@
+{
+  "input_hashes": {
+    "results/eab/rev6/real_agent/candidates/exgentic_v2_sessions.csv": "3e72c6aae9ab68d494a066946666f0938b0e266bb3dc147e045c01cfcf391ee0",
+    "results/eab/rev7/windows/day_table.csv": "662216cc7f23a31487f1c5bf41bb13f08f8efddf31a536211d957c021ab0f6bc",
+    "results/eab/rev7/windows/draw.json": "9dc7c4fe37f147e58153348edbd6b41c50bd86a01ed596addf898aefb83dc457",
+    "results/pvldb_runpod/20261219/raw/pvldb_runpod/alldays/obs.csv": "955d4e12b8cd0a082cac8bf3417d1d7581c915dca8e91595fb764799071d5c95"
+  },
+  "seed": 20261102,
+  "selected": [
+    {
+      "day": "2026-01-25",
+      "stratum": "random",
+      "sessions": 52,
+      "raw_peak": 6,
+      "peak_rank": 16,
+      "excluded": 0,
+      "peak_after_removing_empty_sessions_only": 6
+    },
+    {
+      "day": "2026-01-28",
+      "stratum": "initial",
+      "sessions": 3257,
+      "raw_peak": 212,
+      "peak_rank": 1,
+      "excluded": 978,
+      "peak_after_removing_empty_sessions_only": 212
+    },
+    {
+      "day": "2026-02-24",
+      "stratum": "initial",
+      "sessions": 209,
+      "raw_peak": 55,
+      "peak_rank": 3,
+      "excluded": 0,
+      "peak_after_removing_empty_sessions_only": 55
+    },
+    {
+      "day": "2026-04-12",
+      "stratum": "random",
+      "sessions": 54,
+      "raw_peak": 6,
+      "peak_rank": 17,
+      "excluded": 0,
+      "peak_after_removing_empty_sessions_only": 6
+    },
+    {
+      "day": "2026-04-21",
+      "stratum": "random",
+      "sessions": 287,
+      "raw_peak": 41,
+      "peak_rank": 7,
+      "excluded": 0,
+      "peak_after_removing_empty_sessions_only": 41
+    },
+    {
+      "day": "2026-04-23",
+      "stratum": "initial",
+      "sessions": 237,
+      "raw_peak": 44,
+      "peak_rank": 6,
+      "excluded": 0,
+      "peak_after_removing_empty_sessions_only": 44
+    },
+    {
+      "day": "2026-05-03",
+      "stratum": "initial",
+      "sessions": 260,
+      "raw_peak": 48,
+      "peak_rank": 5,
+      "excluded": 0,
+      "peak_after_removing_empty_sessions_only": 48
+    }
+  ],
+  "warm_30GB": {
+    "q1_req": {
+      "n": 90,
+      "mean_ms": 14.858765020552609,
+      "match_counts": [
+        1
+      ]
+    },
+    "q2_req": {
+      "n": 9,
+      "mean_ms": 9147.491664418743,
+      "match_counts": [
+        6058,
+        6255,
+        8194
+      ]
+    },
+    "q1_msg": {
+      "n": 90,
+      "mean_ms": 64.84850118350651,
+      "match_counts": [
+        1
+      ]
+    },
+    "q2_msg": {
+      "n": 9,
+      "mean_ms": 191.58018556320005,
+      "match_counts": [
+        6058,
+        6255,
+        8194
+      ]
+    }
+  }
+}

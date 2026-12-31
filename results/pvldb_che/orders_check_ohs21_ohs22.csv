@@ -1,0 +1,5 @@
+tag,order,requests,n_inserts,mean_active,msgs_in_order,msgs_in_parquet
+ohs21,real,8475,545,,16950,16950
+ohs21,bulk,8475,549,,16950,16950
+ohs22,real,8022,487,,16044,16044
+ohs22,bulk,8022,486,,16044,16044

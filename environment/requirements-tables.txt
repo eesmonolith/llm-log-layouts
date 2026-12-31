@@ -1,0 +1,4 @@
+# Rebuild of tables and figures from the saved numeric results (make tables, make figures).
+# Tables need only the Python standard library.  Figures need matplotlib and a serif font named "Times New Roman"
+# (Times New Roman.ttf, e.g. from the msttcorefonts package on Linux; macOS ships it).  Verified: CPython 3.11.14 + matplotlib 3.10.8 / 3.9.4.
+matplotlib==3.10.8

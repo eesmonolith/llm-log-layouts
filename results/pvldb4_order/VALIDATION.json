@@ -1,0 +1,75 @@
+{
+  "cells": 32,
+  "environment": {
+    "clickhouse": "ClickHouse local version 26.10.2.103 (official build).",
+    "cpu": "Apple M4 Pro",
+    "date": "2026-11-04 00:25:15 KST",
+    "loadavg": [
+      14.513671875,
+      14.13232421875,
+      13.57373046875
+    ],
+    "machine": "macOS-26.5.1-arm64-arm-64bit",
+    "mem_bytes": 25769803776,
+    "ncpu": 12,
+    "note": "macOS laptop, desktop background load; private CH 58523/59400 (rev9), bytes-only experiments",
+    "numpy": "2.4.2",
+    "pyarrow": "23.0.1",
+    "python": "3.11.14",
+    "zstandard": "0.25.0"
+  },
+  "increased_savings": 7,
+  "input_order": "Recorded call timestamp order for both keys",
+  "input_sha256": {
+    "processed/manuscript_updates/pvldb3_revision/supplement/data/S1_matched_paired_bytes.csv": "cc45e7096863f5b7de3ec73b76b07c9fefe66d601f187a8351682ae281add6ef",
+    "results/eab/rev9/env.json": "957192a81d87867431aa6abc72911ef19c6625f3aaa3bb9c4bf152db15a059bf",
+    "results/eab/rev9/i1_tuned/tuned_cells.csv": "8ccc95a2627136aafe81dbaf20941ef07faee1464dcf617bccd35d77f76fb473"
+  },
+  "output_sha256": {
+    "paper_pvldb/ko/tables/v4_order.tex": "02ade5cb4d0be3bb23b739b215810ac08680679d6dcb1585d6738b59a81498a8",
+    "paper_pvldb/tables/v4_order.tex": "453ff90db47f31ab8ae1178a189a9546d60aa4313cc8d3d489a0a5331f58c7c4",
+    "results/pvldb4_order/ORDER.csv": "0d25570f7fab0154ffa0b9d102c146c514dc62f72c294fc38ab9bb1f3a3bc485"
+  },
+  "ratio": "insertion-key bytes divided by session-key bytes for one layout",
+  "samples": 8,
+  "saving": "100 * (request bytes - message bytes) / request bytes for one key",
+  "selected": {
+    "block_MiB": "128",
+    "cap_MiB": "default",
+    "codec": "ZSTD(3, 27)",
+    "order": "real",
+    "partition": "none",
+    "state": "final"
+  },
+  "sort_key": {
+    "sess": "session ID and turn or ordinal",
+    "time": "UInt64 seq column, input rank of request or first reference"
+  },
+  "statistics": {
+    "change_pp": {
+      "max": 27.02855869161506,
+      "median": 9.13670032662524,
+      "min": -0.7521140723003228
+    },
+    "message_ratio": {
+      "max": 1.195740422422675,
+      "median": 1.0651857212621927,
+      "min": 1.0227404841881755
+    },
+    "request_ratio": {
+      "max": 1.8688421778950441,
+      "median": 1.204738776313127,
+      "min": 1.014202195478434
+    },
+    "saving_insertion_pct": {
+      "max": 62.11146379945246,
+      "median": 36.278433923755756,
+      "min": 9.909639200704
+    },
+    "saving_session_pct": {
+      "max": 38.76834253990456,
+      "median": 23.548967978509516,
+      "min": 10.661753273004322
+    }
+  }
+}

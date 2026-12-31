@@ -1,0 +1,36 @@
+{
+  "args": {
+    "blocks": [
+      128
+    ],
+    "id": "round_b128",
+    "layouts": [
+      "message",
+      "append",
+      "json"
+    ],
+    "samples": [
+      "v2r0412",
+      "v2r0125",
+      "ohs21",
+      "v2r0421",
+      "v2d0503",
+      "v2d0423",
+      "v2d0224",
+      "v2d0128"
+    ],
+    "work": null
+  },
+  "arrow": "23.0.1",
+  "batch_bytes": 67108864,
+  "platform": "macOS-26.5.1-arm64-arm-64bit",
+  "python": "3.11.14 (main, Oct  9 2025, 16:16:55) [Clang 17.0.0 (clang-1700.6.3.2)]",
+  "repetitions": 1,
+  "seed": null,
+  "sources": {
+    "native_pilot.py": "c8202ef7476331e0e8ee8e259b57e1a77b7dfd4b2e3c48dda02bb8bc2b7c2075",
+    "run.py": "edcb6fff707f7918aa89c75fae588eb9a4eec7a35f6a9aeb6a461888783716c3",
+    "trie.py": "67b62d3cb90da64d91f0af18c83a25b6487035eea598ff44d843a97fd6c53ad4"
+  },
+  "utc_start": "2026-12-28T05:23:57Z"
+}

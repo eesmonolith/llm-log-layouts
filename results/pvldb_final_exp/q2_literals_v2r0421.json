@@ -1,0 +1,53 @@
+{
+ "rare": [
+  {
+   "sha256": "f583b85acdd9f238",
+   "sessions": 6,
+   "sessions_total": 287
+  },
+  {
+   "sha256": "c8a7592805b75a25",
+   "sessions": 6,
+   "sessions_total": 287
+  },
+  {
+   "sha256": "a3b887a29e39697c",
+   "sessions": 6,
+   "sessions_total": 287
+  }
+ ],
+ "medium": [
+  {
+   "sha256": "677fe21b65f4a6cf",
+   "sessions": 86,
+   "sessions_total": 287
+  },
+  {
+   "sha256": "f95dac581e9b439c",
+   "sessions": 86,
+   "sessions_total": 287
+  },
+  {
+   "sha256": "374cb37a76b80e3a",
+   "sessions": 86,
+   "sessions_total": 287
+  }
+ ],
+ "common": [
+  {
+   "sha256": "ea53396caebc40d7",
+   "sessions": 237,
+   "sessions_total": 287
+  },
+  {
+   "sha256": "c099142bc3186ded",
+   "sessions": 237,
+   "sessions_total": 287
+  },
+  {
+   "sha256": "c4773daf2e6a2e27",
+   "sessions": 239,
+   "sessions_total": 287
+  }
+ ]
+}

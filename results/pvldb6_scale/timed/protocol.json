@@ -1,0 +1,41 @@
+{
+  "seed": 20261228,
+  "caches": {
+    "use_query_cache": 0,
+    "use_query_condition_cache": 0,
+    "use_uncompressed_cache": 0,
+    "use_skip_indexes": 0
+  },
+  "queries": {
+    "msg": "select distinct sid from scalemsg16.arr_msg where position(content, {p:String}) > 0",
+    "typ": "select distinct sid from scaletyp16.arr_typ where arrayExists(m -> position(m.content, {p:String}) > 0, msgs)"
+  },
+  "serial": {
+    "max_threads": 6,
+    "use_skip_indexes": 0,
+    "max_block_size": 256,
+    "use_query_condition_cache": 0,
+    "max_execution_time": 300
+  },
+  "clients": [
+    1,
+    4
+  ],
+  "burst_threads": 1,
+  "burst_literals": [
+    "rare1",
+    "common"
+  ],
+  "serial_targets": [
+    "rare1",
+    "rare2",
+    "rare3",
+    "medium",
+    "common"
+  ],
+  "n_reps": 3,
+  "pagesize": 16384,
+  "oracle": "1403810f5cf2c3cb13cd8094b933fa3791f0520a623916a13602dfb49a742d5c",
+  "code": "77f72ff0d9c6d179538fc091a104b1f9fed157caaed25c21a459258348de943b",
+  "cache_driver": "34d7776b18c8d6d9d563a01b35263aaa3b34c0f357b5e4613aea38ecb8415243"
+}

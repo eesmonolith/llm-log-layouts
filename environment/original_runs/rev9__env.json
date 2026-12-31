@@ -1,0 +1,18 @@
+{
+ "date": "2026-11-04 00:25:15 KST",
+ "machine": "macOS-26.5.1-arm64-arm-64bit",
+ "cpu": "Apple M4 Pro",
+ "ncpu": 12,
+ "mem_bytes": 25769803776,
+ "python": "3.11.14",
+ "zstandard": "0.25.0",
+ "pyarrow": "23.0.1",
+ "numpy": "2.4.2",
+ "clickhouse": "ClickHouse local version 26.10.2.103 (official build).",
+ "loadavg": [
+  14.513671875,
+  14.13232421875,
+  13.57373046875
+ ],
+ "note": "macOS laptop, desktop background load; private CH 58523/59400 (rev9), bytes-only experiments"
+}

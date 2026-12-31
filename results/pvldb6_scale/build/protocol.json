@@ -1,0 +1,30 @@
+{
+  "input_order": "session",
+  "sort": "session",
+  "scope": "ZSTD(3, 24)",
+  "host": "macOS-26.5.1-arm64-arm-64bit",
+  "cpus": 12,
+  "memory": 25769803776,
+  "python": "3.9.6 (default, May  7 2023, 23:32:44) \n[Clang 14.0.3 (clang-1403.0.22.14.1)]",
+  "versions": {
+    "clickhouse-connect": "0.15.1",
+    "zstandard": "0.25.0",
+    "pyarrow": "21.0.0",
+    "psutil": "7.2.2"
+  },
+  "sha256": {
+    "code/pvldb6_scale/base.py": "cc620f133512e4982c915539b47c1f5fe316e105ac0969765e7bdc123be6d5b0",
+    "code/pvldb3_scale/run.py": "8205405890f7b8c8f2830cec211b2673d413d8d2a431dc628c0955c836293251",
+    "code/pvldb3_scale/stage.py": "95faf75daa27c0c2aee4d03155e0deb287ae799e56069ef2bf8b23a32eee581d",
+    "code/eab_rev10/common10.py": "05f5e618f1c998ee918ebb974b024fefe66615a6206f029c9b9e7b88a5dd28f6",
+    "code/pvldb_final_exp/typed.py": "cae883e0364bbdf3750675ce90406ca2298a1588be655ddea40c3858961c03c7",
+    "results/pvldb3_scale/stage.json": "9446cdea4050ccd41ea355e3cd345f520c4525de232d94e8727f5aea5621e889"
+  },
+  "insert": {
+    "max_insert_threads": 1,
+    "input_format_parallel_parsing": 0,
+    "min_insert_block_size_bytes": 268435456,
+    "max_insert_block_size": 1024,
+    "max_threads": 1
+  }
+}

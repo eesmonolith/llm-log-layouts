@@ -1,0 +1,8 @@
+setting,order,index,layout,reps,request_B,message_B,index_B,saving_pct
+B128,sess,Compact,pair,3,643140,531078,15591,17.42420002
+B128,sess,Compact,tree,3,,530567,15080,
+B128,sess,Wide,pair,3,643140,531301,15814,17.38952639
+B128,time,Compact,pair,3,652274,551546,24613,15.44259008
+B16,sess,Compact,pair,3,727141,531078,15591,26.96354627
+B16,sess,Compact,tree,3,,530567,15080,
+Default,sess,Compact,pair,3,1509578,583525,18959,61.34515739

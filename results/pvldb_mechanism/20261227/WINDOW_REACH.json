@@ -1,0 +1,106 @@
+{
+  "v2r0125": {
+    "nearest_repeat_max_array_B": 184818,
+    "nearest_repeat_max_objects_B": 184902,
+    "repeated_occurrences": 42649,
+    "repeated_object_bytes": 59382082,
+    "beyond_512MiB_array_repeat_bytes": 0,
+    "beyond_512MiB_object_repeat_bytes": 0,
+    "max_session_request_stream_B": 3798542,
+    "staged_input_sha256": {
+      "requests.parquet": "a7c459fed83f66aa6b87186c7c4bdd19c31968b69a3762971ebda9f987bf2364",
+      "messages.parquet": "73941092f61daf2908459a6c1fbea2d5254ddaf0ffe1da624e4476ac40f3e5cf"
+    }
+  },
+  "v2r0412": {
+    "nearest_repeat_max_array_B": 515288,
+    "nearest_repeat_max_objects_B": 515307,
+    "repeated_occurrences": 29123,
+    "repeated_object_bytes": 297563533,
+    "beyond_512MiB_array_repeat_bytes": 0,
+    "beyond_512MiB_object_repeat_bytes": 0,
+    "max_session_request_stream_B": 16955695,
+    "staged_input_sha256": {
+      "requests.parquet": "85e9d36df7c05d7c96463aae8504663e69f786c0660d3a99aaa767cf97db6cc0",
+      "messages.parquet": "79fc86e4a0d573552859020d9790e061036bfb0b3b61d283c5f91fcc2db6f0c6"
+    }
+  },
+  "v2r0421": {
+    "nearest_repeat_max_array_B": 472981,
+    "nearest_repeat_max_objects_B": 473017,
+    "repeated_occurrences": 303611,
+    "repeated_object_bytes": 585290040,
+    "beyond_512MiB_array_repeat_bytes": 0,
+    "beyond_512MiB_object_repeat_bytes": 0,
+    "max_session_request_stream_B": 32881547,
+    "staged_input_sha256": {
+      "requests.parquet": "44d1d386d5b3006eab880df34a6b8e639b8b82670848bf004e1b0f346beb251b",
+      "messages.parquet": "3120e3883cf76f6d2bf9032c60aa92fa5e97f7ee1b7b2e6354d26ebe0c7eda31"
+    }
+  },
+  "v2d0503": {
+    "nearest_repeat_max_array_B": 636870,
+    "nearest_repeat_max_objects_B": 636958,
+    "repeated_occurrences": 186813,
+    "repeated_object_bytes": 443851246,
+    "beyond_512MiB_array_repeat_bytes": 0,
+    "beyond_512MiB_object_repeat_bytes": 0,
+    "max_session_request_stream_B": 51612452,
+    "staged_input_sha256": {
+      "requests.parquet": "8cd864e1055be32533baba88f7bf6ab6bd3414257baa25b4ee0e6558ad1a7967",
+      "messages.parquet": "ea217e25149fe98a0dd06938780ccd54fd9e44d48a38592e12f4e5a2796cbef1"
+    }
+  },
+  "v2d0423": {
+    "nearest_repeat_max_array_B": 580062,
+    "nearest_repeat_max_objects_B": 580176,
+    "repeated_occurrences": 671164,
+    "repeated_object_bytes": 1598666037,
+    "beyond_512MiB_array_repeat_bytes": 0,
+    "beyond_512MiB_object_repeat_bytes": 0,
+    "max_session_request_stream_B": 69344947,
+    "staged_input_sha256": {
+      "requests.parquet": "0c4f16c88e524ce0a6b38fce98c44dbf9a2533da2e831446da84494018b467d3",
+      "messages.parquet": "3b1b2f49bae66c4a69cd8aa13bdd966963e7938e6af8b9c9beebae92af6956d6"
+    }
+  },
+  "v2d0224": {
+    "nearest_repeat_max_array_B": 724936,
+    "nearest_repeat_max_objects_B": 725058,
+    "repeated_occurrences": 216592,
+    "repeated_object_bytes": 1422085064,
+    "beyond_512MiB_array_repeat_bytes": 0,
+    "beyond_512MiB_object_repeat_bytes": 0,
+    "max_session_request_stream_B": 71479571,
+    "staged_input_sha256": {
+      "requests.parquet": "9676582a11e4b369820e415c2d4764edd278e19dad109a0f582e239d4f12698e",
+      "messages.parquet": "45c7a83436d4d7b82b34f06806dabc196d09b0cdb95c248ed437687705ad2264"
+    }
+  },
+  "ohs21": {
+    "nearest_repeat_max_array_B": 2452568,
+    "nearest_repeat_max_objects_B": 2452698,
+    "repeated_occurrences": 390842,
+    "repeated_object_bytes": 2088862540,
+    "beyond_512MiB_array_repeat_bytes": 0,
+    "beyond_512MiB_object_repeat_bytes": 0,
+    "max_session_request_stream_B": 77204232,
+    "staged_input_sha256": {
+      "requests.parquet": "78e2f52f3251f6e41d6dbcc2ba47096ec7ebd5e34d09938b74fcde2d1abd1008",
+      "messages.parquet": "138e008810bcfd8d31037b7c7a829d9f740743f6730778299d710758054ea08e"
+    }
+  },
+  "v2d0128": {
+    "nearest_repeat_max_array_B": 779153,
+    "nearest_repeat_max_objects_B": 779255,
+    "repeated_occurrences": 1147651,
+    "repeated_object_bytes": 3100035664,
+    "beyond_512MiB_array_repeat_bytes": 0,
+    "beyond_512MiB_object_repeat_bytes": 0,
+    "max_session_request_stream_B": 39896200,
+    "staged_input_sha256": {
+      "requests.parquet": "6761bfefd7eb2035eeeec4f11066cf9a4b8fa5c0808907685fd1c6f91f3272e7",
+      "messages.parquet": "a4c5f1cfb192f26c0546c5ac889e49398dee2f74fc81df25c7c16f8912f071bd"
+    }
+  }
+}

@@ -1,0 +1,15 @@
+view,workload,tag,N,key,codec,block_MiB,loadavg_start,ingest_s,premerge_bytes,premerge_parts,optimize_s,final_bytes,final_parts,q1_n,q1_p50_ms,q1_p95_ms,q1_verified,error,loadavg_end,time,q2_verified,q2_n,q2_p50_ms,q2_p95_ms,q2_warmup_ms
+msg,swe_rebench,full3g_v2,1,sidkey,ZSTD(3),1.0,6.74,96.6,21368449,1466,0.5,10514112,2,50,8.535,10.1,True,,10.13,23:58:15,True,5,21.552,21.687,21.2
+msg,swe_rebench,full3g_v2,1,sidkey,ZSTD(3),128.0,10.13,96.9,21368449,1466,1.6,9612379,2,50,29.163,89.965,True,,13.22,23:59:59,True,5,20.666,20.759,20.8
+msg,swe_rebench,full3g_v2,1,sidkey,"ZSTD(3, 27)",128.0,12.8,97.5,21301134,1466,2.0,9129179,2,50,28.676,95.921,True,,14.1,00:01:42,True,5,20.179,20.252,21.4
+msg,swe_rebench,full3g_v2,1000,sidkey,ZSTD(3),1.0,4.26,97.6,22733934,1466,0.4,10514032,2,50,8.218,10.346,True,,14.62,00:18:54,True,5,21.346,21.45,21.3
+msg,swe_rebench,full3g_v2,1000,sidkey,ZSTD(3),128.0,15.37,98.4,22733934,1466,0.4,9611314,2,50,30.223,95.62,True,,15.63,00:20:39,True,5,20.87,21.107,20.7
+api,swe_rebench,full3g_v2,1,sidkey,ZSTD(3),1.0,11.19,156.6,122828092,733,2.5,116926808,1,50,2.529,3.362,True,,7.45,00:25:41,True,5,783.005,1321.252,3076.6
+api,swe_rebench,full3g_v2,1,sidkey,ZSTD(3),128.0,7.45,154.0,122828092,733,2.7,18973196,1,50,8.502,31.077,True,,9.27,00:28:30,True,5,1410.452,1639.359,2987.1
+api,swe_rebench,full3g_v2,1,sidkey,"ZSTD(3, 27)",128.0,9.41,151.5,121798080,733,4.8,12810206,1,50,8.119,9.051,True,,9.33,00:31:15,True,5,832.092,1512.06,2231.2
+api,swe_rebench,full3g_v2,1,sidkey,ZSTD(19),128.0,9.22,214.3,105853485,733,20.2,11007784,1,50,8.5,30.926,True,,7.57,00:35:20,True,5,1043.093,1625.362,2490.6
+api,swe_rebench,full3g_v2,1000,sidkey,ZSTD(3),1.0,7.57,153.7,397490511,733,2.6,116927101,1,50,2.579,3.313,True,,7.22,00:38:03,True,5,760.978,868.235,2147.5
+api,swe_rebench,full3g_v2,1000,sidkey,ZSTD(3),128.0,7.22,153.9,397490511,733,2.1,18969357,1,50,8.243,9.523,True,,9.52,00:40:49,True,5,787.265,1638.063,2438.1
+api,swe_rebench,full3g_v2,1000,sidkey,"ZSTD(3, 27)",128.0,9.52,154.9,392982771,733,4.3,12809923,1,50,7.958,8.404,True,,11.21,00:43:37,True,5,801.441,1539.689,2283.7
+api,swe_rebench,full3g_v2,1000,sidkey,ZSTD(19),128.0,11.21,379.5,328706479,733,40.6,11007709,1,50,19.494,32.492,True,,6.34,00:50:47,True,5,833.056,1712.211,2530.7
+msg,swe_rebench,full3g_v2,1000,sidkey,"ZSTD(3, 27)",128.0,6.34,97.8,22693687,1466,,,,,,,,"DatabaseError: Received ClickHouse exception, code: 241, server response: Code: 241. DB::Exception: (total) memory limit exceeded: would use 11.93 GiB (attempt to allocate chunk of 17.01 MiB), current RSS: 21.60 GiB, maximum: 21.60 GiB. Untracked memory across all threads: -398.27 KiB: (while reading column conten",14.22,00:52:27,,,,,

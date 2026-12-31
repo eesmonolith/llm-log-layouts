@@ -1,0 +1,406 @@
+{
+ "schema": 1,
+ "sources": {
+  "openhands": {
+   "repo": "OpenHands/openhands-evaluation-outputs",
+   "revision": "aa8977805b4cefd317001d80ddf1ad52790e9d23",
+   "license_statement": "MIT (dataset card)",
+   "hub_license_field": "mit",
+   "hub_license_tags": [
+    "license:mit"
+   ],
+   "gated": false,
+   "hub_last_modified": "2025-01-18T18:05:19.000Z",
+   "used_for": "OH run 1 (window ohs21, 300 sessions / 8,475 requests) and OH run 2 (ohs22, 299 sessions / 8,022 requests); public OH replay cohort",
+   "total_bytes": 282267600,
+   "files": [
+    {
+     "path": "README.md",
+     "size": 24,
+     "git_blob_sha1": "7be5fc7f47d5db027d120b8024982df93db95b74",
+     "sha256": "d8d7a46d41a1a37fe4f0a5f637bf55c649310185329127d8a2204632e480be17"
+    },
+    {
+     "path": "outputs/SWE-bench_Lite-test/CodeActAgent/claude-3-5-sonnet-20241022_maxiter_100_N_v2.1-no-hint/metadata.json",
+     "size": 1324,
+     "git_blob_sha1": "146afa39eef1a1f9f74175e71985f6fa850ae0cb",
+     "sha256": "abb1cfab9e54bc1523d619ca0d822f3a9be40973223fe993f54b078a8c75e23d"
+    },
+    {
+     "path": "outputs/SWE-bench_Lite-test/CodeActAgent/claude-3-5-sonnet-20241022_maxiter_100_N_v2.1-no-hint/output.jsonl",
+     "size": 153841006,
+     "git_blob_sha1": "caaba9b6c431aaaa296cc104bae42f329adce6d7",
+     "sha256": "4c54a4abd0072d283e7c62440bfa71f9b52e49e3519d290928fd5121df5bd91d"
+    },
+    {
+     "path": "outputs/SWE-bench_Lite-test/CodeActAgent/claude-3-5-sonnet-20241022_maxiter_100_N_v2.2-no-hint/metadata.json",
+     "size": 1366,
+     "git_blob_sha1": "7605b4d85fcf620bc83353004471cdf5a5855e80",
+     "sha256": "e2510202a07ebde1a7b784e5868c4e27e326f24609b24065c3739f03b6bb9f26"
+    },
+    {
+     "path": "outputs/SWE-bench_Lite-test/CodeActAgent/claude-3-5-sonnet-20241022_maxiter_100_N_v2.2-no-hint/output.jsonl",
+     "size": 128423880,
+     "git_blob_sha1": "0dbb635881c7002746af0970197fdef47fcbb939",
+     "sha256": "c520a3c6997449fa29631e9322a7ef2eebd882d041b7e29d0d0d7cc09da3ee98"
+    }
+   ]
+  },
+  "swe_agent": {
+   "repo": "nebius/SWE-agent-trajectories",
+   "revision": "68195a1450865274106246d0d0296a1d6807b88e",
+   "license_statement": "CC-BY-4.0 (dataset card)",
+   "hub_license_field": "cc-by-4.0",
+   "hub_license_tags": [
+    "license:cc-by-4.0"
+   ],
+   "gated": false,
+   "hub_last_modified": "2024-12-23T12:42:05.000Z",
+   "used_for": "SWE-agent 3 GB window (full3g_r4), interleaving schedules",
+   "total_bytes": 1114375946,
+   "files": [
+    {
+     "path": ".gitattributes",
+     "size": 2461,
+     "git_blob_sha1": "1ef325f1b111266a6b26e0196871bd78baa8c2f3",
+     "sha256": "e7a120ab07b1bc5b486be249e9fc6c83d59448d0093e1dfebe95d1566d9cafc0"
+    },
+    {
+     "path": "README.md",
+     "size": 5784,
+     "git_blob_sha1": "ae230036a8c14e767f1d3dfedc866cbd9f67ce17",
+     "sha256": "81cbf0ee9f00e45aff9eb90ebe7f59e714ca7135b9b78a90d5227f866021f564"
+    },
+    {
+     "path": "data/train-00000-of-00012.parquet",
+     "size": 89182938,
+     "git_blob_sha1": "480e312b1a11d3209a9b86fde514e71c2b371790",
+     "sha256": "5a395e8c7bb8ddc4b8f4d268506b3a0e2cf9b5ec3922600117322fe788067a13"
+    },
+    {
+     "path": "data/train-00001-of-00012.parquet",
+     "size": 94796688,
+     "git_blob_sha1": "5c2acc00c6245f03edcdfc0f1c88346cbb181b9e",
+     "sha256": "fca106cce0f09891c2fadc032fb304da9ae5a7c31d2a39eb7ec70a7bdd4a9882"
+    },
+    {
+     "path": "data/train-00002-of-00012.parquet",
+     "size": 91137587,
+     "git_blob_sha1": "b055d0ee0c718a7be1b0fea334392b547013889d",
+     "sha256": "fc28c2ab014c6c90d72026dda9cf8753e37b4b7b128c05c4232980cdcc99f3f7"
+    },
+    {
+     "path": "data/train-00003-of-00012.parquet",
+     "size": 96591990,
+     "git_blob_sha1": "1ceb14624ebe7cf7e9287a696dbe146d1c6a28c6",
+     "sha256": "b6a4e13118de1792b383c077bf6023881a9ff5d4c171a75e767ffb5ad7c037c5"
+    },
+    {
+     "path": "data/train-00004-of-00012.parquet",
+     "size": 92560283,
+     "git_blob_sha1": "10ae0291c40de57718fbf0fb31caa69a3f18c601",
+     "sha256": "d1a8d8d3bafbfd589d32a42d4b0a321f107d9aab170e3dc2f749b0f252a958c5"
+    },
+    {
+     "path": "data/train-00005-of-00012.parquet",
+     "size": 99091960,
+     "git_blob_sha1": "d4482abd3a558119eb721462f80edaa78785a849",
+     "sha256": "c507212cd721512240a1bb87a8554bb7b429a9c03649c1473eb3d9e4673e6aca"
+    },
+    {
+     "path": "data/train-00006-of-00012.parquet",
+     "size": 85410328,
+     "git_blob_sha1": "c5dbb5da0bd2c71d138a069f238e978e75dc4296",
+     "sha256": "fcad81ec5704cb2dc8502a70a1a6cd86a7032227d8de7a613d904636ee53337c"
+    },
+    {
+     "path": "data/train-00007-of-00012.parquet",
+     "size": 94992382,
+     "git_blob_sha1": "a57e26147933e7a5c49c2fc979bea4734f0ab611",
+     "sha256": "65547ce464ae1bbff550eacfcfec251ee1cb9b439744389a66bb97a8d5aa1cdb"
+    },
+    {
+     "path": "data/train-00008-of-00012.parquet",
+     "size": 93467561,
+     "git_blob_sha1": "7a24bc80e97c6b59f7dd5978ebf90f33db7750d3",
+     "sha256": "bfbd9a58fc9494b49ebd73d5f5e6836a72ae557cbc7ee59d2b2e3f91e3d44027"
+    },
+    {
+     "path": "data/train-00009-of-00012.parquet",
+     "size": 93395224,
+     "git_blob_sha1": "79e0f10c9f5b9bd5e7cb68a710a231980fddc4ac",
+     "sha256": "8b4c45d8811f0fbbbc5fc46157312ddccb010c439d9e18289ae3ca3e5387ff09"
+    },
+    {
+     "path": "data/train-00010-of-00012.parquet",
+     "size": 88668958,
+     "git_blob_sha1": "f7ca1c3ed392d5c4339f69fce8e0e34532118ce6",
+     "sha256": "419e02daa099343e73d45d298b64e574ee012398ebbe19e5798526e5f1336b12"
+    },
+    {
+     "path": "data/train-00011-of-00012.parquet",
+     "size": 95071802,
+     "git_blob_sha1": "c808823d4cb0d9201abc85a87d119cdd31bbf31d",
+     "sha256": "7c3ccb843bab5457e29a82d9a36a3d59b8e1778c1d97324643c5f85a0d3f9492"
+    }
+   ]
+  },
+  "swe_rebench": {
+   "repo": "nebius/SWE-rebench-openhands-trajectories",
+   "revision": "35455389ab51bf5e2306bfd436ef72d0f98bf882",
+   "license_statement": "CC-BY-4.0 (dataset card)",
+   "hub_license_field": "cc-by-4.0",
+   "hub_license_tags": [
+    "license:cc-by-4.0"
+   ],
+   "gated": false,
+   "hub_last_modified": "2025-12-27T14:08:07.000Z",
+   "used_for": "SWE-rebench 3 GB and 10 GB windows (full3g_v2, full10g_v2), interleaving schedules",
+   "total_bytes": 2079557168,
+   "files": [
+    {
+     "path": ".gitattributes",
+     "size": 2461,
+     "git_blob_sha1": "1ef325f1b111266a6b26e0196871bd78baa8c2f3",
+     "sha256": "e7a120ab07b1bc5b486be249e9fc6c83d59448d0093e1dfebe95d1566d9cafc0"
+    },
+    {
+     "path": "LICENSE",
+     "size": 18656,
+     "git_blob_sha1": "4ea99c213c5c0c005ae4e80df8e52169d06896ec",
+     "sha256": "9e5f1b3c610b9c2da5c313bf81d577a7d1acec686bdb0384edefa6df0f90cd94"
+    },
+    {
+     "path": "README.md",
+     "size": 6924,
+     "git_blob_sha1": "b0177ffe77f8a60d407991c281ad6bf9f6e65d02",
+     "sha256": "90fa586c747d9ed1022c28847439489576049cde7de1fdfb80d24b2a0ae77b32"
+    },
+    {
+     "path": "config.toml",
+     "size": 7261,
+     "git_blob_sha1": "4da92df398744666a5d35bebd07937dd8097cdf4",
+     "sha256": "d77ab00872c0929474c71ae989fe7cf4046706a7fccf19392e4ddb6953322191"
+    },
+    {
+     "path": "tools.json",
+     "size": 18512,
+     "git_blob_sha1": "acc11503ab8b2e4e87f4bfa5a15ddea424b6afe9",
+     "sha256": "d13c473da05d5cd18f6d2fb23146015585f4159fb64cb819fdc9dd8948caae9d"
+    },
+    {
+     "path": "trajectories.parquet",
+     "size": 2079503354,
+     "git_blob_sha1": "cd87435ddab9d703594beedaf37e8c0f3036e395",
+     "sha256": "14048dd1fcd22ce094b6e85f8a38f223a9ef1327031aaaad052804870212efa1"
+    }
+   ]
+  },
+  "wildchat": {
+   "repo": "allenai/WildChat-1M",
+   "revision": "7d6490e462285cf85d91eabea0f9a954fbddcd1f",
+   "license_statement": "ODC-BY (dataset card; additional AI2 terms on the card)",
+   "hub_license_field": "odc-by",
+   "hub_license_tags": [
+    "license:odc-by"
+   ],
+   "gated": false,
+   "hub_last_modified": "2024-10-17T18:04:41.000Z",
+   "used_for": "general-chat replay cohort (shard 0 only)",
+   "total_bytes": 230797263,
+   "files": [
+    {
+     "path": "README.md",
+     "size": 11168,
+     "git_blob_sha1": "adfa80be3238ff8f9eecc2d5825994a50914c9c8",
+     "sha256": "0bbf0494bdf60a3d8f644c155cb3c5f8fb21cb247045008f99bfc261e7e15162"
+    },
+    {
+     "path": "data/train-00000-of-00014.parquet",
+     "size": 230786095,
+     "git_blob_sha1": "a1f51ef06048b329f9d9404ea86257ca22d5f178",
+     "sha256": "abec2a13129db8c0e6a2d3a51ff12644873c748205a6fdf6551fbcb34430e51c"
+    }
+   ]
+  },
+  "oasst1": {
+   "repo": "OpenAssistant/oasst1",
+   "revision": "fdf72ae0827c1cda404aff25b6603abec9e3399b",
+   "license_statement": "Apache-2.0 (dataset card)",
+   "hub_license_field": "apache-2.0",
+   "hub_license_tags": [
+    "license:apache-2.0"
+   ],
+   "gated": false,
+   "hub_last_modified": "2023-05-02T13:21:21.000Z",
+   "used_for": "single-turn negative / general-chat replay cohorts",
+   "total_bytes": 41617955,
+   "files": [
+    {
+     "path": "LICENSE",
+     "size": 11357,
+     "git_blob_sha1": "261eeb9e9f8b2b4b0d119366dda99c6fd7d35c64",
+     "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+     "path": "README.md",
+     "size": 10168,
+     "git_blob_sha1": "7973fcd39f6489029d0b5e7409f0ed9e6cee468a",
+     "sha256": "68483ac2fcc2f3f7779f453352363827678070ef35b6d746ccb2ca6958540fff"
+    },
+    {
+     "path": "data/train-00000-of-00001-b42a775f407cee45.parquet",
+     "size": 39516251,
+     "git_blob_sha1": "43a49ea628a6d6796a840df5654ad653962f6648",
+     "sha256": "bbfadf5ed1278ba2208c837fdcad865adf65f5df55d80abadab2745db13fcb5e"
+    },
+    {
+     "path": "data/validation-00000-of-00001-134b8fd0c89408b6.parquet",
+     "size": 2080179,
+     "git_blob_sha1": "4ef9b2b05c183c9a82319c90fbb86291ac1e745d",
+     "sha256": "24002597bb13a7edd42d92f773762f25e285f72c31a70449393d0ded1dc7b416"
+    }
+   ]
+  },
+  "toolbench_mirror": {
+   "repo": "Yhyu13/ToolBench_toolllama_G123_dfs",
+   "revision": "d85025b41bba280e7b3d7edb5edeb4982c71cc32",
+   "license_statement": "Apache-2.0 (dataset card of the community mirror)",
+   "hub_license_field": "apache-2.0",
+   "hub_license_tags": [
+    "license:apache-2.0"
+   ],
+   "gated": false,
+   "hub_last_modified": "2024-01-03T09:58:25.000Z",
+   "used_for": "tool-trajectory replay cohort; community mirror of ToolBench-derived trajectories, official byte identity unverified",
+   "total_bytes": 2010349830,
+   "files": [
+    {
+     "path": "README.md",
+     "size": 854,
+     "git_blob_sha1": "34005ea7689199ec5ef2df6643cc1947cb5b0eb4",
+     "sha256": "800912ced6b8ea913c478674fbce38f86c90b0f9ad7c4809222a7b07300d52d4"
+    },
+    {
+     "path": "toolllama_G123_dfs_eval.json",
+     "size": 7929318,
+     "git_blob_sha1": "590cfc9647794409d7f595005f5e90678f6289dd",
+     "sha256": "036fee26f3d027e8f7cdd920a45a7ef1744a295dc0d7fe12c6ba737fc15ef5d4"
+    },
+    {
+     "path": "toolllama_G123_dfs_train.json",
+     "size": 2002419658,
+     "git_blob_sha1": "e73bdc963b75d1655f3c7d53a70c6c15ac4b0fea",
+     "sha256": "7d9190fe85d770fbe7dee9101408560a60d298e523fbe4220df36fc9709f6be5"
+    }
+   ]
+  },
+  "exgentic_v2": {
+   "repo": "Exgentic/agent-llm-traces-v2",
+   "revision": "ccd4c607cb708b4bb9e043bdc63a9013df35a9bc",
+   "license_statement": "NONE STATED (no licence field, tag or text on the dataset card at 2026-12-05)",
+   "hub_license_field": null,
+   "hub_license_tags": [],
+   "gated": false,
+   "hub_last_modified": "2026-10-29T08:48:45.000Z",
+   "used_for": "7 of the 8 headline samples, query log B, the 30 GB joined log, four of five sweep logs, three of four audit logs",
+   "total_bytes": 231729332,
+   "files": [
+    {
+     "path": ".gitattributes",
+     "size": 2504,
+     "git_blob_sha1": "bed0738c7eeb449bca98b5d2f33c89a1ee56349a",
+     "sha256": "9e75dd981de037ec3769f24f790e126bc5a160b6871f510214e68dc70649aeeb"
+    },
+    {
+     "path": "README.md",
+     "size": 10476,
+     "git_blob_sha1": "5628552ce44cad877a759ac8263c138cbb4126ce",
+     "sha256": "ebf94231a52c65e8fe28baaa4899ab7f6a925789f688148893f4618f641321ab"
+    },
+    {
+     "path": "data/train/0000.parquet",
+     "size": 2281215,
+     "git_blob_sha1": "f9d87cbb7cd5947c0b8bc1e209f6d64069a9e492",
+     "sha256": "f7cd079798f47b7610963c08105055b935316c6223f74d3fc03c401348590011"
+    },
+    {
+     "path": "data/train/0001.parquet",
+     "size": 3590399,
+     "git_blob_sha1": "a85c2caae7fa142196cf1cce71321df62838efe4",
+     "sha256": "ef6fb9129aae06a155cc01f1868a707f1544fe9ae11df3c04fff3e71a964ac2c"
+    },
+    {
+     "path": "data/train/0002.parquet",
+     "size": 8836847,
+     "git_blob_sha1": "8131e25e5dec993517b102ffa4bda254192b8df0",
+     "sha256": "d380ea81f8ac2ee05c0ace3a7ac7896272fc437e1e3b3a47d90de544b525477e"
+    },
+    {
+     "path": "data/train/0003.parquet",
+     "size": 27260323,
+     "git_blob_sha1": "887d2769161a1b11579074003d2af79ab1ead04f",
+     "sha256": "e7ab71e7eae7dd44197a448dbee512407a2a0ae0382b58f5f8a36633edba7d9e"
+    },
+    {
+     "path": "data/train/0004.parquet",
+     "size": 17664589,
+     "git_blob_sha1": "8ef6705712a1ba9415854a961b5674634145f8f6",
+     "sha256": "283f16603e52d9d1c82b1a4a826f3ee7c09916bae036e950ed1bae683037fc80"
+    },
+    {
+     "path": "data/train/0005.parquet",
+     "size": 77126974,
+     "git_blob_sha1": "988d08938e66a3738aba49fedda8dbadeaecac9c",
+     "sha256": "f17f9f64139860b628cab938771f91dd141952f14eb21f88fa62df335c0f4d84"
+    },
+    {
+     "path": "data/train/0006.parquet",
+     "size": 29431312,
+     "git_blob_sha1": "4f5d79a423c6e3cef52f179ad15db0c4a3047f21",
+     "sha256": "fd5e280a14b4b2116c1cdcb0b1cb945da66280d999f3c56f8848a74fdb6247e3"
+    },
+    {
+     "path": "data/train/0007.parquet",
+     "size": 54624545,
+     "git_blob_sha1": "8c103fd2e83ee527c1563b85df1e7e80a42bd9e3",
+     "sha256": "d22806edf2baff6ce13a63b1f6347d7b30012624222344ebe8ed82f0d84ed3d6"
+    },
+    {
+     "path": "data/train/0008.parquet",
+     "size": 10889103,
+     "git_blob_sha1": "858971fe615f019df4e0bc896e62815276862c2f",
+     "sha256": "2aa8507830af585ac977820210adc4fc80abb7a0bbcb89bc23b6a780ff55d064"
+    },
+    {
+     "path": "scripts/build_agent_llm_traces.py",
+     "size": 11045,
+     "git_blob_sha1": "fe0e22d204451c5650a32886a88e317616e47225",
+     "sha256": "d63a4e2152f4197627f43c2aca0a1bc14bfaad9beb79de186b0bccdc5c664fba"
+    }
+   ]
+  },
+  "ghcp_release": {
+   "repo": "Azure/AzurePublicDataset",
+   "revision": "ghcp-coding-agent-2026",
+   "url_template": "https://github.com/Azure/AzurePublicDataset/releases/download/{revision}/{path}",
+   "kind": "github_release",
+   "docs_commit": "215becdacba1ce682c7368642ce97d5a332de7a6",
+   "license_statement": "CC-BY-4.0 (GitHub Copilot coding agent dataset 2026, Azure Public Dataset; paper: arXiv:2608.00101, refs.bib key CopilotTraces2026)",
+   "hub_license_field": null,
+   "hub_license_tags": [],
+   "gated": false,
+   "release_published_at": "2026-10-01T01:21:42Z",
+   "used_for": "inter-request gap sequences of the e7 semi-synthetic schedules (processed/eab_rev5/ghcp_0601.npz = day 2026-06-01 only); the release has 7 daily archives, only 2026-06-01 is read by the PVLDB e7/replay/codec/reach code",
+   "total_bytes": 594479134,
+   "files": [
+    {
+     "path": "date.2026-06-01.tar.gz",
+     "size": 594479134,
+     "sha256": "cacad69f23d3c87ac54d788fec3f8e9c84df82c0cc9638d693340423c14e68e9",
+     "note": "equals the sha256 digest published by the GitHub release API for this asset and the sha256 of the copy used in the original experiments"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,47 @@
+{
+  "canonical_B": 2171087387,
+  "layout": "append",
+  "q1_verified": 8475,
+  "q2_hits": [
+    6,
+    6,
+    6,
+    122,
+    90,
+    90,
+    250,
+    247,
+    247,
+    297,
+    0
+  ],
+  "setting": "B128",
+  "source_receipt_sha256": "f0bc4aa721777c099567f2d7cada49862a77c06add6daa2065a46caec959bf1e",
+  "storage_B": 4643839,
+  "tables": {
+    "nodes": {
+      "bytes_on_disk": 4572864,
+      "data_compressed_bytes": 4557476,
+      "data_uncompressed_bytes": 77867789,
+      "ddl": "CREATE TABLE nodes (sid String CODEC(ZSTD(3, 27)), ord Int32 CODEC(ZSTD(3, 27)), parent Int32 CODEC(ZSTD(3, 27)), role LowCardinality(String) CODEC(ZSTD(3, 27)), content Nullable(String) CODEC(ZSTD(3, 27)), tool_name Nullable(String) CODEC(ZSTD(3, 27)), tokens Int64 CODEC(ZSTD(3, 27)), ts Float64 CODEC(ZSTD(3, 27)), usr String CODEC(ZSTD(3, 27)), extra Nullable(String) CODEC(ZSTD(3, 27))) ENGINE=MergeTree ORDER BY (sid, ord) SETTINGS min_compress_block_size=134217728,max_compress_block_size=134217728,old_parts_lifetime=1,cleanup_delay_period=1,cleanup_delay_period_random_add=0,max_cleanup_delay_period=1",
+      "initial_parts": 2,
+      "level": 1,
+      "part_type": "Wide",
+      "parts": 1,
+      "rows": 16950
+    },
+    "tips": {
+      "bytes_on_disk": 70975,
+      "data_compressed_bytes": 60717,
+      "data_uncompressed_bytes": 796198,
+      "ddl": "CREATE TABLE tips (sid String CODEC(ZSTD(3, 27)), turn Int32 CODEC(ZSTD(3, 27)), ts Float64 CODEC(ZSTD(3, 27)), tokens Int64 CODEC(ZSTD(3, 27)), tip Int32 CODEC(ZSTD(3, 27))) ENGINE=MergeTree ORDER BY (sid, turn) SETTINGS min_compress_block_size=134217728,max_compress_block_size=134217728,old_parts_lifetime=1,cleanup_delay_period=1,cleanup_delay_period_random_add=0,max_cleanup_delay_period=1",
+      "initial_parts": 1,
+      "level": 1,
+      "part_type": "Compact",
+      "parts": 1,
+      "rows": 8475
+    }
+  },
+  "tag": "ohs21",
+  "version": "26.10.2.103"
+}

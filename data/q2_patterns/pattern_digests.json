@@ -1,0 +1,8 @@
+{
+ "note": "SHA-256 of the Q2 pattern files used by the saved run results/eab/rev11/20261105_845d8da0/practical (key pattern_sha256 of its manifest.json). The file for ohs21 is shipped as patterns_ohs21.json (same digest). The file for v2r0421 is derived from Exgentic v2 text and is not shipped: regenerate it with scripts/exgentic/check_exgentic.py --q2 and compare.",
+ "selector": "code/eab_rev11/practical.py::prepare_patterns (deterministic: counts, per session, ASCII words of 6-14 letters; classes rare 1-3 %, medium 20-40 %, common 70-95 % of sessions; closest to the band centre, ties by word)",
+ "pattern_sha256": {
+  "ohs21": "e4d24b729dac240b35c25b2945278807b375178c94984e3c89ec5ec9e4ace0d2",
+  "v2r0421": "ff62179da83d9cb99a422b8f4e29c25afba40b801ed953aae198cd9bd224ae1b"
+ }
+}

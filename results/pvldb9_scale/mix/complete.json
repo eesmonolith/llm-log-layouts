@@ -1,0 +1,9 @@
+{
+  "status": "verified",
+  "expected_calls": 3600,
+  "hashes": {
+    "runs.csv": "24af1b291b0857b08d13b95175397c3cb0d18c488c07744d4ea439acfd1b53fb",
+    "calls.csv": "fdb330193e2cd03c0767eb42ddcf9d95c51c15e7cb265676559acf9d035a4984",
+    "protocol.json": "d893192f839fcbad4bd14558b2c76cb7957801d11c9c3ad4d677a33c02404583"
+  }
+}

@@ -1,0 +1,16 @@
+{
+ "design": "Retrospective, known coding outcomes. Leave one entire sample out. Fit every rule separately at levels 3/9/19. Single-turn replay held out of all fitting, only original B128 index and zero-reuse identity known.",
+ "estimation": "NNLS on bytes per request with each training sample weighted equally, no regularization. Index target charged as positive.",
+ "targets": {
+    "repeat": "wide request bytes removed by suppressing occurrences of session-local IDs after the first",
+    "index": "B128 request index bytes",
+    "wide_index": "wide request index bytes",
+    "sequence": "wide difference in Zstd sequence section bytes after suppression"
+ },
+ "models": {
+    "repeat": {"mean":["one"],"count":["reuse"],"length":["reused_KiB"],"joint":["reuse","reused_KiB"]},
+    "index": {"mean":["one"],"new":["one","new"],"session":["one","sessions"],"joint":["one","new","sessions"]}
+ },
+ "auxiliary": "Share the repeat model family with sequence and the index family with wide_index.",
+ "scores": "Mean and maximum absolute error in B/request on the eight held-out coding samples. Absolute error on separate single-turn challenge."
+}

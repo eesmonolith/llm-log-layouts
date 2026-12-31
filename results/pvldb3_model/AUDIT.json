@@ -1,0 +1,64 @@
+{
+  "summary": {
+    "repeat_reuse_length": {
+      "mae": 19.68945498645711,
+      "single_abs": 0.0
+    },
+    "repeat_edited": {
+      "mae": 19.68945498645711,
+      "single_abs": 0.0
+    },
+    "index_reuse_length": {
+      "mae": 4.0968725590025326,
+      "single_abs": 17.244507982867177
+    },
+    "index_edited": {
+      "mae": 3.6576299035758195,
+      "single_abs": 18.117958901884816
+    },
+    "per_repeat": {
+      "repeat_per_reuse": [
+        1.7279085290629415,
+        3.7920887271228927
+      ],
+      "index_per_reuse": [
+        0.19065504730811939,
+        0.6114067918827044
+      ]
+    },
+    "min_shuffle": 7.682438157714911,
+    "max_shuffle": 80.19574673755437,
+    "wins_repeat_vs_mean": 5
+  },
+  "inputs": {
+    "processed/eab/exgentic/v2d0224/subset_stats.json": "6f0510189d7763d7c383b827d9039aa87cebb78652a5bfac393c9f52602217a2",
+    "processed/eab/exgentic/v2d0128/subset_stats.json": "29e7c393111102338a31e9ce2c9d48d9b2f8a3a5ef34c8369a11b324c909a1bb",
+    "processed/eab/exgentic/v2d0503/subset_stats.json": "c17d5f1cbc98a5f468f532f7c9d575370e451fd8f156ed08f880d367e339fd8c",
+    "processed/eab/exgentic/v2d0423/subset_stats.json": "d72e98e3cff87d378edb82e04eea5137f29cb937de42ebc99d4f6fad563d9cab",
+    "processed/eab/exgentic/v2r0125/subset_stats.json": "afa86c1a6c3e14f1c5453e421952d97c491ec2ad80738eb317fec0a68dcb8c10",
+    "processed/eab/exgentic/v2r0412/subset_stats.json": "6ec8b5a01c65e549a7ae3730a7600ef16c764daa0309fcce623b6f1f0f1b5e97",
+    "processed/eab/exgentic/v2r0421/subset_stats.json": "a20de030ac71df71d1e06e0a2f8bf7647e30d4f133266e4d55f93254ea3ef8a5",
+    "processed/eab/openhands/ohs21/subset_stats.json": "577db70d65058fdd32ec38bf3e8c702d63d1506ed70752c67575dadd3ef6fff8",
+    "code/pvldb3_model/check.py": "f535abbaa19a98d347309b60bbde880c2fbb1aeb78437a794ac173f3695df8f1",
+    "code/pvldb3_model/secondary_plan.md": "073bfb3cf1f11be8cdbae1f8d0a2443928e1f7ec5b9e935775c66cd3c51745f3"
+  },
+  "files": {
+    "all_fit.csv": "77fe6c4e0114bf495c6fcebb6f5293b100bebdeb2dc74aa3d5d18657df8e39a2",
+    "profile_with_layout.json": "c15f23f1fd25641d3666245c577234888fc80b8b8b5037f4cfb8b5359c805ccd",
+    "scores.csv": "7896c76aab3f998e9c9e82d27e8f7dc02ee05d9162a892f863140d17f447a792",
+    "plan_timestamp.txt": "5103320e4312a8d0ebc9dd0a435a974b413b89f8d24bcdd0b8d2c9ca7ca8066d",
+    "VALIDATION.json": "efc06d8d76d93f3a889a99ebfc17997a865a6dcd8be2941661d6c144f291f2d8",
+    "comparison.csv": "6ba4d6f0a9f966e7509689f9a739b37e4638579306c183864e68027f7b65068d",
+    "profile_with_layout.csv": "f419229fd020eed4465811aa38cdcc3779364c297ba00368b893947668310f07",
+    "index_profile.csv": "7b688f5f3a1895d7ccce000fc9ffcd0a7f031f49cfc32f7af0ab340c581825c1",
+    "features.csv": "dd65829812dfff0882bdfba5a92e2643da460edad98a1cdf7557afee686900cd",
+    "index_check.json": "a87c5e09de61583d4a340e2f4bb180a6ba2fdc6494dffabafb9156f8febab7eb",
+    "level3.csv": "d66dfc96b101531b7a5356ca40ffc1ca36455a8cb135009eb90c89ebb8f4d4ad",
+    "sensitivity.csv": "67c5404855931f216e1091ff1c364f16e2a8b497dd3d5bdb9532f57e5d96c701",
+    "input_hashes.json": "c743d9e88aea1a6653ee711c6a4eb2aa7275d764e7951b7d609a50723f13eba9",
+    "folds.csv": "d60f18545afca2c4aaa4429c8b70dcf8f036f7f38c7c8f1a10667db461b3d1b6"
+  },
+  "verified": 392,
+  "profiles": 12,
+  "sensitivity": 36
+}

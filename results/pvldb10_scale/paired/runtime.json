@@ -1,0 +1,10 @@
+{
+  "q1_max_threads": "auto(12)",
+  "pages": {
+    "req": 15160,
+    "typ": 14176,
+    "msg": 8878
+  },
+  "host_clock": "macOS vm_stat counters in pages, device-wide",
+  "reassembly": "ordered JOIN with canonical escaping"
+}

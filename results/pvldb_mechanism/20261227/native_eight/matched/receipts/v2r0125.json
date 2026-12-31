@@ -1,0 +1,461 @@
+{
+  "tag": "v2r0125",
+  "staged_inputs_sha256": {
+    "api.parquet": "cf8262da33df5fb24e5867f21e67fd63fe2b460d022760dd43e3002f683a132e",
+    "api_meta.json": "a80d18fe4c2461eb7931cbcfc64f24c8dfd7cc0b4df2cdd6fb7fb5c4a0caf59e",
+    "calls.parquet": "ece1befc2aaa346c74646fbf6cf679253bcbc29c7e48eb1bbc6cd987ef7551d8",
+    "messages.parquet": "73941092f61daf2908459a6c1fbea2d5254ddaf0ffe1da624e4476ac40f3e5cf",
+    "requests.parquet": "a7c459fed83f66aa6b87186c7c4bdd19c31968b69a3762971ebda9f987bf2364",
+    "sessions.parquet": "593157e545769004558800fa9db7f1dc9a7dcec52847bff30ecef0100c3c005b"
+  },
+  "block_mib": 128,
+  "codec": "ZSTD(3, 27)",
+  "key": "sess",
+  "order": "real",
+  "state": "final",
+  "layout": {
+    "api": {
+      "part": {
+        "part_type": "Wide",
+        "bytes_on_disk": 643140,
+        "rows": 1472,
+        "data_compressed_bytes": 633260,
+        "data_uncompressed_bytes": 63149610,
+        "level": 2,
+        "marks": 7
+      },
+      "part_path": "/private/tmp/b128-native.k9vpUUl9/v2r0125-yk4phxtz/api",
+      "columns": [
+        {
+          "column": "body",
+          "compressed": 625691,
+          "uncompressed": 63046570
+        },
+        {
+          "column": "sid",
+          "compressed": 503,
+          "uncompressed": 42688
+        },
+        {
+          "column": "tenant",
+          "compressed": 223,
+          "uncompressed": 30912
+        },
+        {
+          "column": "tokens",
+          "compressed": 3089,
+          "uncompressed": 11776
+        },
+        {
+          "column": "ts",
+          "compressed": 3427,
+          "uncompressed": 11776
+        },
+        {
+          "column": "turn",
+          "compressed": 327,
+          "uncompressed": 5888
+        }
+      ],
+      "files": [
+        {
+          "file": "1e70a62bea414ed52a8991d30fa83574.bin",
+          "stored_bytes": 3427,
+          "raw_bytes": 11776,
+          "codecs": {
+            "90": 1
+          },
+          "blocks": [
+            11776
+          ],
+          "compressed": [
+            3411
+          ],
+          "sha256": "3818d5f294ff5c6d9df2209050bd3dd72664a03f58cc48f64bcce1d10d95e2ba"
+        },
+        {
+          "file": "583001047ed598ad331fbfc155858959.bin",
+          "stored_bytes": 3542,
+          "raw_bytes": 11776,
+          "codecs": {
+            "90": 1
+          },
+          "blocks": [
+            11776
+          ],
+          "compressed": [
+            3526
+          ],
+          "sha256": "9515dbb8a61a9bd4326981408e5293beadc8c432add3c10e04d65f4628e70d18"
+        },
+        {
+          "file": "5b8f900f804df77b620ba65723eeb307.bin",
+          "stored_bytes": 327,
+          "raw_bytes": 5888,
+          "codecs": {
+            "90": 1
+          },
+          "blocks": [
+            5888
+          ],
+          "compressed": [
+            311
+          ],
+          "sha256": "86c3b2eea6aa9c88a50520657fac4ba5e52a1563a7e581df756b3261056132e3"
+        },
+        {
+          "file": "6223e5760ad7ca3343bfceabf0e69303.bin",
+          "stored_bytes": 453,
+          "raw_bytes": 30912,
+          "codecs": {
+            "90": 1
+          },
+          "blocks": [
+            30912
+          ],
+          "compressed": [
+            437
+          ],
+          "sha256": "a6f7b024140d10a84806f25a0a56122fcc834fccff008b06fbf8e4008184fb5a"
+        },
+        {
+          "file": "ab8961f7e0f09c402affaafa2e15bf04.bin",
+          "stored_bytes": 3089,
+          "raw_bytes": 11776,
+          "codecs": {
+            "90": 1
+          },
+          "blocks": [
+            11776
+          ],
+          "compressed": [
+            3073
+          ],
+          "sha256": "a88c89b83b42de39a098f52d9dd6f50d7b61796d45adf6a2506d377958fb48fc"
+        },
+        {
+          "file": "c53141f62361529aaba7b34b79becb01.bin",
+          "stored_bytes": 46,
+          "raw_bytes": 1472,
+          "codecs": {
+            "90": 1
+          },
+          "blocks": [
+            1472
+          ],
+          "compressed": [
+            30
+          ],
+          "sha256": "953e25aab6d0e1261238dda642a886f1d17053a4c6196c98ace6f9adf882733e"
+        },
+        {
+          "file": "cb2eff361b74ba100bf4a57f29894ecb.bin",
+          "stored_bytes": 622149,
+          "raw_bytes": 63034794,
+          "codecs": {
+            "90": 1
+          },
+          "blocks": [
+            63034794
+          ],
+          "compressed": [
+            622133
+          ],
+          "sha256": "e33805a8740eb2b3c4ad52271e40a67d703f8a4e2c33388f5c76eab42dc3c550"
+        },
+        {
+          "file": "db489e8ebb7ee53c0cf7d1f41fbae77e.bin",
+          "stored_bytes": 127,
+          "raw_bytes": 17664,
+          "codecs": {
+            "90": 1
+          },
+          "blocks": [
+            17664
+          ],
+          "compressed": [
+            111
+          ],
+          "sha256": "07b7eaecdac2f1276a3f00669b0c8454008b4d0b27ce81eb1b995bffc1d19c67"
+        },
+        {
+          "file": "e4d0e87e8ee6d2e7b33f891e8ed83889.bin",
+          "stored_bytes": 50,
+          "raw_bytes": 11776,
+          "codecs": {
+            "90": 1
+          },
+          "blocks": [
+            11776
+          ],
+          "compressed": [
+            34
+          ],
+          "sha256": "cf8623397fd6aa20ccb9a63d33766d02a0248ae7b2650b438da203eb2ffd82f4"
+        },
+        {
+          "file": "e69e16ca7b3487b2d53b68a97d3f02c5.bin",
+          "stored_bytes": 50,
+          "raw_bytes": 11776,
+          "codecs": {
+            "90": 1
+          },
+          "blocks": [
+            11776
+          ],
+          "compressed": [
+            34
+          ],
+          "sha256": "2bb203eb75a03d00b367ed80698c42653fea03471df8b8f32108a31164252a14"
+        }
+      ],
+      "ancillary_files": {
+        "1e70a62bea414ed52a8991d30fa83574.cmrk2": 90,
+        "583001047ed598ad331fbfc155858959.cmrk2": 90,
+        "5b8f900f804df77b620ba65723eeb307.cmrk2": 90,
+        "6223e5760ad7ca3343bfceabf0e69303.cmrk2": 91,
+        "ab8961f7e0f09c402affaafa2e15bf04.cmrk2": 90,
+        "c53141f62361529aaba7b34b79becb01.cmrk2": 89,
+        "cb2eff361b74ba100bf4a57f29894ecb.cmrk2": 111,
+        "checksums.txt": 1195,
+        "columns.txt": 131,
+        "columns_substreams.txt": 318,
+        "count.txt": 4,
+        "db489e8ebb7ee53c0cf7d1f41fbae77e.cmrk2": 90,
+        "default_compression_codec.txt": 10,
+        "e4d0e87e8ee6d2e7b33f891e8ed83889.cmrk2": 90,
+        "e69e16ca7b3487b2d53b68a97d3f02c5.cmrk2": 90,
+        "metadata_version.txt": 1,
+        "primary.cidx": 147,
+        "serialization.json": 591,
+        "statistics.packed": 8217
+      },
+      "initial_parts": 16,
+      "premerge_bytes": 1665030,
+      "adjacent_batches_per_insert": 1
+    },
+    "msg_local": {
+      "part": {
+        "part_type": "Compact",
+        "bytes_on_disk": 558979,
+        "rows": 2742,
+        "data_compressed_bytes": 548375,
+        "data_uncompressed_bytes": 3328875,
+        "level": 2,
+        "marks": 2
+      },
+      "part_path": "/private/tmp/b128-native.k9vpUUl9/v2r0125-yk4phxtz/msg_local",
+      "columns": [
+        {
+          "column": "content",
+          "compressed": 0,
+          "uncompressed": 0
+        },
+        {
+          "column": "extra",
+          "compressed": 0,
+          "uncompressed": 0
+        },
+        {
+          "column": "ord",
+          "compressed": 0,
+          "uncompressed": 0
+        },
+        {
+          "column": "parent",
+          "compressed": 0,
+          "uncompressed": 0
+        },
+        {
+          "column": "role",
+          "compressed": 0,
+          "uncompressed": 0
+        },
+        {
+          "column": "sid",
+          "compressed": 0,
+          "uncompressed": 0
+        },
+        {
+          "column": "tokens",
+          "compressed": 0,
+          "uncompressed": 0
+        },
+        {
+          "column": "tool_name",
+          "compressed": 0,
+          "uncompressed": 0
+        },
+        {
+          "column": "ts",
+          "compressed": 0,
+          "uncompressed": 0
+        },
+        {
+          "column": "usr",
+          "compressed": 0,
+          "uncompressed": 0
+        }
+      ],
+      "files": [
+        {
+          "file": "data.bin",
+          "stored_bytes": 548375,
+          "raw_bytes": 3328875,
+          "codecs": {
+            "90": 12
+          },
+          "blocks": [
+            79518,
+            10968,
+            10968,
+            2807,
+            1048576,
+            1048576,
+            948972,
+            27736,
+            21936,
+            21936,
+            82204,
+            24678
+          ],
+          "compressed": [
+            459,
+            442,
+            457,
+            292,
+            191328,
+            175647,
+            170609,
+            516,
+            4732,
+            3523,
+            145,
+            33
+          ],
+          "sha256": "1497e5a17da6fb74dffedfb9912de9415b02702a1fd44a946af9508337587b09"
+        }
+      ],
+      "ancillary_files": {
+        "checksums.txt": 311,
+        "columns.txt": 230,
+        "columns_substreams.txt": 571,
+        "count.txt": 4,
+        "data.cmrk4": 130,
+        "default_compression_codec.txt": 10,
+        "metadata_version.txt": 1,
+        "primary.cidx": 86,
+        "serialization.json": 684,
+        "statistics.packed": 9700
+      },
+      "initial_parts": 16,
+      "premerge_bytes": 732270,
+      "adjacent_batches_per_insert": 1
+    },
+    "req_idx": {
+      "part": {
+        "part_type": "Compact",
+        "bytes_on_disk": 15591,
+        "rows": 1472,
+        "data_compressed_bytes": 9147,
+        "data_uncompressed_bytes": 265468,
+        "level": 2,
+        "marks": 2
+      },
+      "part_path": "/private/tmp/b128-native.k9vpUUl9/v2r0125-yk4phxtz/req_idx",
+      "columns": [
+        {
+          "column": "ords",
+          "compressed": 0,
+          "uncompressed": 0
+        },
+        {
+          "column": "sid",
+          "compressed": 0,
+          "uncompressed": 0
+        },
+        {
+          "column": "tokens",
+          "compressed": 0,
+          "uncompressed": 0
+        },
+        {
+          "column": "ts",
+          "compressed": 0,
+          "uncompressed": 0
+        },
+        {
+          "column": "turn",
+          "compressed": 0,
+          "uncompressed": 0
+        }
+      ],
+      "files": [
+        {
+          "file": "data.bin",
+          "stored_bytes": 9147,
+          "raw_bytes": 265468,
+          "codecs": {
+            "90": 5
+          },
+          "blocks": [
+            42688,
+            5888,
+            11776,
+            11776,
+            193340
+          ],
+          "compressed": [
+            451,
+            311,
+            3411,
+            3073,
+            1821
+          ],
+          "sha256": "36e2de84dad7eda9851e238a6606fdb8d118ec6dd74c044989cf0c14856e6b71"
+        }
+      ],
+      "ancillary_files": {
+        "checksums.txt": 308,
+        "columns.txt": 111,
+        "columns_substreams.txt": 251,
+        "count.txt": 4,
+        "data.cmrk4": 84,
+        "default_compression_codec.txt": 10,
+        "metadata_version.txt": 1,
+        "primary.cidx": 86,
+        "serialization.json": 499,
+        "statistics.packed": 5771
+      },
+      "initial_parts": 16,
+      "premerge_bytes": 66498,
+      "adjacent_batches_per_insert": 1
+    }
+  },
+  "environment": {
+    "os": "macOS-26.5.1-arm64-arm-64bit",
+    "cpu": "Apple M4 Pro",
+    "ram_B": 25769803776,
+    "python": "3.11.14",
+    "pyarrow": "23.0.1",
+    "numpy": "2.4.2"
+  },
+  "original_batches": 16,
+  "background_pool_size": 2,
+  "clickhouse": "26.10.2.103",
+  "status": "Composite. Consult selected_from for each component run and server budget.",
+  "selected_from": {
+    "api": {
+      "path": "receipts/v2r0125.json",
+      "sha256": "35dcc17a2d69de7159aaec024de8d9689b1e0d26f5a2aa11bbf5550044b752ed"
+    },
+    "msg_local": {
+      "path": "receipts/v2r0125.json",
+      "sha256": "35dcc17a2d69de7159aaec024de8d9689b1e0d26f5a2aa11bbf5550044b752ed"
+    },
+    "req_idx": {
+      "path": "receipts/v2r0125.json",
+      "sha256": "35dcc17a2d69de7159aaec024de8d9689b1e0d26f5a2aa11bbf5550044b752ed"
+    }
+  }
+}

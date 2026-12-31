@@ -1,0 +1,76 @@
+{
+  "aligned": 42649,
+  "arrow": "23.0.1",
+  "edited": 2438,
+  "eligible": 40630,
+  "input_B": 63034794,
+  "message_B": 603616,
+  "message_rows": 5179,
+  "parts": {
+    "api": {
+      "bytes_on_disk": 663150,
+      "data_compressed_bytes": 653293,
+      "data_uncompressed_bytes": 63149610,
+      "ddl": "CREATE TABLE api (sid String CODEC(ZSTD(3, 27)), turn Int32 CODEC(ZSTD(3, 27)), tenant Nullable(String) CODEC(ZSTD(3, 27)), ts Float64 CODEC(ZSTD(3, 27)), tokens Int64 CODEC(ZSTD(3, 27)), body String CODEC(ZSTD(3, 27))) ENGINE=MergeTree ORDER BY (sid, turn) SETTINGS min_compress_block_size=134217728,max_compress_block_size=134217728,old_parts_lifetime=1,cleanup_delay_period=1,cleanup_delay_period_random_add=0,max_cleanup_delay_period=1,min_bytes_for_wide_part=0,min_rows_for_wide_part=0",
+      "initial_parts": 1,
+      "level": 1,
+      "part_type": "Wide",
+      "parts": 1,
+      "payload": {
+        "original_B": [
+          63034794
+        ],
+        "sha256": "fed7ac75239e517a191aa09344f4f3100bd579b8a763f36261f7e1c987378aa5",
+        "stored_B": [
+          642182
+        ]
+      },
+      "rows": 1472
+    },
+    "msg_local": {
+      "bytes_on_disk": 574809,
+      "data_compressed_bytes": 562798,
+      "data_uncompressed_bytes": 6480117,
+      "ddl": "CREATE TABLE msg_local (sid String CODEC(ZSTD(3, 27)), ord Int32 CODEC(ZSTD(3, 27)), parent Int32 CODEC(ZSTD(3, 27)), role LowCardinality(String) CODEC(ZSTD(3, 27)), content Nullable(String) CODEC(ZSTD(3, 27)), tool_name Nullable(String) CODEC(ZSTD(3, 27)), tokens Int64 CODEC(ZSTD(3, 27)), ts Float64 CODEC(ZSTD(3, 27)), usr String CODEC(ZSTD(3, 27)), extra Nullable(String) CODEC(ZSTD(3, 27))) ENGINE=MergeTree ORDER BY (sid, ord) SETTINGS min_compress_block_size=134217728,max_compress_block_size=134217728,old_parts_lifetime=1,cleanup_delay_period=1,cleanup_delay_period_random_add=0,max_cleanup_delay_period=1,min_bytes_for_wide_part=0,min_rows_for_wide_part=0",
+      "initial_parts": 1,
+      "level": 1,
+      "part_type": "Wide",
+      "parts": 1,
+      "payload": {
+        "original_B": [
+          5899574
+        ],
+        "sha256": "95196ed6a484807caa233134e49439f1556ac748c7dd7ff9ab925d9d3dc01970",
+        "stored_B": [
+          524865
+        ]
+      },
+      "rows": 5179
+    },
+    "req_idx": {
+      "bytes_on_disk": 28807,
+      "data_compressed_bytes": 22363,
+      "data_uncompressed_bytes": 265468,
+      "ddl": "CREATE TABLE req_idx (sid String CODEC(ZSTD(3, 27)), turn Int32 CODEC(ZSTD(3, 27)), ts Float64 CODEC(ZSTD(3, 27)), tokens Int64 CODEC(ZSTD(3, 27)), ords Array(Int32) CODEC(ZSTD(3, 27))) ENGINE=MergeTree ORDER BY (sid, turn) SETTINGS min_compress_block_size=134217728,max_compress_block_size=134217728,old_parts_lifetime=1,cleanup_delay_period=1,cleanup_delay_period_random_add=0,max_cleanup_delay_period=1",
+      "initial_parts": 1,
+      "level": 1,
+      "part_type": "Compact",
+      "parts": 1,
+      "rows": 1472
+    }
+  },
+  "pct": 6,
+  "platform": "Darwin-arm64",
+  "python": "3.11.14",
+  "req_count": 1472,
+  "request_B": 663150,
+  "runner": "ede66c1a0fff28c84065ef3aa976a045ad847814e26a27ff0ad3b0f03aedd1e2",
+  "saved_pct": 8.977456080826359,
+  "seed": 20261229,
+  "source": "3e44d795e42507a316a9738528aac4f87bb7f418e6bc432a34274e6d438abda7",
+  "started": "2026-12-28T23:01:49Z",
+  "tag": "v2r0125",
+  "verified_both": 1472,
+  "version": "26.10.2.103",
+  "width": 1
+}

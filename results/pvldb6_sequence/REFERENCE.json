@@ -1,0 +1,158 @@
+{
+  "ohs21": {
+    "first_bytes": 81834005,
+    "first_sha256": "46e83b8b9993f36fc646dc7abd5a491e6072bacc90d0a4397b7a618b2c2aa30b",
+    "frame_lengths": [
+      134217728,
+      134217728,
+      134217728,
+      134217728,
+      134217728,
+      134217728,
+      134217728,
+      134217728,
+      134217728,
+      134217728,
+      134217728,
+      134217728,
+      134217728,
+      134217728,
+      134217728,
+      134217728,
+      23603739
+    ],
+    "frame_stream_sha256": "efb588eec1ac7eb8c2babddb3a22e8d3f3dce3bfbaaead7aeeea3b72ceb61874",
+    "requests": 8475,
+    "stream_sha256": "377f44020aaf0d36860c1f906574c7755524d37cdb7832d962b112c6d6d7768c"
+  },
+  "v2d0128": {
+    "first_bytes": 207910870,
+    "first_sha256": "8a23219b04b906d138f64723118ad02376cf46b5c312ff5c003610a413b7b44a",
+    "frame_lengths": [
+      134217728,
+      134217728,
+      134217728,
+      134217728,
+      134217728,
+      134217728,
+      134217728,
+      134217728,
+      134217728,
+      134217728,
+      134217728,
+      134217728,
+      134217728,
+      134217728,
+      134217728,
+      134217728,
+      134217728,
+      134217728,
+      134217728,
+      134217728,
+      134217728,
+      134217728,
+      134217728,
+      134217728,
+      87867232
+    ],
+    "frame_stream_sha256": "fac538bd37d14d24c880e865bc6094d6a9ae7f65ae0f2dedcb26361ac8a3a942",
+    "requests": 41362,
+    "stream_sha256": "7518027f30acc24fd279bea38bb8203cbac621e981c0adb0837a37e3c6329025"
+  },
+  "v2d0224": {
+    "first_bytes": 418541901,
+    "first_sha256": "b4bfcb1458ca42a2f946b35218183fced216f0df05599686caece2bf6cbb16cf",
+    "frame_lengths": [
+      134217728,
+      134217728,
+      134217728,
+      134217728,
+      134217728,
+      134217728,
+      134217728,
+      134217728,
+      134217728,
+      134217728,
+      134217728,
+      134217728,
+      134217728,
+      96013092
+    ],
+    "frame_stream_sha256": "1fe37958d528ad39d6cdf649f694cfbc485acf94cb7419c1ad4396059f65ea17",
+    "requests": 7650,
+    "stream_sha256": "447a80a3abdd969da31f930cdedef672aa36062d41ad60c8f119e48b88b7b0b2"
+  },
+  "v2d0423": {
+    "first_bytes": 164212729,
+    "first_sha256": "f0e5b850ec6cb3437a9afeb56abeabcd0dc679c6c09c696f86e69da37c70774c",
+    "frame_lengths": [
+      134217728,
+      134217728,
+      134217728,
+      134217728,
+      134217728,
+      134217728,
+      134217728,
+      134217728,
+      134217728,
+      134217728,
+      134217728,
+      134217728,
+      134217728,
+      18719466
+    ],
+    "frame_stream_sha256": "ac3c3b54789e236e64c0a31d105f9df57061e818410632e9dd82d337afa08dd7",
+    "requests": 10435,
+    "stream_sha256": "b979f8cc1bde83c1e044143508f8786d519a39f69019a74e1a0a4babf5e4c326"
+  },
+  "v2d0503": {
+    "first_bytes": 55770170,
+    "first_sha256": "fa3a845d7ca202ee7e64a05e729e821cae5c2b20014a5a456ec6764c04100559",
+    "frame_lengths": [
+      134217728,
+      134217728,
+      134217728,
+      97155045
+    ],
+    "frame_stream_sha256": "3ee6ab3cabe3ceebf4f6189deadb86659936f9c808ad17ce4bc03b827cbde014",
+    "requests": 4890,
+    "stream_sha256": "7d53d73cb70f25ad9092e68b69b81496abde828554e7077f62b3c84c389f3c8d"
+  },
+  "v2r0125": {
+    "first_bytes": 3610063,
+    "first_sha256": "191a7229756dc0163f028d365f5c6d065fe6390c6960727f2b5bf9c6a0d9eab2",
+    "frame_lengths": [
+      63034794
+    ],
+    "frame_stream_sha256": "473cddd6270af9ca130c665a707e0fb71a0fab3316e06da8c5f2ce1b55090e5c",
+    "requests": 1472,
+    "stream_sha256": "5c52077103f129aaa81d006f6502709e950e881caf2fb3b804124523500ea11f"
+  },
+  "v2r0412": {
+    "first_bytes": 17827893,
+    "first_sha256": "04ffb29b49d6530834dae9e7a35981b636bad129b94e7b455f510d501845e19e",
+    "frame_lengths": [
+      134217728,
+      134217728,
+      46985093
+    ],
+    "frame_stream_sha256": "c1af681975576a5b6a27661be04fbd424eab61ffbbb1ce767bc9ecf43d4d0964",
+    "requests": 1011,
+    "stream_sha256": "6ac00f9cba48ad03bbd6ba6f7df1d9e31c592b3c1ff56c37aa39cd5a340d23f5"
+  },
+  "v2r0421": {
+    "first_bytes": 118570654,
+    "first_sha256": "74d3927064cbc280e9450de8e676d88d7316418915b2127c3afbea9eb29a0937",
+    "frame_lengths": [
+      134217728,
+      134217728,
+      134217728,
+      134217728,
+      134217728,
+      33075665
+    ],
+    "frame_stream_sha256": "ae3c7fb1f89888f262311f9d85116c444aac99f8b2a3cd65831c8fd1e2368683",
+    "requests": 7984,
+    "stream_sha256": "92d2142d29079316a311be0a05f2535b0d80210d62067369761db305d7dd5440"
+  }
+}

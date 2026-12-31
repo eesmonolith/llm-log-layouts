@@ -1,0 +1,47 @@
+{
+  "sample": "v2r0125",
+  "split512_B": 622124,
+  "projected512_B": 532527,
+  "source_cuts": [
+    63034794
+  ],
+  "projected_lengths": [
+    3610063
+  ],
+  "projected128_B": 532527,
+  "requests": 1472,
+  "body_B": 63034794,
+  "body_sha256": "5c52077103f129aaa81d006f6502709e950e881caf2fb3b804124523500ea11f",
+  "first": 2742,
+  "repeats": 42649,
+  "empty_after_elision": 0,
+  "nearest_max_B": 184815,
+  "elided_body_B": 3610063,
+  "elided_sha256": "191a7229756dc0163f028d365f5c6d065fe6390c6960727f2b5bf9c6a0d9eab2",
+  "first128": {
+    "frame_header_B": 9,
+    "checksum_B": 0,
+    "frames": 1,
+    "block_header_B": 90,
+    "literal_section_B": 124006,
+    "decoded_literals_B": 168065,
+    "sequence_section_B": 408422,
+    "sequences": 148367,
+    "compressed_blocks": 30,
+    "zstd_B": 532527,
+    "decoded_matches_B": 3441998
+  },
+  "first512": {
+    "frame_header_B": 9,
+    "checksum_B": 0,
+    "frames": 1,
+    "block_header_B": 90,
+    "literal_section_B": 124006,
+    "decoded_literals_B": 168065,
+    "sequence_section_B": 408422,
+    "sequences": 148367,
+    "compressed_blocks": 30,
+    "zstd_B": 532527,
+    "decoded_matches_B": 3441998
+  }
+}

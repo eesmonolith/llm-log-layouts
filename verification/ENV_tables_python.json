@@ -1,0 +1,20 @@
+{
+ "python": "3.11.14",
+ "platform": "macOS-26.5.1-arm64-arm-64bit",
+ "machine": "arm64",
+ "cpu_count": 12,
+ "cpu": "Apple M4 Pro",
+ "mem_GiB": 24.0,
+ "clickhouse": "ClickHouse local version 26.10.2.103 (official build).",
+ "clickhouse_binary_sha256": "9c0f240144f41288719f8c97aacc76922f5e02014b5cd5a8908f6c9ceed5aa57",
+ "numpy": "2.4.2",
+ "pandas": "2.3.3",
+ "pyarrow": "23.0.1",
+ "matplotlib": "3.10.8",
+ "duckdb": null,
+ "zstandard": null,
+ "psutil": "7.2.2",
+ "clickhouse_connect": null,
+ "PIL": "12.1.1",
+ "pdftoppm": true
+}

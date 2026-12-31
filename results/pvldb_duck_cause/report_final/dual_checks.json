@@ -1,0 +1,17 @@
+{
+  "run": "dual_v1",
+  "oracle_timed": 1350,
+  "passed_byte_checks": 2024,
+  "all_mode_run_ranks_match": true,
+  "rank_comparisons": 9,
+  "observations_per_mean": 150,
+  "payload_consistency": true,
+  "source_sha256": {
+    "summary.csv": "eb8fb99f832fcc960726c5bc7de5d3bf9e7cde2734c1fa739529165fc0bccfdb",
+    "obs.csv": "a5e1180d41b96dd9c0dfc8b1352008a375a13422e7513c7c067602554eb4dfb4",
+    "complete.json": "9926e8047e4f6b080710029b0d3e7b4b6f1b4061423c70c6e121ef3dadf86c01",
+    "physical.json": "f9516d32e3d362f24912a6adc44275e22070716733ee6b31dd3162169c35354b",
+    "environment.json": "f4d5031c42e6bc966ce582f866943341e1b3221535cc0e690dd0f6aacb116f13"
+  },
+  "verifier_sha256": "1bf76d034208d79366a01568150e75bd0143797aa4bca8aeaabbb6bf722c89b8"
+}
