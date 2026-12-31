@@ -646,7 +646,7 @@
   "controls_code_sha256": "7b150757e5e5176d9d603d5cc29b9b8e1c147c93ad9c19dce78a75f2d6b52bf3",
   "figure_s2_sha256": "5f74b5e92f6e5a9deaad67b19702c56b8e04bd6602bf3c09b95679f261db9811",
   "pairs_ledger_sha256": "e7b9d7aa5f9186f75b5ff90fe884066df23e340e312fd13ff720102e3d0ddf40",
-  "supplement_sha256": "8df0f512d38f8b7926bc66563c4c51cf587cc4a177831037ace185661ab44d42",
+  "supplement_sha256": "00f689f427b5eef56281b8e752f6c27abe1ede903db644b21677b1f75c95d484",
   "reruns_benchmarks": false,
   "included_new_measurements": [
     "symmetric compression",

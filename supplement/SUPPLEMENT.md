@@ -37,6 +37,7 @@ Use S1, S8, S10, S18, S21–23 and S27–29 for storage and changes to the messa
 - [S31. Independent HTTP captures](#s31-independent-http-captures)
 - [S32. Log size](#s32-log-size)
 - [S33. Interpreting the comparisons](#s33-interpreting-the-comparisons)
+- [S34. Retrieval costs by log size](#s34-retrieval-costs-by-log-size)
 
 ## S1. Paired storage and byte accounting
 
@@ -580,7 +581,7 @@ Table 8 reports the six conditions in the format comparison. For each compressio
 
 The [individual search times](data/S15_by_probe.csv) and the [means over three strings](data/S15_summary.csv) yield slightly different [serial estimates](../results/pvldb8_queries/crossings.csv) at B16. Relative to typed requests, messages saved 37.6% of storage and added 7.5154 ms per retrieval. Table 9 uses C1, for which messages saved 495.9920 ms per search, giving a crossing at 1.4926%. Averaging C1–C3 first gives a saving of 495.5007 ms and a crossing at 1.4941%. Both estimates round to 1.49%.
 
-For the three-format comparison in Table 13, use C1 throughout at B16. Applying Equation (1) to JSON and typed requests gives 0.1184%. Above this share, typed requests have a lower estimated mean time than JSON. Messages become the fastest of the three above 1.4926%. The JSON-to-message comparisons in Table 9 use the mean of C1–C3 and give 0.19% at B16 and 0.32% at B128. Messages were faster than typed requests on both operations at B128. The order control in S30 supplies the separate 24-round estimate for typed requests and messages at B16.
+For B16 and C1, Table 13 gives two pairwise estimates. Applying Equation (1) to JSON and typed requests in the format comparison gives 0.1184%. For typed requests versus messages, Table 13 uses the 24-round [order control](#s30-balanced-orders-and-server-assembly) estimate of 1.41%. The distinct 1.4926% in Table 9a comes from the format comparison. For JSON versus messages, averaging C1–C3 gives 0.19% at B16 and 0.32% at B128. Messages were faster than typed requests on both operations at B128.
 
 The comparison of typed and message retrieval at B128 prompted two additional builds in reverse order. The separate CSV retains both original and repeated observations. CompressedReadBufferBytes reports decompressed output from ClickHouse buffers. For two-query retrieval, counters are summed per request. These counts cannot identify how many milliseconds decompression contributed. The original build failures before timing remain in the build record. The individual request arrays and the search literals are excluded.
 
@@ -881,11 +882,13 @@ Each row uses the [pooled means](../results/pvldb31_size/summary.csv) of 12 pair
 
 The [server counters](../results/pvldb31_size/latency.csv) show that from 3 to 30 GB, mean logical bytes read per typed search increased from 2.72 to 27.26 GB. For messages they rose from 0.120 to 1.125 GB. Retrieval costs also changed. These counts describe logical reads. Content, result cardinalities and part boundaries also vary, so this experiment does not isolate size as a cause or support a linear projection.
 
+[S34](#s34-retrieval-costs-by-log-size) separates the two SQL statements used to reconstruct a request and measures decompressed bytes in a new retrieval-only run.
+
 ## S33. Interpreting the comparisons
 
 ### Storage and query cost
 
-In the [storage sweep](data/S1_matched_paired_bytes.csv), the 21-day JSON table fell from 1,393.38 MB at Default to 180.32 MB at B128. Normalization at B128 reduced this to 133.90 MB including the index. Tuning saved 1,213.06 MB, and sharing messages saved another 46.42 MB. The latter equals about 0.15% of 30 GB of input and 25.7% of the compressed JSON bytes. The [Mac format comparison](data/S15_summary.csv) used separately loaded tables (180.29 and 133.90 MB). It measures a retrieval penalty and faster scans. Retention time and search frequency determine how often a service incurs these costs. We lack a production cost model.
+In the [storage sweep](data/S1_matched_paired_bytes.csv), the 21-day log occupied 1,393.38 MB as JSON and 210.88 MB as messages under Default. At B128 the respective totals were 180.32 MB and 133.90 MB. Normalizing first saved 1,182.50 MB, or 93.89% of the 1,259.48 MB saved by both changes. Tuning compression first saved 1,213.06 MB, leaving 46.42 MB for normalization to save. That increment was 25.7% of compressed JSON and about 0.15% of the input. The [Mac format comparison](data/S15_summary.csv) used separately loaded tables (180.29 MB for JSON and 133.90 MB for messages).
 
 For the [B128 JSON and message comparison](../results/pvldb8_queries/crossings.csv), the estimates for C1, C2 and C3 are 0.29%, 0.29% and 0.42%. The 0.32% in Table 13 uses the mean search times. On the smaller Apr 21 sample with common strings and JSON at B16, the [round estimates](data/S4_mac_serial_replay_baseline.csv) are close to the tested 0.5% share. Agreement with the pooled estimate at this share alone gives little evidence of stability.
 
@@ -914,3 +917,19 @@ python3.11 -IB scripts/exgentic/select_strings.py NEW/processed/eab/exgentic/v2r
 ~~~
 
 The first, second and third entries of the common class are C1, C2 and C3. They match 8,194, 6,255 and 6,058 of 9,078 sessions on the pooled log. The output file is private and should stay on the reader's machine under the [source distribution policy](../DATA_LICENSES.md).
+
+## S34. Retrieval costs by log size
+
+Table 9b reports a separate retrieval-only replay of [S32](#s32-log-size). We rebuilt the same nine B16 tables on the Mac. All row counts and compressed and uncompressed sizes [matched the original tables](../results/pvldb32_reads/parts.csv). At each size we retrieved the same 30 requests in each layout for 12 timed rounds across two visits. We checked all 2,160 timed retrievals and 720 warm-ups against the expected answers. The [saved checks](../results/pvldb32_reads/checks.csv) also compare logical reads and result row counts with S32. This replay did not measure search or estimate a new break-even point.
+
+The [means](../results/pvldb32_reads/summary.csv) exclude warm-ups. For messages, bytes and blocks sum both statements per retrieval. SQL times measure individual client round trips, excluding subsequent reconstruction. The [measurement guide](../code/pvldb32_reads/README.md) describes the counters and verification commands.
+
+| Log GB | Typed MB decompressed | Messages MB decompressed | Typed blocks | Message blocks | Typed ms | Index ms | Body ms |
+|---:|---:|---:|---:|---:|---:|---:|---:|
+| 3 | 92.68 | 37.14 | 17.17 | 23.93 | 12.01 | 2.37 | 9.21 |
+| 10 | 162.21 | 74.06 | 17.27 | 24.30 | 18.30 | 3.44 | 13.39 |
+| 30 | 195.02 | 140.67 | 17.33 | 24.33 | 19.37 | 4.40 | 22.66 |
+
+At 10 GB the [body query saved 4.91 ms](../results/pvldb32_reads/contrast.csv) relative to the typed query, enough to cover the index lookup. At 30 GB the body query alone took 3.29 ms longer, and the index added 4.40 ms. The ranking held in [both visit orders](../results/pvldb32_reads/visits.csv).
+
+Both body tables had [maximum blocks of 16 MiB](../results/pvldb32_reads/frames.csv) at each size. Only the 3 GB index used a Compact part. At 30 GB the two message statements together read 5.64 MB of compressed input versus 2.24 MB for typed requests, even though they decompressed fewer bytes. The counters locate the additional cost in the retrieval steps but cannot isolate the time spent decompressing.

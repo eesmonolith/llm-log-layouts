@@ -1,0 +1,24 @@
+{
+  "visit_order": [
+    3,
+    10,
+    30,
+    30,
+    10,
+    3
+  ],
+  "seed": 20261230,
+  "warmup_rounds": 2,
+  "paired_rounds": 6,
+  "q2": false,
+  "retrieval": "S32 with query wrapper to record client SQL elapsed times",
+  "cache": {
+    "use_query_cache": 0,
+    "use_query_condition_cache": 0,
+    "use_uncompressed_cache": 0,
+    "use_skip_indexes": 0
+  },
+  "script_sha256": "c49acafe97fcfadc5220b7a6c5848cc9285413b970d4df1ba66f14a6191ba662",
+  "retrieval_sha256": "77f72ff0d9c6d179538fc091a104b1f9fed157caaed25c21a459258348de943b",
+  "built": "9b416422ad26b94d8fa4f66db4eaf6caea7344fff0a32fac3c5d7d557cba7426"
+}

@@ -30,6 +30,7 @@ hashes and aggregate numbers (byte counts, timings, ratios) computed from the so
   counts, mutation-rate counts, and set-level SHA-256 digests (`canonical_payload_sha256`, `range_sha256`) in the [table summaries](results/eab/rev13/20261106_night_722424/A/tables.csv) and [query summaries](results/eab/rev13/20261106_night_722424/A/queries.csv).
   The digests are one value per whole table or per range-query result set, so a reader who rebuilds the data can check identity; they do not reveal records.
   Exgentic-tagged rows have tags `v2d*`, `v2r*`, `v2all` (and `d0*` for Exgentic v1).
+* The [retrieval replay](code/pvldb32_reads/README.md) includes measurement counters, timing, verification flags and positions in a shuffled test schedule. The public records omit response byte lengths, message content, SQL text and source identifiers.
 * **Risk the authors cannot remove:** whether publishing aggregates and a pinned-download script satisfies the PVLDB EA&B rule ("make available all
   experimental data") for a source without a licence is an interpretation, not a stated rule.  The data owner could also delete or change the dataset
   (the commit remains addressable on the hub unless the repository is removed).  The dataset was released publicly by its authors (arXiv:2611.25905); no separate

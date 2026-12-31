@@ -77,4 +77,7 @@ tables figures current:
 	$(PY) -IB code/pvldb10_scale/focus_report.py
 	$(PY) -IB code/pvldb10_external/check.py
 	$(PY) -IB code/pvldb31_size/verify_size.py
+	$(PY) -IB code/pvldb32_reads/check_reads.py
+	$(PY) -IB code/pvldb32_reads/contrast.py
+	$(PY) -IB code/pvldb32_reads/table9b.py
 	$(PY) -IB scripts/validate_release.py

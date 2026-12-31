@@ -1,0 +1,34 @@
+{
+  "stage_sha256": "9446cdea4050ccd41ea355e3cd345f520c4525de232d94e8727f5aea5621e889",
+  "script_sha256": "14845782bd701cd39fae93ace40c462d5151f4605363c461a9b5672776c89114",
+  "loader_sha256": "702b445de7e8e929c09bdb7dc554f5fb2973ab2061c8c621026c6388110a6ee4",
+  "reference_sha256": "aac0eed81a8ab2e151b18f5f172b0fbb7c3c2d01c46ce8ceb5833bc42a231a1f",
+  "levels": [
+    3,
+    10,
+    30
+  ],
+  "nested_seed": 20261231,
+  "probes": 30,
+  "scope": "ZSTD(3, 24)",
+  "insert": {
+    "max_insert_threads": 1,
+    "input_format_parallel_parsing": 0,
+    "min_insert_block_size_bytes": 268435456,
+    "max_insert_block_size": 1024,
+    "max_threads": 1
+  },
+  "server_GiB": 13,
+  "merge_threads": 1,
+  "clickhouse": "26.10.2.103",
+  "python": "3.9.6",
+  "host": "macOS-26.5.1-arm64-arm-64bit",
+  "memory_B": 25769803776,
+  "logical_cpus": 12,
+  "cpu": "Apple M4 Pro",
+  "versions": {
+    "clickhouse-connect": "0.15.1",
+    "zstandard": "0.25.0",
+    "psutil": "7.2.2"
+  }
+}

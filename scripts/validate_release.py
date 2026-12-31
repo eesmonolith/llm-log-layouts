@@ -34,6 +34,9 @@ def check_rows():
     v,=[x for x in read('supplement/data/S1_matched_paired_bytes.csv') if x['sample']=='v2all']
     default,req,msg=[int(v[k]) for k in ('default_requests_B','B128_requests_B','B128_messages_B')]
     assert (default-req,req-msg)==(1213058542,46417851)
+    default_messages = int(v["default_messages_B"])
+    assert default - default_messages == 1182498954
+    assert round(100 * (default - default_messages) / (default - msg), 2) == 93.89
     rates={(r['layout'],r['klass'],r['clients']):float(r['cps_mean']) for r in read('results/pvldb9_filter/throughput.csv')}
     ratios=[v/rates['fact_msg',k,c] for (layout,k,c),v in rates.items() if layout=='equal_msg']
     assert (len(ratios),round(min(ratios),2),round(max(ratios),2))==(9,.70,.98)
