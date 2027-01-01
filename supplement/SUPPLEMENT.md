@@ -87,6 +87,15 @@ The [observed key comparison](data/S2b_ORDER.csv) pairs the same eight inputs in
 
 ### Sorting, block and window size, and encodings
 
+The [experiment guide](../docs/EXPERIMENTS.md) lists both VM protocols for the combined log under `e1b` and `v2_all`. For the 30 GB row of Table 4, use the [VM results](../results/eab/rev10/e1b/e1_summary_slot0.csv) for `v2all`, `tuned`, `real`. The [schema](../code/eab_rev10/common10.py) uses the insertion sequence column `seq` for the key called `time` in this file. For each key, subtract message bytes from JSON bytes and divide by JSON bytes. Both byte counts come from `final_bytes`.
+
+| B128 sort key | JSON bytes | Message bytes including index | Saving |
+|---|---:|---:|---:|
+| Session (`sess`) | 180,316,552 | 133,898,701 | 25.7% |
+| Insertion (`time`) | 234,328,311 | 135,504,205 | 42.2% |
+
+The server retried 20 failed background merges for insertion-ordered messages and completed the final merge. These sizes cover the finished tables. The recorded write counts omit the failed attempts. The [run report](../results/eab/rev10/e1b/README.md) also documents a separate daily-partitioned run that failed and supplied no size for this comparison.
+
 With 128 MiB blocks, B128/W2 has a 2 MiB window with long-distance matching (LDM) off. B128 uses a 128 MiB window with LDM on. The table compares complete requests under different physical sort keys. The insertion-order key follows the timestamp-order input used here.
 
 | Sample | B128/W2 insertion, MB | B128/W2 session, MB | Insertion/session | B128 insertion, MB | B128 session, MB | Insertion/session |
@@ -579,11 +588,13 @@ The [report](../results/pvldb_mixcheck/apr21/paired/summary/REPORT.md) covers 20
 
 ## S14. Checks before normalization
 
+The [Exgentic loader](../code/eab_rev6/exgentic_loader.py) compares each entry with the same position in the immediately preceding call in its session. Equal role and content preserve the previous object and its timestamp. Other entries receive the current span end time. A moved message can therefore acquire a new timestamp. The [numbering step](../code/eab/stage.py) reuses known objects and matches other entries by full message JSON, including time, in occurrence order. The [token estimate](../code/eab/common.py) rounds the UTF-8 content length in bytes divided by four up to the next integer. [Customer keys](../code/pvldb7_map/README.md) use Exgentic session prefixes or OpenHands run names as proxies.
+
 The staged request table is itself built from normalized message rows. Comparing reconstructed bytes against that table alone could miss errors introduced during normalization. This audit also serializes requests straight from the pinned public loaders before message identifiers are assigned. It compares request keys and UTF-8 bytes in sequence with the staged API table. It separately computes matching session sets from the loader and from staged message content on both main query samples. The checks share the loader and canonical serialization convention with the original pipeline. They test preservation across staging and cannot recover fields that the public logs omit.
 
 [Source checks](../code/pvldb_source_oracle/README.md) · [Requests by sample](data/S14_samples.csv) · [Search set comparisons](data/S14_q2.csv)
 
-All 83,279 keys and 10,667,001,454 body bytes from the eight samples matched. The sums of their per-sample session counts came to 3,678. Each of the 18 search predicates gave the same session set, including the six used in the VM experiment. The [verification record](../results/pvldb_source_oracle/20261227/report/VALIDATION.json) covers the eight storage samples. The separate 21-day query comparison is outside this audit.
+All 83,279 keys and 10,667,001,454 body bytes from the eight samples matched. The sums of their per-sample session counts came to 3,678. For nine strings on OH and nine on Apr 21, matching substrings in message content returned the same session sets before and after numbering. Those 18 comparisons include the six predicates used in the VM experiment. The [verification record](../results/pvldb_source_oracle/20261227/report/VALIDATION.json) covers the eight storage samples. The separate 21-day query comparison is outside this audit.
 
 ## S15. Matched scale comparison
 
@@ -672,7 +683,7 @@ For the separate single-frame, 512 MiB window comparison at level 3, removing re
 
 [Methods](../code/pvldb6_scale/README.md) · [Verification](../results/pvldb6_scale/report/VALIDATION.json) · [Results](../results/pvldb6_scale/REPORT.md) · [Serial latency](../results/pvldb6_scale/report/serial.csv) · [Burst throughput](../results/pvldb6_scale/report/bursts.csv)
 
-We used new B16 builds for typed requests and messages. Reading the nine pinned shards again verified all 206,915 canonical requests, 29,996,366,328 body bytes and five matching session sets. Separate database checks compared the complete ordered byte streams for both representations. The message part differed by 161 stored bytes from the earlier build. We retained this discrepancy and kept the timings separate from S15. For the serial tests each cold call preceded its warm counterpart. Pages and mark-cache misses were checked. Device caches remained uncontrolled. The concurrent tests measured short synchronized searches for one rare and one common string. They do not measure sustained capacity.
+We used new B16 builds for typed requests and messages. Reading the nine pinned shards again verified all 206,915 canonical requests, 29,996,366,328 body bytes and five matching session sets. Separate database checks compared the complete ordered byte streams for both representations. Retrieval timing used the same 30 targets as S15. The 30 GB format comparison used the default `index_granularity` of 8,192 rows per index entry. The Apr 21 filter comparison in S26 used 64. The message part differed by 161 stored bytes from the earlier build. We retained this discrepancy and kept the timings separate from S15. For the serial tests each cold call preceded its warm counterpart. Pages and mark-cache misses were checked. Device caches remained uncontrolled. The concurrent tests measured short synchronized searches for one rare and one common string. They do not measure sustained capacity.
 
 ### Warm serial estimates in the cold/warm test
 
@@ -902,9 +913,15 @@ The [server counters](../results/pvldb31_size/latency.csv) show that from 3 to 3
 
 ### Storage and query cost
 
-In the [storage sweep](data/S1_matched_paired_bytes.csv), the 21-day log occupied 1,393.38 MB as JSON and 210.88 MB as messages under Default. At B128 the respective totals were 180.32 MB and 133.90 MB. Normalizing first saved 1,182.50 MB, or 93.89% of the 1,259.48 MB saved by both changes. Tuning compression first saved 1,213.06 MB, leaving 46.42 MB for normalization to save. That increment was 25.7% of compressed JSON and about 0.15% of the input. The [Mac format comparison](data/S15_summary.csv) used separately loaded tables (180.29 MB for JSON and 133.90 MB for messages).
+In the [storage sweep](data/S1_matched_paired_bytes.csv), the 21-day log occupied 1,393.38 MB as JSON and 210.88 MB as messages under Default. At B128 the respective totals were 180.32 MB and 133.90 MB. The difference between Default JSON and B128 messages was 1,259.48 MB. Within Default, sharing reduced storage by 1,182.50 MB (93.89% of that difference). Within B128, the reduction was 46.42 MB (25.7% of B128 JSON and about 0.15% of the input).
+
+Across the two runs, JSON differed by 1,213.06 MB (96.3% of the total difference) and messages by 76.98 MB. The [Default run](../results/eab/linux/v2_all/inflation.csv) [paused merges during loading](../code/eab_arrival/layouts.py), whereas the [B128 run](../code/eab_rev10/e1_live.py) allowed background merges during ingestion at 20 MiB/s. Differences across runs therefore include the change in loading procedure and cannot isolate the effect of compression. The [Mac format comparison](data/S15_summary.csv) used separately loaded tables (180.29 MB for JSON and 133.90 MB for messages).
 
 For the [B128 JSON and message comparison](../results/pvldb8_queries/crossings.csv), the estimates for C1, C2 and C3 are 0.29%, 0.29% and 0.42%. The 0.32% in S15 uses the mean search times. On the smaller Apr 21 sample with common strings and JSON at B16, the [round estimates](data/S4_mac_serial_replay_baseline.csv) are close to the tested 0.5% share. Agreement with the pooled estimate at this share alone gives little evidence of stability.
+
+### Comparison with AgentFootprint
+
+Section 4.2.3 compares the estimated compressed size of the original archive in [AgentFootprint, Appendix H, Table 10](https://arxiv.org/pdf/2607.11149v3#page=13) with the measured size after compressing the entire deduplicated store again (`CAS+zstd`). The authors treated AutoGen and Agno as within measurement noise. The original archive estimate was smaller in the other five frameworks. Our [S10 comparison](data/S10_SYMMETRIC.csv), with the [Jan 25 replacement](../results/pvldb8_wide/SYMMETRIC.csv), shares individual messages, uses a different workload and controls the compression window. The comparison between studies cannot isolate the effect of the unit of reuse.
 
 ### Copy instructions and net savings
 

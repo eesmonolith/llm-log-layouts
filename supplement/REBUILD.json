@@ -650,7 +650,7 @@
   "controls_code_sha256": "7b150757e5e5176d9d603d5cc29b9b8e1c147c93ad9c19dce78a75f2d6b52bf3",
   "figure_s2_sha256": "5f74b5e92f6e5a9deaad67b19702c56b8e04bd6602bf3c09b95679f261db9811",
   "pairs_ledger_sha256": "e7b9d7aa5f9186f75b5ff90fe884066df23e340e312fd13ff720102e3d0ddf40",
-  "supplement_sha256": "29ef581a6cd836a4bb5eab2a8577fcab10d5de748555bfb6b2bed9dc33d8aaa1",
+  "supplement_sha256": "e5fa5054fd7f582ac2e4a4983193d23f27e89ea9b6977abe0c76170c96e9cdb8",
   "reruns_benchmarks": false,
   "included_new_measurements": [
     "symmetric compression",

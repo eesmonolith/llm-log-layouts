@@ -20,16 +20,18 @@ The paper compares layouts that recover the same requests and return the same se
 
 | Manuscript item | Evidence |
 |---|---|
-| Table 1 · Recording a test rerun | An illustrative two-call example. The [correctness checks](supplement/SUPPLEMENT.md) compare reconstructed records with the original arrays. |
+| Table 1 · Recording a test rerun | An illustrative two-call example. The [correctness checks](supplement/SUPPLEMENT.md) compare the canonical arrays before and after message numbering. See [S14](supplement/SUPPLEMENT.md#s14-checks-before-normalization) for the loader rules. |
 | Table 2 · Samples | [Source pins](data/sources.json), [screening](supplement/data/S1_screening_days.csv), [message overlap](supplement/data/S1_message_overlap.csv) and [hardware](docs/ENVIRONMENT.md) |
 | Table 3 · Accounting for saved bytes | [Steps and signed contributions](supplement/data/S10_SYMMETRIC.csv) with [Jan 25 Wide replacement](results/pvldb8_wide/SYMMETRIC.csv) |
-| Table 4 and Figure 1 · Matched storage and order | [Paired sizes](supplement/data/S1_matched_paired_bytes.csv), [sort order](supplement/data/S2b_ORDER.csv), [Jan 25 controlled builds](results/pvldb8_wide/builds.csv) |
+| Table 4 and Figure 1 · Matched storage and order | [Table 4 rows](paper_pvldb/tables/v8_storage_order.tex), [paired sizes](supplement/data/S1_matched_paired_bytes.csv), [sort order](supplement/data/S2b_ORDER.csv), [Jan 25 Wide](results/pvldb8_wide/builds.csv) and [30 GB by key](results/eab/rev10/e1b/e1_summary_slot0.csv) |
 | Table 5 · Remaining savings | [Eight rows](paper_pvldb/tables/v8_attribution.tex), [calculation](paper_pvldb/scripts/pvldb8_storage.py), [S33](supplement/SUPPLEMENT.md#s33-interpreting-the-comparisons) |
 | Figure 2 · Compression scope | Panel (a) illustrates the two calls in Table 1. Panel (b) uses the level 3 OH row in [S10](supplement/data/S10_SYMMETRIC.csv). |
 | Table 6 · Replay controls | [Replay sizes](supplement/data/S2_replay_storage.csv), [single-call accounting](supplement/data/S2_single_turn_accounting.csv) and [WildClaw](results/pvldb10_external/receipt.json) |
 | Figure 3 · Message edits | [Observed differences](results/pvldb8_spans/spans.csv), [Jan 25 Wide](results/pvldb8_wide/sweep.csv), [automatic selection and Apr 12](results/pvldb7_edits/sweep.csv) |
 | Table 7 · Formats on 30 GB | [Retrieval and storage](supplement/data/S15_summary.csv), [individual searches](supplement/data/S15_by_probe.csv) and [separate alternating runs](results/pvldb10_scale/focused_summary.csv) |
 | Table 8 · Filters and concurrency | [Equal counts](results/pvldb9_filter/throughput.csv), [storage](results/pvldb9_filter/storage.csv), [rare search mixes](supplement/data/S13_layouts.csv), [30 GB queue](results/pvldb9_scale/summary.csv) |
+
+The [storage script](paper_pvldb/scripts/pvldb8_storage.py) checks all nine rows of Table 4. The last row uses the combined log, which includes the seven Exgentic days above it. At B128, sharing saved 25.7% of JSON bytes in session order and 42.2% in insertion order. See [S2](supplement/SUPPLEMENT.md#s2-storage-controls-replays-and-interleaving) for the two keys and merge retries. The [comparison across settings](supplement/SUPPLEMENT.md#s33-interpreting-the-comparisons) accounts for different merge schedules.
 
 For the copy share in Table 5, use Zstandard level 3, one frame per file and a 512 MiB window for both terms. Divide the drop in sequence-section bytes from removing repeated messages alone (\`repeat_seq_B\`) by the net saving after index costs (\`wide_net_B\`). The share exceeds half on seven of eight samples. The 27.1% result on Feb 24 is the exception. The last column is a diagnostic ratio and does not enter the sum.
 
@@ -82,6 +84,6 @@ python -Bu code/pvldb6_scale/replay.py
 python -Bu code/pvldb6_scale/replay.py --check
 ```
 
-The 30 GB tests cover JSON, typed requests and messages in the format comparison and order control. The cache test and mixed workload compare typed requests and messages at B16. The reported elapsed times depend on hardware, caches and software versions. Compare correctness and layout rankings within a run. Separate historical measurement scripts may expect the original private work tree and hardware. The joined preparation and measurement commands have not all been replayed on a clean external machine. The archive includes aggregate outputs and the local verification paths so that measurement scope is explicit.
+On the 30 GB log, [S15](supplement/SUPPLEMENT.md#s15-matched-scale-comparison) compares three formats. The [cold/warm test](supplement/SUPPLEMENT.md#s19-30-gb-cache-and-concurrent-searches) uses separate B16 builds of typed requests and messages. It verifies all 206,915 requests and times retrieval on 30 of them. The mixed workload also covers typed requests and messages at B16. The reported elapsed times depend on hardware, caches and software versions. Compare correctness and layout rankings within a run. Separate historical measurement scripts may expect the original private work tree and hardware. The joined preparation and measurement commands have not all been replayed on a clean external machine. The archive includes aggregate outputs and the local verification paths so that measurement scope is explicit.
 
 See [citation metadata](CITATION.cff) and [the code license](LICENSE). The code license does not grant rights to third-party datasets.
