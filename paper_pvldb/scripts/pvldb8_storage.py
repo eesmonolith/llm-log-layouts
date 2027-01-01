@@ -73,7 +73,10 @@ for line in s1:
     assert int(r['request_B'])==rt and int(r['net_B'])==rt-mt
     cols = ('frame','window','repeats','other','index','net')
     assert sum(int(r[c+'_B']) for c in cols[:-1])==rt-mt
-    terms.append(row(name,[f"\x24{100*int(r[c+'_B'])/rt:.1f}\x24" for c in cols]))
+    # Last column compares two quantities from the same joined, 512 MiB test.
+    assert int(r['wide_net_B']) == int(r['repeats_B']) + int(r['other_B']) - int(r['wide_request_index_B'])
+    copy_share = 100 * int(r['repeat_seq_B']) / int(r['wide_net_B'])
+    terms.append(row(name,[f"\x24{100*int(r[c+'_B'])/rt:.1f}\x24" for c in cols]+[f'{copy_share:.1f}']))
     for level in (3,9,19):
         t = attrib[key,level]
         assert int(t['repeat_seq_B']) > int(t['wide_request_index_B'])

@@ -2,7 +2,7 @@
 
 This diagnostic replay uses the 30 targets and three nested inputs described in [S32](../pvldb31_size/README.md). The original S32 ledgers include logical bytes and rows read. They do not include decompressed bytes. We measured those counters separately by rebuilding the same nine B16 tables, repeating the retrievals and omitting all searches. This check does not re-estimate the serial search threshold.
 
-## Verify Table 9b
+## Verify the retrieval replay in S34
 
 Run from the repository root with Python 3.11. These checks work offline without ClickHouse or raw logs.
 

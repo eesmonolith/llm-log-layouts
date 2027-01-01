@@ -14,6 +14,21 @@ def check_rows():
     data={row['sample']:row for row in read('supplement/data/S10_SYMMETRIC.csv') if row['level']=='3'}
     jan,=[row for row in read('results/pvldb8_wide/SYMMETRIC.csv') if row['level']=='3' and row['sample']=='v2r0125']
     data['v2r0125']=jan
+    # Table 5a. Use the same one-frame, 512 MiB condition for both terms.
+    repeat_share = []
+    for key, z in data.items():
+        numerator = int(z["repeat_seq_B"])
+        denominator = int(z["wide_net_B"])
+        assert denominator == int(z["wide_request_B"]) - int(z["wide_message_B"]) - int(z["wide_request_index_B"])
+        pct = 100*numerator/denominator
+        repeat_share.append(pct)
+        assert f"| {key} | {numerator:,} | {denominator:,} | {pct:.1f}% |" in doc
+    assert sum(r > 50 for r in repeat_share) == 7
+    assert [round(fn(repeat_share),1) for fn in (min,max)] == [27.1,75.0]
+    overlap = read("supplement/data/S1_message_overlap.csv")
+    assert len(overlap) == 8
+    assert max((float(r[k]), r["A"], k) for r in overlap for k in data if r["A"] != k) == (.353, "v2d0423", "v2d0503")
+    # S33 includes the broader diagnostic ratios separately for comparison.
     shares=[]
     for key,z in data.items():
         n=int(z['repeat_seq_B'])+int(z['other_sequence_B'])

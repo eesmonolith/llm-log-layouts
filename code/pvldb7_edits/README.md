@@ -1,10 +1,12 @@
 # S21. Changes between successive requests
 
-[Observed counts](../../results/pvldb7_edits/profile.csv) · [Figure 2 data](../../results/pvldb7_edits/sweep.csv) · [Build receipts](../../results/pvldb7_edits/cells/)
+[Observed counts](../../results/pvldb7_edits/profile.csv) · [Figure 3 data](../../results/pvldb7_edits/sweep.csv) · [Build receipts](../../results/pvldb7_edits/cells/)
 
 ## What counts as a small difference?
 
-Within each session we compare every consecutive pair of recorded calls. We align positions with equal roles, equal tool names and nonempty content in both calls. This gives 3,016,264 comparable pairs across eight samples after excluding 21,267 positions with a role or tool mismatch. Strip the longest common UTF-8 byte prefix and a nonoverlapping common suffix. Use the length of the longer remainder. There were 1,385 spans of 1–32 bytes (0.04592% pooled) including 14 of one byte. The shaded band in Figure 2 shows the range across the eight samples (0–0.20815%). This proxy includes insertions and deletions. Messages that move can be misaligned and separated edits can produce one long span. The records do not identify author intent. These adjacent pairs share histories and are dependent.
+Within each session we compare every consecutive pair of recorded calls. We align positions with equal roles, equal tool names and nonempty content in both calls. This gives 3,016,264 comparable pairs across eight samples after excluding 21,267 positions with a role or tool mismatch. Strip the longest common UTF-8 byte prefix and a nonoverlapping common suffix. Use the length of the longer remainder. There were 1,385 spans of 1–32 bytes (0.04592% pooled) including 14 of one byte. The shaded band in Figure 3 shows the range across the eight samples (0–0.20815%). This proxy includes insertions and deletions. Messages that move can be misaligned and separated edits can produce one long span. The records do not identify author intent. These adjacent pairs share histories and are dependent.
+
+The current Figure 3 uses [Wide parts for Jan 25](../../results/pvldb8_wide/sweep.csv). For the separate comparison with automatic part selection use the original Jan 25 rows here. See the [manuscript map](../../README.md#manuscript-evidence) for the current renderer.
 
 ## What changes in the replay?
 

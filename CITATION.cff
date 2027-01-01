@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this package, please cite the paper (preferred-citation) and, once archived, the software DOI."
-title: "Reproducibility package: Storage Savings and Query Costs of Message Normalization in Compressed LLM Logs"
+title: "Reproducibility package: Why Message Normalization Can Save Space in Compressed LLM Logs"
 type: software
 authors:
   - family-names: "Eom"
@@ -15,7 +15,7 @@ license: MIT
 repository-code: "https://github.com/eesmonolith/llm-log-layouts"
 preferred-citation:
   type: article
-  title: "Storage Savings and Query Costs of Message Normalization in Compressed LLM Logs"
+  title: "Why Message Normalization Can Save Space in Compressed LLM Logs"
   authors:
     - family-names: "Eom"
       given-names: "Eunsang"

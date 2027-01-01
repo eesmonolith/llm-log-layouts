@@ -1,8 +1,18 @@
-# Supplementary results for the PVLDB manuscript
+# Supplement to *Why Message Normalization Can Save Space in Compressed LLM Logs*
 
 This supplement documents the article’s measurements and additional controls. Each table below uses aggregate results from the research workspace. The [rebuild ledger](REBUILD.json) records input hashes and output row counts. Files in [data/](data/) contain only selected aggregate fields. They can be inspected without database software or source datasets. Run `python3.11 -IB check_claims.py` in this directory to verify the ledger entries and recalculate the key storage and query comparisons.
 
-Use S1, S8, S10, S18, S21–23 and S27–29 for storage and changes to the message history. S23 supplies the Wide-part Jan 25 measurements. For query selection start with S24–26, S28 and S30. S31 covers a separate agent deployment on a benchmark. Section identifiers are stable across artifact versions.
+S1–S34 refer to sections of this supplement. Table and figure numbers without an S refer to the manuscript. Q1 retrieves a single canonical request, and Q2 returns each session containing the search string once.
+
+| Manuscript | Supporting measurements |
+|---|---|
+| Tables 1–3. Request example, samples and accounting | S1, S9–S10, S14 and S23 |
+| Section 4.1, Table 4 and Figure 1. Matched storage and sorting | S1–S2, S8, S22–S23, S27, S31 and S33 |
+| Section 4.2, Table 5 and Figure 2. Compression scope and copy instructions | S9–S10, S18, S23, S29 and S33 |
+| Section 4.3, Table 6 and Figure 3. Replay, edits and ordering | S2, S10, S21–S23, S27–S28 and S31 |
+| Section 4.4, Tables 7–8. Formats, filters, concurrency and maintenance | S4–S5, S12–S13, S15, S19, S24–S26, S28, S30 and S32–S34 |
+
+Use S23 for the Jan 25 Wide measurements in place of the automatic part selection in S1, S10 and S21. S7 describes the measurement environments and what can be checked offline. S33 gives the calculation for the last column of Table 5a and the procedure for selecting search strings.
 
 - [S1. Paired storage and byte accounting](#s1-paired-storage-and-byte-accounting)
 - [S2. Storage controls, replays, and interleaving](#s2-storage-controls-replays-and-interleaving)
@@ -41,9 +51,11 @@ Use S1, S8, S10, S18, S21–23 and S27–29 for storage and changes to the messa
 
 ## S1. Paired storage and byte accounting
 
-The [screening and query audit](data/sampling.json) reports the initial ranks and random draw. The four dates retained from initial screening ranked 1, 3, 5 and 6 by preliminary peak concurrency. Preliminary intervals extend from first to last call start, using half-open intervals. Table 3 uses the retained calls and end times. Removing 978 sessions with no eligible call left the Jan 28 preliminary peak at 212. Using only eligible calls at their end times yielded a peak of 28. We sampled three of 13 eligible dates uniformly without replacement using seed 20261102. Apr 21 ranked seventh in the screen and entered through this random draw. The audit gives the 30 GB query counts and warm timings separately.
+The [screening and query audit](data/sampling.json) reports the initial ranks and random draw. The four dates retained from initial screening ranked 1, 3, 5 and 6 by preliminary peak concurrency. Preliminary intervals extend from first to last call start, using half-open intervals. Table 2 uses the retained calls and end times. Removing 978 sessions with no eligible call left the Jan 28 preliminary peak at 212. Using only eligible calls at their end times yielded a peak of 28. We sampled three of 13 eligible dates uniformly without replacement using seed 20261102. Apr 21 ranked seventh in the screen and entered through this random draw. The audit gives the 30 GB query counts and warm timings separately.
 
 The [daily screening aggregates](data/S1_screening_days.csv) group sessions by the UTC date of the first span start. The staged windows use the first span end. The four initial dates were already staged when we drew the other three. Of the remaining dates, 13 had at least 20 sessions and an estimated input size of at most 3.5 GB. From the repository root, run `python3.11 -IB scripts/check_sampling.py` to verify the ranks, eligibility and staged counts against the [window list](../data/exgentic/windows.json) and [S14 counts](data/S14_samples.csv). With NumPy installed, run `python3.11 -IB scripts/check_sampling.py --redraw` to repeat the draw in chronological candidate order. These checks start with day aggregates. They cannot reconstruct the original session intervals or the choice of the four initial dates. The [table ledger](data/all_evidence.json) identifies earlier inputs by digest. See S7 for the scope of `make verify PY=python3.11`.
+
+The [message overlap matrix](data/S1_message_overlap.csv) restricts the aggregate matrix from [i1_overlap.py](../code/eab_rev8/i1_overlap.py) to the eight samples in Table 2. For each message in sample A, the script checks whether the 64-bit hash of its role and content occurs in sample B. It divides the UTF-8 content bytes of matching messages in A by all message content bytes in A. Each message row in A contributes its own byte count. The largest off-diagonal fraction is 0.353 (35.3%), from Apr 23 to May 3. This directed measure of content overlap does not imply that sessions overlap or that requests are identical.
 
 The storage denominators for eight samples are the fully merged request table and the combined message table and reconstruction index, both ordered by the session key. Decimal MB is one million bytes. R/M means request bytes divided by message layout bytes. The Exgentic 21-day log includes the daily samples and is a separate scale comparison.
 
@@ -59,7 +71,7 @@ The storage denominators for eight samples are the fully merged request table an
 | OH | 110.56 | 7.71 | 14.35 | 7.16 | 4.65 | 1.54 | 35.1 |
 | Exgentic 21 days | 1,393.4 | 210.9 | 6.61 | 180.3 | 133.9 | 1.35 | 25.7 |
 
-[Exact byte totals and comparisons](data/S1_matched_paired_bytes.csv) recompute the original B128 reduction (10.7–38.8%, median 23.5%) and the shrinkage of absolute normalization savings from Default to B128 (92.6–98.3%). The file also identifies the six samples where B128 requests are smaller than Default messages. Jan 25 used a Compact message part with a 1 MiB compression block limit. The nominal B128 setting did not give both layouts the same physical block size. See S10 for the separate frame comparison. The 21-day storage measurement is separate from the Runpod query measurements in S5.
+[Exact byte totals and comparisons](data/S1_matched_paired_bytes.csv) recompute the B128 reduction with automatic part selection (10.7–38.8%, median 23.5%) and the shrinkage of absolute normalization savings from Default to B128 (92.6–98.3%). The file also identifies the six samples where B128 requests are smaller than Default messages. Jan 25 used a Compact message part with a 1 MiB compression block limit. The nominal B128 setting did not give both layouts the same physical block size. For Table 4 and Figure 1, the S23 replacement gives a 17.4–38.8% range. See S10 and S23 for the separate frame comparison. The 21-day storage measurement is separate from the Runpod query measurements in S5.
 
 [Column and request-index accounting](data/S1_b128_column_accounting.csv) uses the separate B128 materialization. Of eight samples, five support a complete column breakdown, the Jan 25 result lacks separately reported message-content bytes, and two B128 request builds failed (OH and Jan 28). Failed or unavailable entries have no invented byte total. On Apr 21, the two payload columns differ by 1,534,017 B. Other columns and metadata absorb 95,457 B of this gap, and the request index absorbs 119,792 B, leaving a net difference of 1,318,768 B. This is an accounting identity for stored bytes. This comparison alone does not separate changes to frame boundaries from changes in encoded content. See S9 and S10 for the additional controls.
 
@@ -151,20 +163,20 @@ For the single-turn session key at B128, the index offsets the message table's s
 
 The schedule experiments preserve message lists and assign synthetic timings. The paired layout observation uses one SWE-agent schedule per target. The request-only sort-key comparison uses three seeds for SWE-agent and SWE-rebench. The high targets are stress tests relative to the observed range of 2.3–30.1 mean open sessions. The model distinguishes bytes beyond the window from bytes within the window that cross a frame boundary. Read the two reach tables and [prediction versus measured growth](data/S2_model_and_measured_ratios.csv) together. The reach outputs are model estimates rather than compressor match logs. See the [schedule code](../code/eab_rev12/) and the [reach, model and schedule results](../results/eab/rev12/20261105_night_abeb28/).
 
-- [Measured and predicted B128 request bytes at target 400 divided by bytes at 100 for each seed, the original interleaving panel (b)](data/S2_growth.csv)
+- [Measured and predicted B128 request bytes at target 400 divided by bytes at 100 for each seed, Figure S2b](data/S2_growth.csv)
 - [SWE-agent modeled reach](data/S2_chunk_model_swe_agent.csv)
 - [SWE-rebench modeled reach](data/S2_chunk_model_swe_rebench.csv)
 
 ### Storage ratios for simulated schedules
 
-Figure 4 compares the two layouts on SWE-agent in insertion order. Each entry divides full-request bytes by message-layout bytes on the same [schedule](../results/pvldb5_displays/order.csv). Each target is the intended mean number of open sessions per request.
+Figure S2a compares the two layouts on SWE-agent in insertion order. Each entry divides full-request bytes by message-layout bytes on the same [schedule](../results/pvldb5_displays/order.csv). Each target is the intended mean number of open sessions per request.
 
 | Compression setting | Target 25 | Target 100 | Target 400 |
 | --- | ---: | ---: | ---: |
 | B128 | 1.58 | 1.87 | 2.64 |
 | B128/W2+LDM | 2.76 | 4.40 | 9.04 |
 
-The lower panel of Table 12 holds the full-request layout and B128 fixed. For each [simulated schedule](../results/eab/rev12/20261105_night_abeb28/e7_resume/e7_cells_slot7.csv), divide final bytes in insertion order (key `time`) by final bytes in session order (key `sess`). Entries give the median [minimum–maximum] across three seeds.
+The following S2 comparison fixes the JSON request layout and B128. For each [simulated schedule](../results/eab/rev12/20261105_night_abeb28/e7_resume/e7_cells_slot7.csv), divide final bytes in insertion order (key `time`) by final bytes in session order (key `sess`). Entries give the median [minimum–maximum] across three seeds.
 
 | Log | Target 100 | Target 400 |
 | --- | ---: | ---: |
@@ -175,7 +187,7 @@ The [growth ratios](data/S2_growth.csv) keep insertion order fixed and compare t
 
 ### Frame model and the interleaving comparison
 
-[Figure S2](figures/fig_s2_interleaving.pdf) preserves the two original panels. Panel (a) divides request layout bytes by message layout bytes on the same schedule. Panel (b) compares two schedules within the request layout alone. Both ratios in panel (b) use target 400 in the numerator and target 100 in the denominator. The targets specify the intended mean number of open sessions. The high targets use simulated start times and recorded gaps between calls.
+[Figure S2](figures/fig_s2_interleaving.pdf) shows two distinct comparisons. Panel (a) divides request layout bytes by message layout bytes on the same schedule. Panel (b) compares two schedules within the request layout alone. Both ratios in panel (b) use target 400 in the numerator and target 100 in the denominator. The targets specify the intended mean number of open sessions. The high targets use simulated start times and recorded gaps between calls.
 
 Suppose a request in session s only appends messages to the preceding request. Write x(s,t) for the concatenated message bytes of turn t and G(s,t) for the number of intervening bytes in the chosen order. For a shared prefix, the distance between copies is the length of x(s,t−1) plus G(s,t). For edits that interrupt a prefix we instead compute the distance between repeated chunks in the serialized message stream.
 
@@ -276,7 +288,7 @@ The VM has one selected string per class. The Mac encoding and Runpod Apr 21 stu
 
 ### Serial estimates and replay results
 
-These nine serial estimates cover five settings with matched replays in Table 10. We show one share per setting here. S5 gives all eight error-free common-string comparisons, and S13 covers rare strings with filters. The Rows column gives the search setting `max_block_size`, a target limit on rows per query block. The filter allocation is per 64 rows. R denotes requests and M denotes messages. For each comparison, a is the mean extra retrieval time for M and b is the mean search time saved by M. Both are positive in these rows, so the estimated serial crossing q* is 100a/(a+b) percent of calls. We computed each crossing before rounding the differences. M has a lower estimated serial time above q*. For example, at 1% searches in the VM comparison on Apr 21, this estimate favors R for the rare word and M for the common word.
+These nine serial estimates cover five settings with matched replays in S5 and S13. We show one share per setting here. S5 gives all eight error-free common-string comparisons, and S13 covers rare strings with filters. The Rows column gives the search setting `max_block_size`, a target limit on rows per query block. The filter allocation is per 64 rows. R denotes requests and M denotes messages. For each comparison, a is the mean extra retrieval time for M and b is the mean search time saved by M. Both are positive in these rows, so the estimated serial crossing q* is 100a/(a+b) percent of calls. We computed each crossing before rounding the differences. M has a lower estimated serial time above q*. For example, at 1% searches in the VM comparison on Apr 21, this estimate favors R for the rare word and M for the common word.
 
 The tested share q and predicted winner refer to the same call mix. Observed denotes the winner by mean throughput. The last two columns span three four-client runs in calls per second. A dash in these columns means that no corresponding replay is reported. A dash in the filter column means a scan without a search filter.
 
@@ -292,9 +304,9 @@ The tested share q and predicted winner refer to the same call mix. Observed den
 | Apr 21 | Mac | Typed | B16 | 16 | 16 rebuilt | Rare | 1.34 | 6.85 | 16.30 | — | — | — | — | — |
 | Apr 21 | Mac | Typed | B16 | 16 | 16 replay | Rare | 1.10 | 6.67 | 14.21 | 17.5 | M | M | 315.0–327.3 | 324.6–339.1 |
 
-The initial pass used the smaller filter while the larger one remained disabled. The rebuilt pass installed the smaller filter first on a separate build. The replay pass calibrated serial times just before mixing the calls on the same server. The shaded band in Figure 3 spans all three pooled serial estimates (14.21%, 16.30% and 17.55%). The four-client comparison in S13 uses the estimate from the replay pass (14.21%). S12 documents the two installation orders. S13 gives all rare-string mixtures.
+The initial pass used the smaller filter while the larger one remained disabled. The rebuilt pass installed the smaller filter first on a separate build. The replay pass measured serial times just before mixing the calls on the same server. The three pooled serial estimates for typed requests versus messages were 17.55% on the initial pass, 16.30% on the rebuilt pass and 14.21% on the replay pass. The four-client comparison in S13 uses the estimate from the replay pass. S12 documents the two installation orders. S13 gives all rare-string mixtures.
 
-The entries below show crossings calculated within each round. Each pooled estimate above combines the timing differences first. The [Mac serial measurements](data/S4_mac_serial_replay_baseline.csv), [common-string ledger](data/pairs_evidence.json), [two filter passes](data/S12h_QSTAR_ROUNDS.csv) and [same-server calibration](data/S13_serial.csv) give the source values. The VM rows use five warm timings per search word and 50 target means for retrieval.
+The entries below show crossings calculated within each round. Each pooled estimate above combines the timing differences first. The [Mac serial measurements](data/S4_mac_serial_replay_baseline.csv), [common-string ledger](data/pairs_evidence.json), [two filter passes](data/S12h_QSTAR_ROUNDS.csv) and [same-server serial measurements](data/S13_serial.csv) give the source values. The VM rows use five warm timings per search word and 50 target means for retrieval.
 
 | Log | Host | Rows | Filter (KiB) | Round 1 (%) | Round 2 (%) | Round 3 (%) |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -310,7 +322,7 @@ The entries below show crossings calculated within each round. Each pooled estim
 
 ### Mixed and dedicated retrieval throughput
 
-Table 10 compares the serial estimate in S4 with mean throughput for four clients. We used the mean retrieval penalty and mean search saving before calculating the crossing. The [Mac serial records](data/S4_mac_serial_replay_baseline.csv) give 0.72% on OH and 0.55% on Apr 21 for JSON versus messages at B16. The [Runpod estimates](data/S5_thresholds.csv) for typed B128 requests versus messages on Apr 21 are 8.30% and 14.32% for the default and 256-row limits, respectively.
+The S5 replay compares the serial estimate in S4 with mean throughput for four clients. We used the mean retrieval penalty and mean search saving before calculating the crossing. The [Mac serial records](data/S4_mac_serial_replay_baseline.csv) give 0.72% on OH and 0.55% on Apr 21 for JSON versus messages at B16. The [Runpod estimates](data/S5_thresholds.csv) for typed B128 requests versus messages on Apr 21 are 8.30% and 14.32% for the default and 256-row limits, respectively.
 
 On the Mac, each layout ran 4,000 queries per round with 20, 40, 80 or 200 common-string searches (0.5%, 1%, 2% or 5%). The [run summaries](data/S5_mac_common_runs.csv) use A for OH and B for Apr 21. Runpod used 30 searches in 300 queries on Apr 21. The same call lists went to both layouts. These shares are experimental choices.
 
@@ -328,7 +340,7 @@ Each replay uses four clients, each waiting for a reply before issuing another c
 | Apr 21 (Runpod) | Common (65,409) | 10 | 98.0 | 117.1 |
 | Apr 21 (Runpod) | Common (256) | 10 | 110.7 | 114.4 |
 
-Eight common-string conditions had three error-free rounds in both layouts. Two rankings differed from the serial estimates. On OH at 0.5%, messages led JSON with disjoint throughput ranges. On Apr 21 at 10% with the Runpod 256-row limit, messages led typed requests with overlapping ranges. All four Apr 21 JSON comparisons on the Mac agreed with the serial estimate. The OH conditions at 2% and 5% had errors and are excluded from the eight. The Mac [full mixed summary](data/S5_mac_mixed.csv) preserves the failed OH common runs and the OH rare cells flagged in the protocol as affected by high host load. The [Runpod paired summary](data/S5_runpod_mixed.csv) includes per-run p50/p95 summaries, throughput medians and run ranges. The article's Mac points use the 8 GiB run. For unfiltered rare searches on Apr 21, JSON led messages at all four search shares from 0.5% to 5% (491–992 versus 387–415 queries/s). On OH, JSON led through 2% and messages led at 5% (392.7 versus 320.9 queries/s). The reported OH rare layout points are affected by host load and are not included in the paper's valid replay comparison.
+Eight common-string conditions had three error-free rounds in both layouts. Two rankings differed from the serial estimates. On OH at 0.5%, messages led JSON with disjoint throughput ranges. On Apr 21 at 10% with the Runpod 256-row limit, messages led typed requests with overlapping ranges. All four Apr 21 JSON comparisons on the Mac agreed with the serial estimate. The OH conditions at 2% and 5% had errors and are excluded from the eight. The Mac [full mixed summary](data/S5_mac_mixed.csv) preserves the failed OH common runs and the OH rare cells flagged in the protocol as affected by high host load. The [Runpod paired summary](data/S5_runpod_mixed.csv) includes per-run p50/p95 summaries, throughput medians and run ranges. The S5 Mac summary uses the 8 GiB run. For unfiltered rare searches on Apr 21, JSON led messages at all four search shares from 0.5% to 5% (491–992 versus 387–415 queries/s). On OH, JSON led through 2% and messages led at 5% (392.7 versus 320.9 queries/s). The reported OH rare layout points are affected by host load and are not included in the error-free common-string comparison in S5.
 
 The separate VM retrieval-only test used 32 clients. The throughput entries are medians across three episodes and peak RSS is per server process. Peak RSS is distinct from event-level allocations for an individual merge.
 
@@ -343,7 +355,7 @@ The separate VM retrieval-only test used 32 clients. The throughput entries are 
 
 ### 30 GB observed scale and synthetic OH controls
 
-Runpod used the same 21-day input as the Mac format comparison (S15, Tables 8 and 9). Each Q1 value averages 90 verified timed calls over 30 requests. Each Q2 value averages nine over three equally weighted strings whose session matches are 8,194, 6,255, and 6,058 out of 9,078. Both layouts and both compression settings used the same real 21-day input before compression and the same 256-row search read cap. Warm means and nearest-rank quantiles are reported separately.
+Runpod used the same 21-day input as the Mac format comparison (S15, Table 7). Each Q1 value averages 90 verified timed calls over 30 requests. Each Q2 value averages nine over three equally weighted strings whose session matches are 8,194, 6,255, and 6,058 out of 9,078. Both layouts and both compression settings used the same real 21-day input before compression and the same 256-row search read cap. Warm means and nearest-rank quantiles are reported separately.
 
 | Setting | Storage layout | Storage MB | Mean retrieval ms | Mean search ms |
 | --- | --- | --- | --- | --- |
@@ -352,7 +364,7 @@ Runpod used the same 21-day input as the Mac format comparison (S15, Tables 8 an
 | B128 | JSON request | 180.32 | 14.86 | 9,147.49 |
 | B128 | Normalized messages | 133.90 | 64.85 | 191.58 |
 
-For JSON versus messages, the estimated search shares at equal mean serial time were 0.29% at B16 and 0.56% at B128 on Runpod. We applied Eq. (1) to the warm means above, weighting C1–C3 equally. The corresponding Mac estimates were 0.19% and 0.32% (S15). These separate runs do not isolate a hardware effect.
+For JSON versus messages, the estimated search shares at equal mean serial time were 0.29% at B16 and 0.56% at B128 on Runpod. We applied the serial estimate in S4 to the warm means above, weighting C1–C3 equally. The corresponding Mac estimates were 0.19% and 0.32% (S15). These separate runs do not isolate a hardware effect.
 
 - [Observed 21-day storage, process outcomes and warm quantiles](data/S5_observed_21day_quantiles.csv). Nine searches per cell are too sparse for a stable tail estimate.
 - [OH source subset and synthetic copies](data/S5_oh_subset_and_replications.csv). The 1.005 GB input comprises a real subset of 109 OH sessions. The 4.342, 15.198, and 30.395 GB inputs keep repeated copies of the 300 OH sessions, with synthetic IDs and scheduled offsets. At approximately 30.40 GB, the request/message byte ratio was 2.80 for synthetic copies compared with 1.35 in the Exgentic 21-day recorded input. This difference informs sensitivity to content reuse.
@@ -362,7 +374,7 @@ For JSON versus messages, the estimated search shares at equal mean serial time 
 
 [Figure S1. Paired storage, retrieval, and merge costs](figures/fig_s1_vm_costs.pdf) compares the request and message layouts in the same VM run on OH and Apr 21 at Default, B16, B128, and body-only B128. Storage (decimal MB) and warm retrieval p50 (ms) use logarithmic axes to show absolute sizes and times. Whiskers in the retrieval panel span five round medians across the same 50 targets. Peak merge memory (GiB) is the maximum recorded allocation for a successful merge in each cell. The figure is rebuilt separately from the aggregate tables below.
 
-The session-key comparison covers Feb 24, OH, Apr 23, Jan 25 and Apr 21. For body-only B128 the storage increases relative to B128 are below 0.02% in the request layout and 0.54–2.07% in the message layout. Ratios below are rounded to two decimals. Memory columns give the median of individual successful merge allocation peaks, one peak per configuration. Normalized storage includes its ordered reconstruction index.
+The [merge-memory experiment](../results/eab/rev10/e2/e2_final.csv) was designed for five logs (Feb 24, OH, Apr 23, Jan 25 and Apr 21), two layouts, two sort keys and seven compression settings, giving 140 configurations. The session-key comparison below includes all five planned logs. The other three storage samples were outside this design. For body-only B128 the storage increases relative to B128 are below 0.02% in the request layout and 0.54–2.07% in the message layout. Ratios below are rounded to two decimals. Memory columns give the median of individual successful merge allocation peaks, one peak per configuration. Normalized storage includes its ordered reconstruction index.
 
 | Setting | Request bytes / B128 request bytes | Message bytes / B128 message bytes | Request peak GiB | Message peak GiB |
 | --- | --- | --- | --- | --- |
@@ -461,7 +473,7 @@ The [level 3 denominator and order checks](data/S10c_ATTRIBUTION.csv) join the p
 
 The [protocol and checks](../results/pvldb_symmetric/20261227/REPORT.md) cover all 24 combinations of eight public samples and three levels. The reference measurement is fully merged B128 at level 3. We preserved overhead outside the compressed data frames and changed the compressed streams offline. All 376 original rebuilt frames matched when recompressed at level 3. Results at levels 9 and 19 describe recompression, with no latency or merge claims.
 
-For each level, let S0, S1 and S2 be savings in bytes between layouts at the original cuts, with one frame per file, and after extending both windows to 512 MiB. At the final scope let R, D and I denote request layout, message table and index bytes. Let F be request layout bytes after subsequent message occurrences are removed from request bodies, holding the remaining charges fixed. The signed components are (S0 − S1), (S1 − S2), (R − F), (F − D), and −I. Their sum is S0. Negative frame contributions arise when joining frames saves more bytes in the message layout. Message identity and order remain defined by the original request index.
+For each compression level, Δ₀, Δ₁ and Δ₂ denote the net saving in bytes with the initial frame boundaries, after joining frames within each file, and after widening the window to 512 MiB, respectively. At the final scope, R, D and I are the sizes of the request table, message table and request index. F is the size of the request table after removing later occurrences of each message from its arrays while holding the other charges fixed. The signed terms in Tables 3 and 5a are Frame boundary (Δ₀ − Δ₁), Window (Δ₁ − Δ₂), Repeats (R − F), Representation (F − D) and Request index (−I). Their sum is Net saving (Δ₀). A negative frame contribution means that joining frames saved more bytes in the message layout. Message identity and order remain defined by the request index.
 
 - [Signed contributions, per request and per sample](data/S10_SYMMETRIC.csv)
 - [Three paired stages per condition](data/S10_STAGES.csv)
@@ -469,7 +481,9 @@ For each level, let S0, S1 and S2 be savings in bytes between layouts at the ori
 - [Summary ranges and denominators](data/S10_SUMMARY.csv)
 - [Single-turn control, level 3](data/S10_SINGLE_TURN.csv)
 
-At level 3, using the Jan 25 replacement from S23, copy instructions account for 70.6–88.5% of the bytes saved by removing repeated messages. The sequence share divides the change in sequence section bytes by the total reduction from omitting repeats. The original and widened percentages each use the request layout at the indicated level and scope. The sample decomposition divides every term by the original level-3 request bytes. Table 7 uses the Jan 25 replacement from S23. The eight samples are descriptive observations and may share content.
+At level 3, using the Jan 25 replacement from S23, copy instructions account for 70.6–88.5% of the bytes saved by removing repeated messages. The sequence share divides the change in sequence section bytes by the total reduction from omitting repeats. The original and widened percentages each use the request layout at the indicated level and scope. The sample decomposition divides every term by the original level-3 request bytes. Table 5a uses the Jan 25 replacement from S23 and a distinct copy share with Δ₂ as its denominator (S33). The eight samples are descriptive observations and may share content.
+
+For Figure 2b, use the level-3 OH row in [S10](data/S10_SYMMETRIC.csv). The JSON request sizes in bytes were 7,159,390, 6,349,085 and 6,059,855. The corresponding message sizes including the index were 4,647,668, 4,647,862 and 4,647,862. The differences give Δ₀, Δ₁ and Δ₂. The 194-byte increase came entirely from the index. Figure 2a illustrates the example in Table 1. Its box widths do not represent byte counts.
 
 In the joined, 512 MiB window control at level 3, the sequence sections that encode copy instructions accounted for 78.9–91.4% of the reduction **before subtracting the request index cost**. This comparison combines removal of repeated messages and the change in representation. It excludes the effects of joining frames and widening windows. The share is a net change in encoded bytes.
 
@@ -551,15 +565,15 @@ For rare strings and the 16 KiB filter, [mean-time crossings](data/S12h_QSTAR.cs
 
 ## S13. Mixed calls with one filter
 
-For the four-client test with rare strings, the mean of three paired message-to-typed throughput ratios agreed in direction with the serial estimate at all seven search shares. Table 10 shows the 17.5% point separately from the eight common-string cases in S5. The throughput ranges span three runs per layout. S4 reports the three filtered serial estimates. Figure 3 shows all seven search shares.
+For the four-client test with rare strings, the mean of three paired message-to-typed throughput ratios agreed in direction with the serial estimate at all seven search shares. Table 8 shows the S13 point at 17.5% for four and 32 clients. The eight common-string cases in S5 use a different workload. The throughput ranges span three runs per layout. S4 reports the three filtered serial estimates. The [S13 throughput ratios](data/S13_ratios.csv) cover all seven search shares.
 
-The [recorded design](../results/pvldb_mixcheck/apr21/PLAN.md) uses one 16 KiB Bloom filter per 64 rows and the three rare terms from Apr 21. The original estimate was 17.55% with the larger filter installed but disabled. The new server had only the small filter and a separate serial calibration before the mixed calls. This keeps the estimate tied to the measured system.
+The [recorded design](../results/pvldb_mixcheck/apr21/PLAN.md) uses one 16 KiB Bloom filter per 64 rows and the three rare terms from Apr 21. The original estimate was 17.55% with the larger filter installed but disabled. The new server had only the small filter and a separate series of serial measurements before the mixed calls. This keeps the estimate tied to the measured system.
 
 Each of three rounds tested 1, 4 and 32 clients and search shares of 0%, 5%, 10%, 17.5%, 25%, 50% and 100%. At each point, the two layouts received the same 160 calls in the same per-client order. Each client waited for its response before issuing the next call. Layout order alternated within each pair across rounds. Calls per second include startup skew and the wait for the last call to finish. The ratio divides the message rate by the typed request rate within a round. The observed range across rounds describes repeated executions of the same workload. It does not give an interval for a population crossover.
 
-[Reproduction](../code/pvldb_mixcheck/README.md) · [Calibration times](data/S13_serial.csv) · [All 63 pairs](data/S13_paired.csv) · [Throughput ratios by mix](data/S13_ratios.csv) · [Latency by layout](data/S13_layouts.csv) · [Bursts](data/S13_bursts.csv)
+[Reproduction](../code/pvldb_mixcheck/README.md) · [Serial times](data/S13_serial.csv) · [All 63 pairs](data/S13_paired.csv) · [Throughput ratios by mix](data/S13_ratios.csv) · [Latency by layout](data/S13_layouts.csv) · [Bursts](data/S13_bursts.csv)
 
-The same-server estimate was 14.21% (rounds 11.88–17.08%). At 17.5% searches the message-to-typed throughput ratios averaged 1.015, 1.031 and 0.915 at 1, 4 and 32 clients. The message layout won two, three and zero of three pairs, respectively. Agreement with the same-server serial estimate was 20/21, 21/21 and 17/21. The 17.5% grid point lies below the earlier 17.55% estimate and above 14.21%. These conclusions therefore depend on which serial calibration is used.
+The same-server estimate was 14.21% (rounds 11.88–17.08%). At 17.5% searches the message-to-typed throughput ratios averaged 1.015, 1.031 and 0.915 at 1, 4 and 32 clients. The message layout won two, three and zero of three pairs, respectively. Agreement with the same-server serial estimate was 20/21, 21/21 and 17/21. The 17.5% grid point lies below the earlier 17.55% estimate and above 14.21%. The predicted winner at 17.5% therefore depends on the serial measurements used.
 
 The [report](../results/pvldb_mixcheck/apr21/paired/summary/REPORT.md) covers 20,160 mixed calls, 354 serial calls and 106 warm-ups. With 32 clients, mean in-flight work ranged from 27.10 to 28.89 calls. Swap occupancy was 7.66–7.68 GiB. We did not measure swap I/O. We verified the index in query plans and disabled the database query log for this mixed run to avoid retaining target identifiers or search strings. The mixed test has no per-call count of actual marks read.
 
@@ -575,13 +589,13 @@ All 83,279 keys and 10,667,001,454 body bytes from the eight samples matched. Th
 
 [Configuration and commands](../code/pvldb3_scale/README.md) · [Build decisions](../results/pvldb3_scale/CONTINUATION.md) · [Six conditions](data/S15_summary.csv) · [By target](data/S15_by_probe.csv) · [Ratios](data/S15_ratios.csv) · [Read counters](data/S15_diagnostics.csv) · [Reversed build order](data/S15b_summary.csv)
 
-The Mac ran ClickHouse 26.10.2.103 with a 13 GiB limit and one background worker. Searches used six threads, no filters and a query block limit of 256 rows. The JSON path checked messages inside candidate bodies. Typed requests exposed content fields directly. The 21-day public input contains 206,915 requests over 9,078 sessions. The format comparison covers six conditions, one for each combination of three storage formats and two compression settings. We started a fresh local ClickHouse process for each condition and fully merged the parts. Sessions were loaded in session order. After a warm-up we timed three repetitions for 30 request targets and three common strings. Each string received equal weight in the aggregate search mean. The table in the paper identifies the strings by session counts. Compute the retrieval SD in the paper across 30 target means from the by-target CSV. The summary CSV instead gives the SD of all 90 retrieval calls. Each string's SD is across three timed calls. The earlier Runpod measurements in S4 and S5 use a different host and do not supply the JSON baseline for the Mac comparison.
+The Mac ran ClickHouse 26.10.2.103 with a 13 GiB limit and one background worker. Searches used six threads, no filters and a query block limit of 256 rows. The JSON path checked messages inside candidate bodies. Typed requests exposed content fields directly. The 21-day public input contains 206,915 requests over 9,078 sessions. The format comparison covers six conditions, one for each combination of three storage formats and two compression settings. We started a fresh local ClickHouse process for each condition and fully merged the parts. Sessions were loaded in session order. After a warm-up we timed three repetitions for 30 request targets and three common strings. Each string received equal weight in the aggregate search mean. Table 7 identifies the strings by session counts. Compute the retrieval SD in Table 7 across 30 target means from the by-target CSV. The summary CSV instead gives the SD of all 90 retrieval calls. Each string's SD is across three timed calls. The earlier Runpod measurements in S4 and S5 use a different host and do not supply the JSON baseline for the Mac comparison.
 
-Table 8 reports the six conditions in the format comparison. For each compression setting, divide the difference in storage by the size of the corresponding request table. The B128 JSON table occupied 180,293,364 bytes in this query experiment and 180,316,552 bytes in the separate storage experiment in S1. Both comparisons give a saving of 25.7% after rounding.
+Table 7 reports the six conditions in the format comparison. For each compression setting, divide the difference in storage by the size of the corresponding request table. The B128 JSON table occupied 180,293,364 bytes in this query experiment and 180,316,552 bytes in the separate storage experiment in S1. Both comparisons give a saving of 25.7% after rounding. Comparing B16 messages with B128 JSON on the same S15 input gives a 19.9% storage saving, calculated as 100 × (180,293,364 − 144,497,954) / 180,293,364. This comparison changes both the layout and the compression setting. Mean retrieval times were 27.59 and 11.10 ms, respectively.
 
-The [individual search times](data/S15_by_probe.csv) and the [means over three strings](data/S15_summary.csv) yield slightly different [serial estimates](../results/pvldb8_queries/crossings.csv) at B16. Relative to typed requests, messages saved 37.6% of storage and added 7.5154 ms per retrieval. Table 9 uses C1, for which messages saved 495.9920 ms per search, giving a crossing at 1.4926%. Averaging C1–C3 first gives a saving of 495.5007 ms and a crossing at 1.4941%. Both estimates round to 1.49%.
+The [individual search times](data/S15_by_probe.csv) and the [means over three strings](data/S15_summary.csv) yield slightly different [serial estimates](../results/pvldb8_queries/crossings.csv) at B16. Relative to typed requests, messages saved 37.6% of storage and added 7.5154 ms per retrieval. For C1, messages saved 495.9920 ms per search, giving a crossing at 1.4926%. Averaging C1–C3 first gives a saving of 495.5007 ms and a crossing at 1.4941%. Both estimates round to 1.49%.
 
-For B16 and C1, Table 13 gives two pairwise estimates. Applying Equation (1) to JSON and typed requests in the format comparison gives 0.1184%. For typed requests versus messages, Table 13 uses the 24-round [order control](#s30-balanced-orders-and-server-assembly) estimate of 1.41%. The distinct 1.4926% in Table 9a comes from the format comparison. For JSON versus messages, averaging C1–C3 gives 0.19% at B16 and 0.32% at B128. Messages were faster than typed requests on both operations at B128.
+For B16 and C1, applying the S4 serial estimate to JSON and typed requests gives 0.1184%. For JSON versus messages, the [C1 estimate](../results/pvldb8_queries/crossings.csv) is 0.1723%. For typed requests versus messages the [S30 alternating-order test](#s30-balanced-orders-and-server-assembly) gives 1.41% over 24 rounds. The 1.4926% estimate above is from the separate S15 format comparison. For JSON versus messages, averaging C1–C3 first gives 0.19% at B16 and 0.32% at B128. Messages were faster than typed requests on both operations at B128.
 
 The comparison of typed and message retrieval at B128 prompted two additional builds in reverse order. The separate CSV retains both original and repeated observations. CompressedReadBufferBytes reports decompressed output from ClickHouse buffers. For two-query retrieval, counters are summed per request. These counts cannot identify how many milliseconds decompression contributed. The original build failures before timing remain in the build record. The individual request arrays and the search literals are excluded.
 
@@ -660,9 +674,9 @@ For the separate single-frame, 512 MiB window comparison at level 3, removing re
 
 We used new B16 builds for typed requests and messages. Reading the nine pinned shards again verified all 206,915 canonical requests, 29,996,366,328 body bytes and five matching session sets. Separate database checks compared the complete ordered byte streams for both representations. The message part differed by 161 stored bytes from the earlier build. We retained this discrepancy and kept the timings separate from S15. For the serial tests each cold call preceded its warm counterpart. Pages and mark-cache misses were checked. Device caches remained uncontrolled. The concurrent tests measured short synchronized searches for one rare and one common string. They do not measure sustained capacity.
 
-### Warm serial estimates in the cache test
+### Warm serial estimates in the cold/warm test
 
-The last row also appears in Table 9. The three rows summarize the B16 comparison of typed requests with messages (37.6% storage saving). Arrows run from typed requests to messages. Each warm query followed a cold run. For the rare group we averaged three search times before computing the crossing. The [pooled means](../results/pvldb8_queries/crossings.csv) and [round measurements](../results/pvldb10_checks/rounds.csv) use the same targets.
+The three rows summarize the B16 comparison of typed requests with messages (37.6% storage saving). Arrows run from typed requests to messages. Each warm query followed a cold run. For the rare group we averaged three search times before computing the crossing. The [pooled means](../results/pvldb8_queries/crossings.csv) and [round measurements](../results/pvldb10_checks/rounds.csv) use the same targets.
 
 | Search | Retrieval (ms) | Search (ms) | Pooled share | Rounds 1 / 2 / 3 (%) |
 | --- | ---: | ---: | ---: | ---: |
@@ -680,7 +694,7 @@ A node represents one distinct prefix within a session. An append operation reus
 
 [Protocol and replay commands](../code/pvldb7_edits/README.md) · [Observed differences](../results/pvldb7_edits/profile.csv) · [Storage measurements](../results/pvldb7_edits/sweep.csv) · [Original plot](../displays/v7_edits.pdf) · [Attempts](../results/pvldb7_edits/attempts.json)
 
-The original Jan 25 edit sweep used automatic part selection. Figure 2 now uses the fixed-format sweep in S23 for Jan 25 and retains the Apr 12 sweep below. Across eight logs, 27,819 of 3,016,264 aligned pairs differed (0.92%, at most 2.33% per log). The differing span was 1–32 bytes in 1,385 pairs (0.046% of all pairs) and longer in 95.0% of changed pairs. We then edited two logs selected for their low and high original savings. Adding about 0.1% edits left positive savings for both edit sizes on both logs. At 3.81% on Jan 25, all six comparisons favored messages. At 4.76%, all six favored requests. On Apr 12, all six favored messages at 33.66%. At 42.07%, one-byte edits gave median savings of −0.48% (range −0.88% to 3.21%) and 32-byte edits gave 0.53% (0.36% to 3.01%). All six favored requests at 50.49%. The curves are nonmonotonic. On Jan 25 the message part was Compact at the 10% target and Wide at 25%. The sweep does not isolate the effect of this transition or establish why savings rose again at high edit rates. These measurements bound changes in ranking between tested conditions, with no universal threshold. The 128 pairs include repeated builds of the same original calls. The 160,295 checks per layout count those calls repeatedly.
+The S21 Jan 25 edit sweep used automatic part selection. Figure 3 uses the fixed-format sweep in S23 for Jan 25 and retains the Apr 12 sweep below. Across eight logs, 27,819 of 3,016,264 aligned pairs differed (0.92%, at most 2.33% per log). The differing span was 1–32 bytes in 1,385 pairs (0.046% of all pairs) and longer in 95.0% of changed pairs. We then edited two logs selected for their low and high original savings. Adding about 0.1% edits left positive savings for both edit sizes on both logs. At 3.81% on Jan 25, all six comparisons favored messages. At 4.76%, all six favored requests. On Apr 12, all six favored messages at 33.66%. At 42.07%, one-byte edits gave median savings of −0.48% (range −0.88% to 3.21%) and 32-byte edits gave 0.53% (0.36% to 3.01%). All six favored requests at 50.49%. The curves are nonmonotonic. On Jan 25 the message part was Compact at the 10% target and Wide at 25%. The sweep does not isolate the effect of this transition or establish why savings rose again at high edit rates. These measurements bound changes in ranking between tested conditions, with no universal threshold. The 128 pairs include repeated builds of the same original calls. The 160,295 checks per layout count those calls repeatedly.
 
 ## S22. Customer keys and replay controls
 
@@ -708,9 +722,9 @@ For the session and insertion keys we replayed the same 1,472 requests in 16 ori
 | B16, session | 727,141 | 531,078 | 15,591 | 26.96% |
 | Default, session | 1,509,578 | 583,525 | 18,959 | 61.35% |
 
-For Table 6 and Figure 1 replace the Jan 25 Default and B128 rows in S1 with the session-key results above. Table 12 uses the two B128 keys with a Compact index. On Jan 25, B128 saved 112,062 bytes versus 68,570 in the original build. Across eight samples the revised level-3 saving was 17.4–38.8% of request bytes. Switching both layouts from Default to B128 reduced the absolute saving by 87.9–98.3%. Including the [session-to-customer tables](../results/pvldb7_map/summary.csv) adds 1,621 bytes on Jan 25 and leaves 17.2–38.5% saved across samples. The other seven samples are unchanged. S1's earlier VM repeats used the original protocol.
+For Table 4 and Figure 1, replace the Jan 25 Default and B128 rows in S1 with the session-key results above. The order comparison in Table 4 uses the two B128 keys with a Compact index. On Jan 25, B128 saved 112,062 bytes versus 68,570 in the original build. Across eight samples the revised level-3 saving was 17.4–38.8% of request bytes. Switching both layouts from Default to B128 reduced the absolute saving by 87.9–98.3%. Including the [session-to-customer tables](../results/pvldb7_map/summary.csv) adds 1,621 bytes on Jan 25 and leaves 17.2–38.5% saved across samples. The other seven samples are unchanged. S1's earlier VM repeats used the original protocol.
 
-For Table 7 the [revised components](../results/pvldb8_wide/SYMMETRIC.csv) at level 3 sum to 112,062 bytes. Each body column already fit in one frame. Joining frames within each file left both body sizes unchanged and increased the request index from 15,591 to 16,586 bytes. This accounts for the entire 995-byte drop in the saving (0.2 percentage points after rounding). The [stage sizes](../results/pvldb8_wide/STAGES.csv) show no further change from widening the window. Omitting repeats saved 89,597 bytes and the remaining representation differences saved 38,056 bytes. The joined index offsets 16,586 bytes of these savings. The [sequence data](../results/pvldb8_wide/SEQUENCES.csv) use the same intervention order as S10. Levels 9 and 19 are offline recompressions with overhead held fixed. The separate tree control used session-grouped loading as in S20 and occupied 530,567 bytes at both B16 and B128.
+For Table 5a, the [revised components](../results/pvldb8_wide/SYMMETRIC.csv) at level 3 sum to 112,062 bytes. Each body column already fit in one frame. Joining frames within each file left both body sizes unchanged and increased the request index from 15,591 to 16,586 bytes. This accounts for the entire 995-byte drop in the saving (0.2 percentage points after rounding). The [stage sizes](../results/pvldb8_wide/STAGES.csv) show no further change from widening the window. Omitting repeats saved 89,597 bytes and the remaining representation differences saved 38,056 bytes. The joined index offsets 16,586 bytes of these savings. The [sequence data](../results/pvldb8_wide/SEQUENCES.csv) use the same intervention order as S10. Levels 9 and 19 are offline recompressions with overhead held fixed. The separate tree control used session-grouped loading as in S20 and occupied 530,567 bytes at both B16 and B128.
 
 ### Observed widths and injected edits
 
@@ -720,28 +734,28 @@ The [alignment procedure](../code/pvldb8_spans/README.md) compares adjacent requ
 |---|---:|---:|---:|---:|---:|---:|
 | Differing positions | 14 | 1,371 | 10,171 | 7,980 | 3,087 | 5,196 |
 
-Figure 2 tests sensitivity to small edits. It uses the new Jan 25 Wide sweep and the original Apr 12 sweep in S21. Both edit widths use the same eligible positions. The Jan 25 generator selected from 40,630 eligible recurrences and divided the number changed by all 42,649 comparable positions. The unmodified edit control used a separate loading procedure. For each positive rate we compared the same edited requests across both layouts for each of three seeds.
+Figure 3 tests sensitivity to small edits. It combines the Jan 25 Wide sweep in S23 with the Apr 12 sweep in S21. Both edit widths use the same eligible positions. The Jan 25 generator selected from 40,630 eligible recurrences and divided the number changed by all 42,649 comparable positions. The unmodified edit control used a separate loading procedure. For each positive rate we compared the same edited requests across both layouts for each of three seeds.
 
 All three seeds favored messages at 14.29% added one-byte changes and requests at 15.24%. For 32-byte changes the corresponding limits were 15.24% and 16.19%. These intervals bracket observed rank changes. The earlier 3.81–4.76% interval in S21 applies only to automatic part selection. The high-rate curves are nonmonotonic even under forced Wide parts. This experiment does not establish the cause of the upturn.
 
 ## S24. Four builds and query protocols
 
-[Format comparison by target](data/S15_by_probe.csv) · [Cache test by cache state](../results/pvldb6_scale/report/serial.csv) · [Crossing calculations](../results/pvldb8_queries/crossings.csv) · [Table generator](../paper_pvldb/scripts/pvldb8_queries.py)
+[Format comparison by target](data/S15_by_probe.csv) · [Cold/warm test by cache state](../results/pvldb6_scale/report/serial.csv) · [Crossing calculations](../results/pvldb8_queries/crossings.csv) · [Table generator](../paper_pvldb/scripts/pvldb8_queries.py)
 
 Archived CSV files identify the four tests by number in the order shown below. Each test used its own tables.
 
 | Test | Purpose on the same 30 GB input | Results |
 | --- | --- | --- |
-| Format comparison | Three formats, B16 and B128, three warm trials | Tables 8 and 9, S15 |
-| Cache test | Fresh B16 tables, three paired cold and warm rounds | S19 |
+| Format comparison | Three formats, B16 and B128, three warm trials | Table 7, S15 |
+| Cold/warm test | Fresh B16 tables, three paired cold and warm rounds | S19 |
 | Mixed workload | B16, four clients mixing retrieval and search over three rounds per share | S25 |
-| Order control | B16, 24 alternating rounds and a separate 11-round three-format test | Table 9, S30 |
+| Alternating-order test | B16, 24 alternating rounds and a separate 11-round three-format test | S30 |
 
 ### Comparing the same search across builds
 
-Tables 8 and 9 use the 30 GB Mac input from 21 UTC days, including Apr 21. The format comparison covers the six layout and compression combinations in S15. The cache test uses the separate pair of B16 tables in S19. Both used the same 30 retrieval targets and complete session sets for substring search. Retrieval includes client reconstruction. The queries below ran serially without search filters. Each search used up to six threads with `max_block_size` set to 256 rows. This processing limit is separate from the compression block size.
+The S15 format comparison and S19 cold/warm test use the 30 GB Mac input from 21 UTC days, including Apr 21. The format comparison covers the six layout and compression combinations in S15. The cold/warm test uses the separate pair of B16 tables in S19. Both used the same 30 retrieval targets and complete session sets for substring search. Retrieval includes client reconstruction. The queries below ran serially without search filters. Each search used up to six threads with `max_block_size` set to 256 rows. This processing limit is separate from the compression block size.
 
-The format comparison used a warm-up followed by three calls per target. The three common strings C1, C2 and C3 matched 8,194, 6,255 and 6,058 of 9,078 sessions. The cache test paired each cold call with a warm repeat in three shuffled rounds. It included C1, a medium string matching 3,095 sessions and three rare strings matching 99, 182 and 184. The cold procedure cleared cached row-group offsets and evicted table pages. Device caches remained uncontrolled. The [build report](../results/pvldb6_scale/REPORT.md) explains an initial size assertion and the subsequent byte and session-set validation. We retained the 161-byte on-disk difference in the message table and kept both timings separate.
+The format comparison used a warm-up followed by three calls per target. The three common strings C1, C2 and C3 matched 8,194, 6,255 and 6,058 of 9,078 sessions. The cold/warm test paired each cold call with a warm repeat in three shuffled rounds. It included C1, a medium string matching 3,095 sessions and three rare strings matching 99, 182 and 184. The cold procedure cleared cached row-group offsets and evicted table pages. Device caches remained uncontrolled. The [build report](../results/pvldb6_scale/REPORT.md) explains an initial size assertion and the subsequent byte and session-set validation. We retained the 161-byte on-disk difference in the message table and kept both timings separate.
 
 For typed B16 requests let a be the extra mean retrieval time for messages and b the mean search time saved. The estimated search share at equal serial cost is 100a/(a+b) percent. Times below are milliseconds, with typed requests first and messages second. Grouped rows average search times before evaluating the fraction.
 
@@ -751,14 +765,14 @@ For typed B16 requests let a be the extra mean retrieval time for messages and b
 | Format comparison | warm | C2 | 20.08 → 27.59 | 596.51 → 130.94 | 1.59% |
 | Format comparison | warm | C3 | 20.08 → 27.59 | 653.43 → 128.48 | 1.41% |
 | Format comparison | warm | C1–C3 mean | 20.08 → 27.59 | 627.50 → 132.00 | 1.49% |
-| Cache test | warm | C1 | 27.90 → 33.27 | 869.78 → 140.51 | 0.73% |
-| Cache test | warm | Medium | 27.90 → 33.27 | 650.80 → 132.39 | 1.03% |
-| Cache test | warm | Rare mean | 27.90 → 33.27 | 669.63 → 117.65 | 0.96% |
-| Cache test | cold | C1 | 31.45 → 39.58 | 1110.85 → 158.59 | 0.85% |
-| Cache test | cold | Medium | 31.45 → 39.58 | 804.43 → 153.86 | 1.23% |
-| Cache test | cold | Rare mean | 31.45 → 39.58 | 699.33 → 142.82 | 1.44% |
+| Cold/warm test | warm | C1 | 27.90 → 33.27 | 869.78 → 140.51 | 0.73% |
+| Cold/warm test | warm | Medium | 27.90 → 33.27 | 650.80 → 132.39 | 1.03% |
+| Cold/warm test | warm | Rare mean | 27.90 → 33.27 | 669.63 → 117.65 | 0.96% |
+| Cold/warm test | cold | C1 | 31.45 → 39.58 | 1110.85 → 158.59 | 0.85% |
+| Cold/warm test | cold | Medium | 31.45 → 39.58 | 804.43 → 153.86 | 1.23% |
+| Cold/warm test | cold | Rare mean | 31.45 → 39.58 | 699.33 → 142.82 | 1.44% |
 
-For C1 the pooled values in the format comparison and cache test were 1.49% and 0.73%. The three warm rounds in the cache test yielded 1.33%, 0.72% and 0.38% (S28). The timing drift and cache protocols confound a comparison of builds. The order control gave 1.41% over 24 rounds (S30). Across the three common strings in the format comparison the range is 1.41–1.59%. The format comparison mean also rounds to 1.49%. These are conditional serial estimates. They describe neither uncertainty across independent logs nor measured throughput crossings.
+For C1 the pooled values in the format comparison and cold/warm test were 1.49% and 0.73%. The three warm rounds in the cold/warm test yielded 1.33%, 0.72% and 0.38% (S28). The timing drift and cache protocols confound a comparison of builds. The alternating-order test gave 1.41% over 24 rounds (S30). Across the three common strings in the format comparison the range is 1.41–1.59%. The format comparison mean also rounds to 1.49%. These are conditional serial estimates. They describe neither uncertainty across independent logs nor measured throughput crossings.
 
 ### Host, compression and concurrency controls
 
@@ -766,7 +780,7 @@ The [environment table](#measurement-environments) distinguishes the Mac, Linux 
 
 At Zstandard level 3, Default used 64 KiB–1 MiB compression blocks and a 2 MiB window with long-distance matching (LDM) disabled. B16 and B128 used the named size in MiB for both the compression block and window, with LDM enabled. B128/W2 retained the 2 MiB window and disabled LDM. The separate frame controls also tested a 2 MiB window with LDM and a 128 MiB window without it. Body-only B128 left nonpayload columns at Default. Peak merge memory refers to the largest individual successful merge allocation.
 
-In S12 the Apr 21 Mac comparison used a scan or a 16 or 256 KiB Bloom filter per 64 rows. The three rounds used 9, 12 and 32 warm searches per condition at 1, 4 and 32 clients respectively, one thread per search and a processing target of 16 rows. Table 11 compares these filters and the equal-count test in S26. In Table 10 each of four clients waited for the previous reply before issuing the next call. Common-string mixes used 20–200 searches in 4,000 calls on the Mac and 30 in 300 on Runpod (S5). The two Runpod settings used the default processing limit and a 256-row limit. S13 and Figure 3 use the smaller filter, seven rare-string mixes of 160 calls at three client counts and three paired bursts per combination. S17 separately covers call-level search and SQL reconstruction on Apr 21. S19 measures short synchronized searches on the 30 GB input.
+In S12 the Apr 21 Mac comparison used a scan or a 16 or 256 KiB Bloom filter per 64 rows. The three rounds used 9, 12 and 32 warm searches per condition at 1, 4 and 32 clients respectively, one thread per search and a processing target of 16 rows. Table 8 combines the S26 filter comparisons with the S13 and S25 mixtures. In S5 each of four clients waited for the previous reply before issuing the next call. Common-string mixes used 20–200 searches in 4,000 calls on the Mac and 30 in 300 on Runpod (S5). The two Runpod settings used the default processing limit and a 256-row limit. S13 uses the smaller filter, seven rare-string mixes of 160 calls at three client counts and three paired bursts per combination. S17 separately covers call-level search and SQL reconstruction on Apr 21. S19 measures short synchronized searches on the 30 GB input.
 
 ### VM retrieval and search
 
@@ -814,7 +828,7 @@ The 1% mix therefore includes two searches per round and six per layout over thr
 
 ## S26. Equal filter counts
 
-The within-layout comparison differs from the M/T ratio in Table 11. Divide mean message throughput with 42 filters by mean message throughput with 713 filters at each fixed frequency and client count. The [nine ratios](../results/pvldb9_filter/throughput.csv) range from 0.70 to 0.98. The comparison in Table 11 uses typed requests as its denominator.
+The first two rows of Table 8 report rare-string searches on Apr 21. To compare the two filter counts within the message layout, divide mean throughput with 42 filters by mean throughput with 713 filters at each fixed frequency and client count. The [nine ratios](../results/pvldb9_filter/throughput.csv) range from 0.70 to 0.98. For a comparison across layouts at one filter setting, divide message throughput by typed request throughput.
 
 In S12, choosing the higher mean throughput for each layout over the two sizes (16 and 256 KiB) favored messages for all nine frequency and client combinations in both orders. For both typed requests and messages, the [per-format measurements](../results/pvldb9_filter/best_filters.csv) favored 16 KiB over 256 KiB in all 18 comparisons (three frequencies, three client counts and two installation orders). The filter size was selected on these same observations.
 
@@ -835,7 +849,7 @@ On the seven original dates and OH, the same session-grouped builds saved 13.1�
 [Reconstruction instructions](../code/pvldb10_checks/README.md) cover all four checks below.
 
 - Removing the final recorded output before each prefix comparison reduced the [count](../results/pvldb10_checks/inputs.csv) from 1,544 to 593 of 3,678 sessions. The ranges across samples were 0–100% and 0–47.8%. All 300 OH sessions have cumulative histories by construction.
-- In the format comparison, the warm serial C1 mean time at B16 is lowest for JSON below approximately 0.12% searches, typed requests between 0.12% and 1.49%, and messages above 1.49%. Use the [unrounded times](../results/pvldb8_queries/crossings.csv) near a boundary. The cache test did not measure JSON. Its [round estimates](../results/pvldb10_checks/rounds.csv) for typed requests versus messages fall from 1.33% to 0.72% and 0.38%. All five strings give a decline. The pooled crossing of 0.73% cannot isolate the effect of rebuilding the tables.
+- In the format comparison, the warm serial C1 mean time at B16 is lowest for JSON below approximately 0.12% searches, typed requests between 0.12% and 1.49%, and messages above 1.49%. Use the [unrounded times](../results/pvldb8_queries/crossings.csv) near a boundary. The cold/warm test did not measure JSON. Its [round estimates](../results/pvldb10_checks/rounds.csv) for typed requests versus messages fall from 1.33% to 0.72% and 0.38%. All five strings give a decline. The pooled crossing of 0.73% cannot isolate the effect of rebuilding the tables.
 - Dividing four by the mean call latency and averaging the three rounds gives 126.59 and 127.42 queries/s for typed requests and messages at 0.5%. Compared with elapsed time, this changes the ranking in individual rounds. The 0.5% mix leaves the throughput difference unresolved. Messages lead in all rounds at 1% and 2% under either convention. This calculation excludes all time outside calls. It does not simulate continuous load.
 - [Insertion and final merging](../results/pvldb10_checks/loads.csv) exclude message identification and serialization during stage preparation. The first three typed-to-message time ratios are 4.00, 5.50 and 4.02. The fourth is 3.93. The 74.65 and 18.56 s wall times in S25 additionally cover table creation and checks. For live ingestion the [run 1 B128 records](data/S5_live_rewrite_cells.csv) give 595,520,416 bytes of compressed background merge output for requests and 578,871,932 for messages. Messages wrote more in three of eight paired samples. The two medians of output divided by final size cannot be used as per-sample multipliers.
 
@@ -845,7 +859,7 @@ On the seven original dates and OH, the same session-grouped builds saved 13.1�
 
 We compared the joined level-3 request streams with a 512 MiB window before and after removing later occurrences of a message in each session. We paired 7,608,197 of 11,051,238 instructions by surviving output span and identical literal and copy lengths. This criterion permits a new copy source. Of the pairs, 3,672,346 required fewer distance extra bits, 180,646 required more and 3,755,205 were unchanged. The net reduction in these bits divided by eight times the drop in sequence-section bytes was 7.0–40.5% across samples. Restricting the numerator to pairs that also retained the same mapped source gives 5.3–32.0%. The restriction gives a subset, so these shares cannot be added.
 
-For 252,925 instructions all output disappeared. Their extra length and distance bits account for 7.9–31.5% of the sequence-section decline. Average extra bits per such instruction exceeded those of the paired group before deletion in every sample. The remaining changes include partially deleted spans, reparsing and shared code costs. No unique per-instruction price follows from this comparison. The 70.6–88.5% result has a different denominator, the total saving in the repeat-removal step.
+For 252,925 instructions all output disappeared. Their extra length and distance bits account for 7.9–31.5% of the sequence-section decline. Average extra bits per such instruction exceeded those of the paired group before deletion in every sample. The remaining changes include partially deleted spans, reparsing and shared code costs. No unique per-instruction price follows from this comparison. S10 divides by the total saving in the repeat-removal step to obtain 70.6–88.5%. S33 divides the same sequence-section reduction by Δ₂ to obtain the copy share in Table 5a.
 
 In a [post hoc check on four replays](../results/pvldb10_sequence/replay_comparison.csv), the sign of the decline in sequence bytes minus the measured B128 index cost agreed with the sign of the measured B128 saving. The calculation combines two compression regimes and does not predict storage in bytes.
 
@@ -853,7 +867,7 @@ In a [post hoc check on four replays](../results/pvldb10_sequence/replay_compari
 
 [Protocol](../code/pvldb10_scale/README.md) · [Stopped attempts](../results/pvldb10_scale/attempts.json) · [Serial estimates](../results/pvldb10_scale/focused_summary.csv) · [Three-layout comparison](../results/pvldb10_scale/rounds.csv)
 
-The order control used one set of B16 files for all tests. We alternated typed requests and messages over two series of 12 paired rounds with fresh server starts and two warm-ups per series. We checked file residency and waited for a quiet interval before timing. There were no system swap-outs during any of the 24 paired rounds. Eight had swap-ins. For C1 (8,194 of 9,078 sessions), the warm serial estimate without filters was 1.410% of queries from pooled means (1.06–1.80% across rounds on the same tables), or 1.435% for the 16 pairs with no swap activity. A round estimate is conditional on the shared files, targets and host.
+The alternating-order test used one set of B16 files for all tests. We alternated typed requests and messages over two series of 12 paired rounds with fresh server starts and two warm-ups per series. We checked file residency and waited for a quiet interval before timing. There were no system swap-outs during any of the 24 paired rounds. Eight had swap-ins. For C1 (8,194 of 9,078 sessions), the warm serial estimate without filters was 1.410% of queries from pooled means (1.06–1.80% across rounds on the same tables), or 1.435% for the 16 pairs with no swap activity. A round estimate is conditional on the shared files, targets and host.
 
 Between the two segments of a separate three-layout test, we ran the paired series above. That three-layout test scheduled all six orders of JSON, typed requests and messages twice each. A swap limit stopped the process after nine rounds. We restarted and warmed up twice, then completed two more rounds. The limit interrupted the twelfth. All records are retained and only the eleven complete rounds enter the comparison. Mean client and SQL assembly times were 20.05 and 26.55 ms for typed requests and 27.98 and 35.16 ms for messages. Host paging limits causal interpretation.
 
@@ -890,9 +904,26 @@ The [server counters](../results/pvldb31_size/latency.csv) show that from 3 to 3
 
 In the [storage sweep](data/S1_matched_paired_bytes.csv), the 21-day log occupied 1,393.38 MB as JSON and 210.88 MB as messages under Default. At B128 the respective totals were 180.32 MB and 133.90 MB. Normalizing first saved 1,182.50 MB, or 93.89% of the 1,259.48 MB saved by both changes. Tuning compression first saved 1,213.06 MB, leaving 46.42 MB for normalization to save. That increment was 25.7% of compressed JSON and about 0.15% of the input. The [Mac format comparison](data/S15_summary.csv) used separately loaded tables (180.29 MB for JSON and 133.90 MB for messages).
 
-For the [B128 JSON and message comparison](../results/pvldb8_queries/crossings.csv), the estimates for C1, C2 and C3 are 0.29%, 0.29% and 0.42%. The 0.32% in Table 13 uses the mean search times. On the smaller Apr 21 sample with common strings and JSON at B16, the [round estimates](data/S4_mac_serial_replay_baseline.csv) are close to the tested 0.5% share. Agreement with the pooled estimate at this share alone gives little evidence of stability.
+For the [B128 JSON and message comparison](../results/pvldb8_queries/crossings.csv), the estimates for C1, C2 and C3 are 0.29%, 0.29% and 0.42%. The 0.32% in S15 uses the mean search times. On the smaller Apr 21 sample with common strings and JSON at B16, the [round estimates](data/S4_mac_serial_replay_baseline.csv) are close to the tested 0.5% share. Agreement with the pooled estimate at this share alone gives little evidence of stability.
 
 ### Copy instructions and net savings
+
+**Copy share in Table 5a.** Both measurements use Zstandard level 3, one frame per file and a 512 MiB window. Use [S10](data/S10_SYMMETRIC.csv) for seven samples and the [S23 Wide row](../results/pvldb8_wide/SYMMETRIC.csv) for Jan 25. The numerator counts the net reduction in sequence-section bytes when repeated messages are removed from the request arrays, before the index charge. It excludes changes due to the subsequent switch to the message table. The denominator Δ₂ is the full saving at that same scope after charging for the index. Thus the copy share is 100 × `repeat_seq_B` / `wide_net_B`. The numerator is already part of Repeats and must not be added to the five signed components.
+
+| Sample | Repeat instruction bytes saved | Net bytes saved at 512 MiB | Copy share |
+|---|---:|---:|---:|
+| v2d0224 | 326,440 | 1,204,761 | 27.1% |
+| v2d0128 | 3,352,532 | 4,711,676 | 71.2% |
+| v2d0503 | 338,026 | 555,995 | 60.8% |
+| v2d0423 | 996,147 | 1,598,517 | 62.3% |
+| v2r0125 | 79,059 | 111,067 | 71.2% |
+| v2r0412 | 86,552 | 115,471 | 75.0% |
+| v2r0421 | 602,661 | 999,689 | 60.3% |
+| ohs21 | 1,032,060 | 1,411,993 | 73.1% |
+
+Seven of eight shares exceed 50%. On Feb 24 the change in representation saved more space than removing repeats did. The two terms amounted to 10.6 and 5.9 percentage points of B128 request storage, respectively. Across all samples the sum of the frame and window terms spans 0.2–21.0 percentage points of B128 request storage. The remaining Δ₂ ranges from 14.2 to 20.0 points on that same denominator.
+
+**Additional comparisons with broader numerators.** The two instruction ratios below also count instruction changes from the switch to the message table. They answer different questions from the repeat-only numerator in Table 5a.
 
 For each sample we added the changes in sequence bytes when removing repeats and changing the representation. The first percentage divides this sum by the bytes saved in those steps before the index charge. The second divides by the observed net B128 saving, including frame and window effects and the index charge. This second share can exceed 100% when the index offsets other gains. The final column divides the sum of the frame and window terms by the net saving. The attribution depends on the order of the steps. [S10](data/S10_SYMMETRIC.csv) supplies seven rows and [S23](../results/pvldb8_wide/SYMMETRIC.csv) replaces Jan 25.
 
@@ -909,6 +940,8 @@ For each sample we added the changes in sequence bytes when removing repeats and
 
 ### Regenerating C1 through C3
 
+The selection band for common strings applies to the Apr 21 sample. The [ranking code](../code/pvldb_tier2_query/patterns.py) counts sessions containing each eligible word of 6–14 ASCII letters. It selects candidates occurring in 70–95% of sessions and ranks them by distance from the midpoint of 82.5%, breaking ties lexicographically. The first candidate is C1. The procedure checks up to 300 candidates as literal substrings. From the remaining candidates, C2 and C3 are the two with substring session fractions in the band closest to the midpoint, using the same tie break. The [local selector](../scripts/exgentic/select_strings.py) also specifies fallbacks for samples with insufficient candidates. Frequencies on the combined 21-day log can lie outside the Apr 21 band.
+
 Follow the [local data instructions](../data/exgentic/README.md) for the pinned source and stage the April 21 window. From the repository root use the same downloads directory DL and a new private directory NEW outside the checkout. The [selector](../scripts/exgentic/select_strings.py) implements the original [ranking procedure](../code/pvldb_tier2_query/patterns.py) and writes the three classes with three strings each. The historical single-probe selector in the staging guide serves a different test.
 
 ~~~sh
@@ -920,7 +953,7 @@ The first, second and third entries of the common class are C1, C2 and C3. They 
 
 ## S34. Retrieval costs by log size
 
-Table 9b reports a separate retrieval-only replay of [S32](#s32-log-size). We rebuilt the same nine B16 tables on the Mac. All row counts and compressed and uncompressed sizes [matched the original tables](../results/pvldb32_reads/parts.csv). At each size we retrieved the same 30 requests in each layout for 12 timed rounds across two visits. We checked all 2,160 timed retrievals and 720 warm-ups against the expected answers. The [saved checks](../results/pvldb32_reads/checks.csv) also compare logical reads and result row counts with S32. This replay did not measure search or estimate a new break-even point.
+S34 reports a separate retrieval-only replay of [S32](#s32-log-size). We rebuilt the same nine B16 tables on the Mac. All row counts and compressed and uncompressed sizes [matched the original tables](../results/pvldb32_reads/parts.csv). At each size we retrieved the same 30 requests in each layout for 12 timed rounds across two visits. We checked all 2,160 timed retrievals and 720 warm-ups against the expected answers. The [saved checks](../results/pvldb32_reads/checks.csv) also compare logical reads and result row counts with S32. This replay did not measure search or estimate a new break-even point.
 
 The [means](../results/pvldb32_reads/summary.csv) exclude warm-ups. For messages, bytes and blocks sum both statements per retrieval. SQL times measure individual client round trips, excluding subsequent reconstruction. The [measurement guide](../code/pvldb32_reads/README.md) describes the counters and verification commands.
 

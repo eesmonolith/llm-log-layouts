@@ -1,4 +1,4 @@
-# Storage Savings and Query Costs of Message Normalization in Compressed LLM Logs
+# Why Message Normalization Can Save Space in Compressed LLM Logs
 
 This repository accompanies the PVLDB research manuscript by Eunsang Eom and Jong-Kook Kim. It contains aggregate measurements, analysis code, experimental harnesses and instructions to obtain the public inputs. All measurements in the paper use publicly obtainable evaluation data or the disclosed replays. No private service records, database parts or raw source logs are distributed.
 
@@ -16,29 +16,24 @@ To check the day ranks, eligibility and retained counts independently, run `pyth
 
 ## Manuscript evidence
 
-[Table 9b and the retrieval-only replay](supplement/SUPPLEMENT.md#s34-retrieval-costs-by-log-size) explain where the retrieval ranking changed across 3, 10 and 30 GB. Run the [three offline checks](code/pvldb32_reads/README.md#verify-table-9b) to compare the saved SQL timings and counters with both the paper and supplement. These checks also run under `make verify`.
+The paper compares layouts that recover the same requests and return the same sessions. [S1–S34](supplement/SUPPLEMENT.md) contain the supporting controls. The following map uses the current manuscript numbering. S numbers identify sections of the supplement.
 
-For the sensitivity checks use [S28, response boundaries and serial estimates](code/pvldb10_checks/README.md), [S29, copy instruction matching](code/pvldb10_sequence/README.md), [S30, repeated queries and database assembly](code/pvldb10_scale/README.md) and [S31, HTTP traces](code/pvldb10_external/README.md). The S28 checker omits the warm-up and reconstructs all round estimates and queue positions. The S30 report distinguishes uninterrupted runs from resumed measurements.
-
-The [supplement](supplement/SUPPLEMENT.md) groups the evidence by research question. For the current Jan 25 storage and edit results, use [S23](supplement/SUPPLEMENT.md#s23-jan-25-wide-parts-and-observed-differences). For serial break-even estimates, use [S24](supplement/SUPPLEMENT.md#s24-four-builds-and-query-protocols). The four tests use the same 21-day input. [S32](supplement/SUPPLEMENT.md#s32-log-size) measures three nested sizes. [S33](supplement/SUPPLEMENT.md#s33-interpreting-the-comparisons) gives denominators, controls and instructions for regenerating the strings locally. S25 covers the mixed workload and [S30](supplement/SUPPLEMENT.md#s30-balanced-orders-and-server-assembly) covers the order control. The sessions in this input overlap the daily samples.
-
-The additional controls cover [30 GB mixed queries and loading](supplement/SUPPLEMENT.md#s25-mixed-queries-and-loading), [equal filter counts](supplement/SUPPLEMENT.md#s26-equal-filter-counts) and [daily storage and changes to session histories](supplement/SUPPLEMENT.md#s27-daily-storage-and-session-histories). Each section links to a protocol and aggregate results. The offline checks also reconstruct the [historical attribution](results/pvldb_mechanism/20261227/native_eight/REPORT.md) and [regressions](results/pvldb3_model/REPORT.md). Historical stage hashes document inputs that must be recreated locally for a full rebuild. The public package checks available inputs and explicitly reports unavailable stages.
-
-| Manuscript item | Measurements and calculation |
+| Manuscript item | Evidence |
 |---|---|
-| Tables 1–2, test and notation | [Experimental design and accounting](supplement/SUPPLEMENT.md#s1-paired-storage-and-byte-accounting) and [worked example](scripts/derive_worked_example.py) |
-| Tables 3–4, samples and hosts | [Source pins](data/sources.json), [UTC days](supplement/data/S1_screening_days.csv), [environment](docs/ENVIRONMENT.md) and [host limits](supplement/SUPPLEMENT.md#measurement-environments) |
-| Table 5, four query tests | [Protocols and reported targets](supplement/SUPPLEMENT.md#s24-four-builds-and-query-protocols), [mixed queries](code/pvldb9_scale/README.md) and [balanced runs](code/pvldb10_scale/README.md) |
-| Table 6 and Figure 1, storage | [Original paired sizes](supplement/data/S1_matched_paired_bytes.csv) with [Jan 25 replacement builds](results/pvldb8_wide/builds.csv) for Default and B128 |
-| Table 7, residual savings | [Original decomposition](supplement/data/S10_SYMMETRIC.csv), [Jan 25 replacement](results/pvldb8_wide/SYMMETRIC.csv), [sequence bytes](supplement/data/S10_SEQUENCES.csv) and [instruction counts and costs](results/pvldb6_sequence/DECOMPOSITION.csv) |
-| Figure 2, content differences and edits | [Observed widths](results/pvldb8_spans/spans.csv), [Jan 25 Wide sweep](results/pvldb8_wide/sweep.csv) and [Apr 12 sweep](results/pvldb7_edits/sweep.csv) |
-| Tables 8 and 9a, retrieval and search | [Format comparison](supplement/data/S15_summary.csv), [Order control](results/pvldb10_scale/focused_summary.csv), [serial crossings](results/pvldb8_queries/crossings.csv) and [Cache test sensitivity](supplement/SUPPLEMENT.md#s19-30-gb-cache-and-concurrent-searches) |
-| Table 9b, retrieval steps | [Protocol](code/pvldb32_reads/README.md), [counters and times](results/pvldb32_reads/summary.csv), [SQL comparison](results/pvldb32_reads/contrast.csv), [table rows](paper_pvldb/tables/v32_retrieval.tex) |
-| Table 10 and Figure 3, mixed calls | [Mac estimates](supplement/data/S4_mac_serial_replay_baseline.csv), [Mac runs](supplement/data/S5_mac_common_runs.csv), [Runpod trials](supplement/data/pairs_evidence.json), [serial estimates with filters](supplement/data/S13_serial.csv) and [paired bursts](supplement/data/S13_paired.csv) |
-| Table 11, filters | [Storage](supplement/data/S12h_STORAGE.csv), [first pass](supplement/data/S12a_q2_summary.csv), [reversed filter order](supplement/data/S12g_q2_summary.csv), [tuning](results/pvldb9_filter/best_filters.csv) and [equal counts](results/pvldb9_filter/throughput.csv) |
-| Table 12 and Figure 4, ordering | [Current sort-key rows](paper_pvldb/tables/v8_order.tex), [Jan 25 ordering control](results/pvldb8_wide/builds.csv), [Figure 4 data](results/pvldb5_displays/order.csv) and [both schedule comparisons](supplement/SUPPLEMENT.md#storage-ratios-for-simulated-schedules) |
-| Log size and search share | [Design and verification](code/pvldb31_size/README.md), [timings](results/pvldb31_size/summary.csv) |
-| Table 13, layout choices | [Single-call replay](supplement/data/S2_replay_storage.csv), [session order](supplement/SUPPLEMENT.md#s1-paired-storage-and-byte-accounting), [format comparison](supplement/data/S15_summary.csv), [order control](results/pvldb10_scale/focused_summary.csv) and [four-client observations](results/pvldb9_scale/summary.csv) |
+| Table 1 · Recording a test rerun | An illustrative two-call example. The [correctness checks](supplement/SUPPLEMENT.md) compare reconstructed records with the original arrays. |
+| Table 2 · Samples | [Source pins](data/sources.json), [screening](supplement/data/S1_screening_days.csv), [message overlap](supplement/data/S1_message_overlap.csv) and [hardware](docs/ENVIRONMENT.md) |
+| Table 3 · Accounting for saved bytes | [Steps and signed contributions](supplement/data/S10_SYMMETRIC.csv) with [Jan 25 Wide replacement](results/pvldb8_wide/SYMMETRIC.csv) |
+| Table 4 and Figure 1 · Matched storage and order | [Paired sizes](supplement/data/S1_matched_paired_bytes.csv), [sort order](supplement/data/S2b_ORDER.csv), [Jan 25 controlled builds](results/pvldb8_wide/builds.csv) |
+| Table 5 · Remaining savings | [Eight rows](paper_pvldb/tables/v8_attribution.tex), [calculation](paper_pvldb/scripts/pvldb8_storage.py), [S33](supplement/SUPPLEMENT.md#s33-interpreting-the-comparisons) |
+| Figure 2 · Compression scope | Panel (a) illustrates the two calls in Table 1. Panel (b) uses the level 3 OH row in [S10](supplement/data/S10_SYMMETRIC.csv). |
+| Table 6 · Replay controls | [Replay sizes](supplement/data/S2_replay_storage.csv), [single-call accounting](supplement/data/S2_single_turn_accounting.csv) and [WildClaw](results/pvldb10_external/receipt.json) |
+| Figure 3 · Message edits | [Observed differences](results/pvldb8_spans/spans.csv), [Jan 25 Wide](results/pvldb8_wide/sweep.csv), [automatic selection and Apr 12](results/pvldb7_edits/sweep.csv) |
+| Table 7 · Formats on 30 GB | [Retrieval and storage](supplement/data/S15_summary.csv), [individual searches](supplement/data/S15_by_probe.csv) and [separate alternating runs](results/pvldb10_scale/focused_summary.csv) |
+| Table 8 · Filters and concurrency | [Equal counts](results/pvldb9_filter/throughput.csv), [storage](results/pvldb9_filter/storage.csv), [rare search mixes](supplement/data/S13_layouts.csv), [30 GB queue](results/pvldb9_scale/summary.csv) |
+
+For the copy share in Table 5, use Zstandard level 3, one frame per file and a 512 MiB window for both terms. Divide the drop in sequence-section bytes from removing repeated messages alone (\`repeat_seq_B\`) by the net saving after index costs (\`wide_net_B\`). The share exceeds half on seven of eight samples. The 27.1% result on Feb 24 is the exception. The last column is a diagnostic ratio and does not enter the sum.
+
+For the [retrieval-only replay](code/pvldb32_reads/README.md) see [S34](supplement/SUPPLEMENT.md#s34-retrieval-costs-by-log-size). It reports compressed and decompressed bytes on the same targets. The script name \`table9b.py\` is retained for compatibility. The [probe selector](scripts/exgentic/select_strings.py) implements the frequency bands and ranking used in [S33](supplement/SUPPLEMENT.md#s33-interpreting-the-comparisons).
 
 Run these specific checks from the package root. The first two verify the storage and edit inputs. The storage display checks are part of `make verify`. The last command regenerates the serial estimates and the query tables in memory.
 
@@ -49,11 +44,13 @@ python3.11 -IB paper_pvldb/scripts/pvldb8_storage.py --check
 python3.11 -IB paper_pvldb/scripts/pvldb8_queries.py --check
 ```
 
-To render Figures 1 and 2, install TeX Live with TikZ, standalone and Libertine and run the following command. It writes both PDFs to a fresh directory.
+To render Figure 1, install TeX Live with TikZ, standalone and Libertine. The next two scripts create [Figure 2](paper_pvldb/figures/copy_cost.pdf) and [Figure 3](paper_pvldb/figures/v8_edits.pdf) in the same directory, including the 42.1% and 50.5% markers. They use Matplotlib with Times New Roman or a system fallback and read only the saved aggregates. Install Matplotlib in the active Python 3.11 environment before running them.
 
 ```sh
 FIGURES=$(mktemp -d)
 python3.11 -IB paper_pvldb/scripts/pvldb8_figures.py --out "$FIGURES"
+python3.11 -IB paper_pvldb/scripts/copy_scope.py "$FIGURES"
+python3.11 -IB paper_pvldb/scripts/edit_rates.py "$FIGURES"
 ```
 
 The [historical pipeline](LEGACY.md) uses earlier display numbers and a separate build target, `make legacy-tables`. Some ledgers identify files from the original measurement environment by digest. The offline checks use packaged inputs. They do not compile the article or rerun the database experiments.
